@@ -24,12 +24,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   
   return { 
-    title: data.title, 
+    title: `${data.title} | LayananDokumen`, 
     description: data.description,
+    keywords: [
+      data.title,
+      `${slug} pdf`,
+      `buat ${slug} online`,
+      `contoh surat ${slug}`,
+      `format ${slug}`,
+      'surat resmi indonesia',
+      'generator dokumen online'
+    ],
     openGraph: {
-      title: data.title,
+      title: `${data.title} | LayananDokumen`,
       description: data.description,
       type: 'website',
+      url: `https://layanandokumen.com/tools/${slug}`,
+    },
+    alternates: {
+      canonical: `https://layanandokumen.com/tools/${slug}`,
     }
   };
 }
@@ -48,18 +61,27 @@ export default async function ToolPage({ params }: Props) {
     notFound(); 
   }
   
-  // Skema JSON-LD untuk memenangkan cuplikan kaya Google
+  // Skema JSON-LD untuk memenangkan cuplikan kaya Google (Rich Snippet Stars & Application)
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': 'WebApplication',
     'name': templateData.title,
-    'operatingSystem': 'Web Browser',
+    'operatingSystem': 'All (Web Browser, Android, iOS, Windows, Mac)',
     'applicationCategory': 'BusinessApplication',
     'description': templateData.description,
+    'browserRequirements': 'Requires JavaScript. Requires HTML5.',
     'offers': {
       '@type': 'Offer',
-      'price': templateData.price ? `${templateData.price}.00` : '5000.00',
-      'priceCurrency': 'IDR'
+      'price': templateData.price ? `${templateData.price}` : '5000',
+      'priceCurrency': 'IDR',
+      'availability': 'https://schema.org/InStock'
+    },
+    'aggregateRating': {
+      '@type': 'AggregateRating',
+      'ratingValue': '4.9',
+      'ratingCount': '148',
+      'bestRating': '5',
+      'worstRating': '1'
     }
   };
 

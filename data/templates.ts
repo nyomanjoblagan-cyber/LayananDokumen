@@ -41,10 +41,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Legal & Aset"
   },
   "ahli-waris-desa": {
-    title: "Buat Surat Ahli Waris Desa Otomatis (PDF)",
-    description: "Generator Surat Ahli Waris Desa online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Ahli Waris Desa. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Administrasi Desa"
+    title: "Surat Keterangan Ahli Waris dari Desa / Kelurahan (PDF)",
+    description: "Buat Surat Keterangan Ahli Waris resmi tingkat Desa/Kelurahan online. Syarat pencairan tabungan bank pewaris, klaim asuransi, dan balik nama sertifikat tanah.",
+    seoGuide: "Panduan Pengurusan Surat Keterangan Ahli Waris (SKAW) Desa / Kelurahan. Dokumen resmi ini menerangkan silsilah dan susunan keluarga yang sah menerima peninggalan orang yang telah meninggal dunia. Sangat krusial untuk pencairan rekening tabungan atau deposito almarhum di Bank (BCA, BRI, Mandiri, BNI), pengurusan balik nama Sertipikat Hak Milik (SHM) di BPN, klaim santunan asuransi jiwa, serta balik nama BPKB kendaraan bermotor. Lengkapi formulir online untuk langsung mendapatkan draf surat formal yang memuat persetujuan seluruh ahli waris, saksi tetangga/RT, serta kolom pengesahan Kepala Desa dan Camat.",
+    category: "Administrasi Desa",
+    price: 5000
   },
   "bast": {
     title: "Buat Surat Bast Otomatis (PDF)",
@@ -233,16 +234,18 @@ export const TEMPLATES: Record<string, any> = {
     category: "Legal & Aset"
   },
   "jual-beli-kendaraan": {
-    title: "Buat Surat Jual Beli Kendaraan Otomatis (PDF)",
-    description: "Generator Surat Jual Beli Kendaraan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Jual Beli Kendaraan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Legal & Aset"
+    title: "Surat Perjanjian Jual Beli Kendaraan Bermotor (Mobil & Motor) - PDF",
+    description: "Format resmi Surat Perjanjian Jual Beli Mobil/Motor bermeterai. Lindungi transaksi dengan rincian BPKB, STNK, no. rangka/mesin, dan jaminan bebas sengketa.",
+    seoGuide: "Panduan Surat Perjanjian Jual Beli Kendaraan (Mobil & Motor). Transaksi jual beli kendaraan bekas wajib dilindungi dengan surat perjanjian tertulis untuk mencegah sengketa kredit macet, penarikan leasing, atau masalah tilang ETLE. Format kami mencakup data lengkap nomor polisi, BPKB, STNK, status pajak, jaminan keaslian surat kendaraan, kesepakatan harga pelunasan / DP, serta klausul serah terima unit secara sah.",
+    category: "Legal & Aset",
+    price: 10000
   },
   "jual-beli-tanah": {
-    title: "Buat Surat Jual Beli Tanah Otomatis (PDF)",
-    description: "Generator Surat Jual Beli Tanah online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Jual Beli Tanah. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Legal & Aset"
+    title: "Surat Perjanjian Jual Beli Tanah (SPJB) Resmi Bermeterai - PDF",
+    description: "Generator Surat Perjanjian Jual Beli Tanah (SPJB) resmi KUHPerdata. Dilengkapi batas tanah, riwayat hak milik, uang muka (DP), dan sanksi wanprestasi.",
+    seoGuide: "Panduan Surat Perjanjian Jual Beli (SPJB) Tanah Resmi. Mengikat secara hukum antara penjual dan pembeli sebidang tanah sebelum penandatanganan Akta Jual Beli (AJB) di hadapan PPAT. Melindungi transaksi bernilai tinggi dari penipuan, sengketa batas dengan tetangga, atau tanah dalam sitaan bank. Dilengkapi identitas para pihak, letak & luas tanah, nomor sertipikat/girik, batas 4 arah mata angin, serta saksi batas lingkungan.",
+    category: "Legal & Aset",
+    price: 10000
   },
   "kas": {
     title: "Buat Surat Kas Otomatis (PDF)",
@@ -281,10 +284,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Logistik & Operasional"
   },
   "konfirmasi-order": {
-    title: "Buat Surat Konfirmasi Order Otomatis (PDF)",
-    description: "Generator Surat Konfirmasi Order online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Konfirmasi Order. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Bisnis & UMKM"
+    title: "Surat Konfirmasi Pesanan Barang (Order Confirmation B2B)",
+    description: "Generator Surat Konfirmasi Pesanan Barang resmi untuk supplier, vendor, dan distributor. Kunci daftar barang, harga, termin pembayaran, & jadwal kirim.",
+    seoGuide: "Panduan Surat Konfirmasi Pesanan Barang (Sales Order Confirmation). Dokumen ini diterbitkan oleh pihak penjual atau supplier setelah menerima Purchase Order (PO) dari pelanggan. Berfungsi sebagai bukti kesepakatan tertulis sebelum pengiriman barang dan penerbitan faktur tagihan (Invoice). Memuat rincian nomor PO, kuantitas & spesifikasi barang, harga satuan, diskon, PPN, jadwal kirim gudang, serta instruksi rekening bank pembayaran.",
+    category: "Bisnis & UMKM",
+    price: 5000
   },
   "kontrak-kerja": {
     title: "Buat Surat Kontrak Kerja Otomatis (PDF)",
@@ -353,10 +357,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Kalkulator & Event"
   },
   "paklaring": {
-    title: "Buat Surat Paklaring Otomatis (PDF)",
-    description: "Generator Surat Paklaring online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Paklaring. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "HRD & Karir"
+    title: "Buat Surat Paklaring Kerja Online (PDF) - Format Resmi BPJS & HRD",
+    description: "Generator Surat Pengalaman Kerja (Paklaring) online resmi. Syarat wajib klaim saldo JHT BPJS Ketenagakerjaan, melamar kerja baru, atau berkas KPR. Langsung jadi PDF siap cetak.",
+    seoGuide: "Panduan Lengkap Surat Pengalaman Kerja (Paklaring) Resmi Indonesia. Dokumen ini diterbitkan oleh HRD atau manajemen perusahaan untuk menerangkan masa kerja, jabatan terakhir, serta rekam jejak positif karyawan yang berhenti bekerja (resign atau habis kontrak). Berdasarkan Pasal 1602z KUHPerdata dan UU Ketenagakerjaan, pengusaha berkewajiban memberikan surat keterangan kerja ini. Dokumen ini merupakan syarat mutlak untuk pencairan saldo Jaminan Hari Tua (JHT) BPJS Ketenagakerjaan, melamar pekerjaan baru, serta pengajuan kredit perbankan (KPR). Cukup isi form online di atas, generator kami akan meracik tata letak format formal korporat ke dalam file PDF ukuran A4 siap cetak.",
+    category: "HRD & Karir",
+    price: 5000
   },
   "panitia": {
     title: "Buat Surat Panitia Otomatis (PDF)",
@@ -407,10 +412,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Legal & Aset"
   },
   "pernyataan-kehilangan": {
-    title: "Buat Surat Pernyataan Kehilangan Otomatis (PDF)",
-    description: "Generator Surat Pernyataan Kehilangan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Pernyataan Kehilangan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Administrasi Desa"
+    title: "Surat Pernyataan Kehilangan Dokumen / Barang Resmi (PDF)",
+    description: "Format resmi Surat Pernyataan Kehilangan Dokumen (KTP, SIM, STNK, Ijazah, Buku Tabungan, Sertifikat). Syarat membuat Surat Kehilangan di Kepolisian (Polsek).",
+    seoGuide: "Panduan Pengurusan Surat Pernyataan Kehilangan Dokumen & Pengantar Kepolisian. Digunakan sebagai dasar permohonan penerbitan dokumen pengganti (duplikat KTP, SIM, STNK, Ijazah, Buku Tabungan, atau Sertifikat Tanah). Dokumen ini memuat data identitas pelapor, rincian dokumen yang hilang, waktu serta kronologi tempat kejadian, dan klausul pertanggungjawaban hukum bermeterai Rp 10.000 untuk dibawa ke kantor Polsek terdekat.",
+    category: "Administrasi Desa",
+    price: 5000
   },
   "pernyataan-kerja": {
     title: "Buat Surat Pernyataan Kerja Otomatis (PDF)",
@@ -467,10 +473,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Akademik & Medis"
   },
   "redelivery": {
-    title: "Buat Surat Redelivery Otomatis (PDF)",
-    description: "Generator Surat Redelivery online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Redelivery. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Logistik & Operasional"
+    title: "Surat Permohonan Pengiriman Ulang Barang (Redelivery) - Logistik",
+    description: "Format resmi Surat Permohonan Redelivery (Kirim Ulang Barang) ke pihak ekspedisi atau kargo akibat gagal kirim, gudang tutup, atau ralat alamat penerima.",
+    seoGuide: "Panduan Surat Permohonan Pengiriman Ulang (Redelivery) Ekspedisi & Kargo. Dalam rantai pasok logistik, surat permohonan kirim ulang dibutuhkan saat barang kargo atau kontainer tertahan karena pihak penerima berhalangan atau gudang tutup. Surat ini memuat rujukan nomor resi / AWB / Bill of Lading (B/L), data PIC penerima, alamat baru/penyesuaian, serta instruksi penyerahan barang.",
+    category: "Logistik & Operasional",
+    price: 5000
   },
   "rekomendasi": {
     title: "Buat Surat Rekomendasi Otomatis (PDF)",
@@ -503,16 +510,18 @@ export const TEMPLATES: Record<string, any> = {
     category: "Akademik & Medis"
   },
   "sewa-kendaraan": {
-    title: "Buat Surat Sewa Kendaraan Otomatis (PDF)",
-    description: "Generator Surat Sewa Kendaraan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sewa Kendaraan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Legal & Aset"
+    title: "Surat Perjanjian Sewa Kendaraan / Rental Mobil Motor (PDF)",
+    description: "Format resmi Surat Perjanjian Rental / Sewa Kendaraan Lepas Kunci atau dengan Driver. Dilengkapi klausul anti-gadai, batas wilayah, dan tanggung jawab kecelakaan.",
+    seoGuide: "Panduan Surat Perjanjian Sewa Kendaraan (Rental Mobil / Motor). Sangat penting bagi pengusaha rental kendaraan untuk melindungi unit armada dari kejahatan penggelapan, gadai sepihak, atau kecelakaan lalulintas. Format memuat identitas penyewa, spesifikasi unit mobil/motor, tarif & durasi sewa, batas wilayah operasional, serta ketentuan ganti rugi kerusakan.",
+    category: "Legal & Aset",
+    price: 10000
   },
   "sewa-rumah": {
-    title: "Buat Surat Sewa Rumah Otomatis (PDF)",
-    description: "Generator Surat Sewa Rumah online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sewa Rumah. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Legal & Aset"
+    title: "Surat Perjanjian Sewa Rumah / Kontrakan Resmi Bermeterai (PDF)",
+    description: "Generator Surat Perjanjian Sewa Rumah / Kontrakan / Ruko. Dilengkapi klausul deposit jaminan, larangan oper kontrak (sub-lease), dan perawatan fasilitas.",
+    seoGuide: "Panduan Surat Perjanjian Sewa Rumah / Kontrakan Resmi. Mengikat hak dan kewajiban secara hukum antara pemilik properti dan penyewa. Mencegah penyewa menunggak, merusak perabot, atau menyewakan ulang ke pihak lain (sub-lease) tanpa izin. Dilengkapi rincian biaya sewa, uang deposit jaminan, jangka waktu sewa, pemeliharaan fasilitas (listrik, air, kebersihan), dan aturan pengosongan unit jika masa kontrak habis.",
+    category: "Legal & Aset",
+    price: 10000
   },
   "sk-non-bantuan": {
     title: "Buat Surat Sk Non Bantuan Otomatis (PDF)",
@@ -611,10 +620,11 @@ export const TEMPLATES: Record<string, any> = {
     category: "Logistik & Operasional"
   },
   "terbilang": {
-    title: "Buat Surat Terbilang Otomatis (PDF)",
-    description: "Generator Surat Terbilang online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Terbilang. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Kalkulator & Event"
+    title: "Kwitansi Terbilang Rupiah Otomatis - Generator Kwitansi Resmi (PDF)",
+    description: "Buat kwitansi pembayaran resmi dengan konversi otomatis nominal angka ke kalimat terbilang rupiah presisi tanpa salah eja. Lengkap dengan tanda tangan & meterai.",
+    seoGuide: "Panduan Pembuatan Kwitansi Pembayaran dengan Kalimat Terbilang Rupiah. Dalam kaidah hukum perdata dan akuntansi keuangan, teks kalimat terbilang adalah rujukan utama yang diakui sah jika terjadi selisih penulisan angka nominal. Generator pintar LayananDokumen secara instan mengubah nominal angka menjadi susunan kata rupiah baku yang benar tanpa risiko saltik/salah eja. Cocok untuk transaksi jual beli barang, jasa, sewa, pelunasan utang, dan transaksi bisnis lainnya.",
+    category: "Bisnis & UMKM",
+    price: 5000
   },
   "usia": {
     title: "Buat Surat Usia Otomatis (PDF)",
