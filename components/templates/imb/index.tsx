@@ -125,7 +125,7 @@ function IMBBuilder() {
                  <tbody>
                     <tr><td className="w-20">Nomor</td><td className="w-2">:</td><td>-</td></tr>
                     <tr><td>Lampiran</td><td>:</td><td>1 (Satu) Berkas</td></tr>
-                    <tr><td className="align-top">Perihal</td><td className="align-top">:</td><td className="font-bold underline decoration-1 underline-offset-2">Permohonan Izin Mendirikan Bangunan (IMB) / Persetujuan Bangunan Gedung (PBG)</td></tr>
+                    <tr><td className="align-top">Perihal</td><td className="align-top">:</td><td className="font-bold underline decoration-1 underline-offset-2">Permohonan Persetujuan Bangunan Gedung (PBG / eks-IMB)</td></tr>
                  </tbody>
                </table>
             </div>
@@ -158,7 +158,7 @@ function IMBBuilder() {
           </div>
 
           <div className="">
-              <p className="mb-4">Dengan ini mengajukan permohonan Izin Mendirikan Bangunan (IMB) / Persetujuan Bangunan Gedung (PBG) untuk mendirikan / mengubah / memperluas / mengurangi bangunan gedung dengan rincian sebagai berikut:</p>
+              <p className="mb-4">Dengan ini mengajukan permohonan Persetujuan Bangunan Gedung (PBG / pengganti IMB sesuai PP No. 16 Tahun 2021) untuk mendirikan / mengubah / memperluas / mengurangi bangunan gedung dengan rincian sebagai berikut:</p>
     
               <div className="bg-slate-50 p-5 border border-slate-200 font-sans text-[10pt] mb-6 space-y-1.5">
                   <div className="grid grid-cols-[170px_10px_1fr]"><span>Fungsi Bangunan</span><span>:</span><span className="font-bold">{data.buildingFunction}</span></div>
@@ -237,7 +237,7 @@ function IMBBuilder() {
             </Link>
             <div className="h-6 w-px bg-slate-700 mx-1"></div>
             <div className="flex flex-col">
-              <h1 className="font-black text-sm tracking-widest uppercase text-white">Permohonan IMB/PBG</h1>
+              <h1 className="font-black text-sm tracking-widest uppercase text-white">Permohonan PBG (eks-IMB)</h1>
             </div>
           </div>
           <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-sky-600 hover:bg-sky-500 px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-sky-900/50 active:scale-95 flex items-center gap-2 transition-all">

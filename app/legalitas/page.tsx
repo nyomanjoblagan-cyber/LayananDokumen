@@ -149,7 +149,12 @@ function LegalitasContent() {
                     </div>
 
                     <div>
-                       <h3 className="font-bold text-slate-900 text-base mb-2">3. Batasan Tanggung Jawab</h3>
+                       <h3 className="font-bold text-slate-900 text-base mb-2">3. Kewenangan Pejabat, Pajak, &amp; Estimasi Perhitungan</h3>
+                       <p>Draf surat pengantar atau keterangan desa/RT-RW maupun administrasi instansi hanya sah apabila diajukan, diverifikasi, dan ditandatangani oleh pejabat berwenang setempat. Demikian pula alat kalkulasi (PPh 21, Pajak Tanah, Pesangon, KPR) hanya menyajikan <strong>estimasi awal</strong> dan bukan pengganti nasihat pajak/hukum resmi maupun Faktur Pajak DJP.</p>
+                    </div>
+
+                    <div>
+                       <h3 className="font-bold text-slate-900 text-base mb-2">4. Batasan Tanggung Jawab</h3>
                        <p>Pengembang dan pemilik situs tidak bertanggung jawab atas kerugian langsung, tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan dokumen yang dihasilkan oleh alat ini. Pengguna bertanggung jawab penuh atas isi dan penggunaan dokumen tersebut.</p>
                     </div>
                  </div>

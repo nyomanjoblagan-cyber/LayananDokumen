@@ -7,9 +7,9 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "hutang-piutang": {
-    title: "Buat Surat Perjanjian Hutang Piutang Otomatis",
-    description: "Generator Surat Perjanjian Hutang Piutang online. Buat surat utang resmi bermeterai dengan jaminan atau tanpa jaminan dalam hitungan detik.",
-    seoGuide: "Surat Perjanjian Hutang Piutang sangat penting untuk memberikan kekuatan hukum (legalitas) saat meminjamkan uang. Dokumen ini dilengkapi pasal penyelesaian sengketa, denda keterlambatan, dan klausul jaminan (opsional).",
+    title: "Buat Surat Perjanjian Hutang Piutang (Cicilan & Jaminan) Otomatis",
+    description: "Generator draf Surat Perjanjian Hutang Piutang lengkap dengan skema cicilan bertahap, denda keterlambatan, dan klausul jaminan bermeterai.",
+    seoGuide: "Draf Surat Perjanjian Hutang Piutang membantu memberikan kepastian hukum perdata saat meminjamkan uang secara cicilan atau dengan jaminan aset. Dilengkapi pasal penyelesaian sengketa, denda keterlambatan, dan rincian jadwal pembayaran.",
     category: "Legal & Aset",
     price: 10000
   },
@@ -35,15 +35,15 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "ahli-waris": {
-    title: "Buat Surat Ahli Waris Otomatis (PDF)",
-    description: "Generator Surat Ahli Waris online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Ahli Waris. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Buat Surat Kesepakatan Pembagian Ahli Waris Keluarga (PDF)",
+    description: "Generator draf Surat Pernyataan dan Kesepakatan Pembagian Harta Waris antar anggota keluarga ahli waris.",
+    seoGuide: "Panduan penyusunan draf Kesepakatan Ahli Waris keluarga secara musyawarah untuk pembagian aset peninggalan pewaris. Disarankan untuk ditandatangani bermeterai oleh seluruh ahli waris, saksi, dan diketahui pejabat desa/notaris terkait.",
     category: "Legal & Aset"
   },
   "ahli-waris-desa": {
-    title: "Surat Keterangan Ahli Waris dari Desa / Kelurahan (PDF)",
-    description: "Buat Surat Keterangan Ahli Waris resmi tingkat Desa/Kelurahan online. Syarat pencairan tabungan bank pewaris, klaim asuransi, dan balik nama sertifikat tanah.",
-    seoGuide: "Panduan Pengurusan Surat Keterangan Ahli Waris (SKAW) Desa / Kelurahan. Dokumen resmi ini menerangkan silsilah dan susunan keluarga yang sah menerima peninggalan orang yang telah meninggal dunia. Sangat krusial untuk pencairan rekening tabungan atau deposito almarhum di Bank (BCA, BRI, Mandiri, BNI), pengurusan balik nama Sertipikat Hak Milik (SHM) di BPN, klaim santunan asuransi jiwa, serta balik nama BPKB kendaraan bermotor. Lengkapi formulir online untuk langsung mendapatkan draf surat formal yang memuat persetujuan seluruh ahli waris, saksi tetangga/RT, serta kolom pengesahan Kepala Desa dan Camat.",
+    title: "Draf Surat Keterangan Ahli Waris Tingkat Desa / Kelurahan (PDF)",
+    description: "Contoh format dan draf permohonan Surat Keterangan Ahli Waris tingkat Desa/Kelurahan untuk ditandatangani Kepala Desa/Lurah & Camat.",
+    seoGuide: "Panduan Pengurusan Draf Surat Keterangan Ahli Waris (SKAW) Desa / Kelurahan. Format ini berfungsi sebagai draf bantu sebelum diajukan dan disahkan secara resmi oleh Ketua RT/RW, Kepala Desa/Lurah, dan Camat berwenang untuk keperluan pencairan bank pewaris, klaim asuransi, atau balik nama sertifikat tanah.",
     category: "Administrasi Desa",
     price: 5000
   },
@@ -58,12 +58,6 @@ export const TEMPLATES: Record<string, any> = {
     description: "Generator Surat Beasiswa online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
     seoGuide: "Panduan lengkap mengenai Surat Beasiswa. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
     category: "Akademik & Medis"
-  },
-  "bebas-narkoba": {
-    title: "Buat Surat Bebas Narkoba Otomatis (PDF)",
-    description: "Generator Surat Bebas Narkoba online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Bebas Narkoba. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "HRD & Karir"
   },
   "beda-nama": {
     title: "Buat Surat Beda Nama Otomatis (PDF)",
@@ -90,10 +84,10 @@ export const TEMPLATES: Record<string, any> = {
     category: "Administrasi Desa"
   },
   "business-plan": {
-    title: "Buat Surat Business Plan Otomatis (PDF)",
-    description: "Generator Surat Business Plan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Business Plan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Kalkulator & Event"
+    title: "Buat Template Business Plan / Proposal Usaha (PDF)",
+    description: "Generator draf Business Plan / Proposal Bisnis untuk UMKM, pengajuan modal investor, atau kredit usaha.",
+    seoGuide: "Panduan menyusun draf Business Plan yang terstruktur meliputi ringkasan eksekutif, analisis pasar, rencana operasional, dan proyeksi keuangan usaha.",
+    category: "Bisnis & UMKM"
   },
   "cuti-karyawan": {
     title: "Buat Surat Cuti Karyawan Otomatis (PDF)",
@@ -126,9 +120,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "Bisnis & UMKM"
   },
   "domisili": {
-    title: "Buat Surat Domisili Otomatis (PDF)",
-    description: "Generator Surat Domisili online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Domisili. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Surat Keterangan Domisili (Untuk TTD Desa/Kelurahan)",
+    description: "Contoh format dan draf permohonan Surat Keterangan Domisili Warga/Usaha untuk diajukan dan ditandatangani Ketua RT/RW & Kepala Desa/Lurah.",
+    seoGuide: "Draf bantu penyusunan Surat Keterangan Domisili. Wajib dibawa ke kantor RT/RW dan Desa/Kelurahan setempat untuk verifikasi data dan penandatanganan resmi oleh pejabat berwenang.",
     category: "Administrasi Desa"
   },
   "donasi": {
@@ -138,15 +132,15 @@ export const TEMPLATES: Record<string, any> = {
     category: "Kalkulator & Event"
   },
   "donor": {
-    title: "Buat Surat Donor Otomatis (PDF)",
-    description: "Generator Surat Donor online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Donor. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Contoh Format Surat Keterangan Donor Darah/Organ (Referensi)",
+    description: "Contoh format referensi administrasi donor darah/organ. Hanya sah apabila diterbitkan dan ditandatangani oleh petugas PMI atau fasilitas kesehatan berwenang.",
+    seoGuide: "Format referensi administrasi donor darah/organ untuk edukasi dan persiapan berkas. Dokumen medis resmi wajib dikeluarkan langsung oleh PMI atau rumah sakit berwenang.",
     category: "Akademik & Medis"
   },
   "faktur-pajak": {
-    title: "Buat Surat Faktur Pajak Otomatis (PDF)",
-    description: "Generator Surat Faktur Pajak online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Faktur Pajak. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Format Invoice & Nota Pajak UMKM (Non-DJP / Bantu Internal)",
+    description: "Generator format invoice dan nota tagihan PPN/PPh bantu untuk pembukuan internal UMKM. Bukan Faktur Pajak resmi Direktorat Jenderal Pajak (e-Faktur/Coretax).",
+    seoGuide: "Alat bantu penyusunan invoice komersial dengan rincian perhitungan PPN dan PPh untuk keperluan pembukuan internal atau penagihan UMKM. Penting: Dokumen ini merupakan format bantu internal dan bukan Faktur Pajak resmi DJP (e-Faktur / Coretax).",
     category: "Bisnis & UMKM"
   },
   "finance": {
@@ -186,15 +180,15 @@ export const TEMPLATES: Record<string, any> = {
     category: "Logistik & Operasional"
   },
   "hutang": {
-    title: "Buat Surat Hutang Otomatis (PDF)",
-    description: "Generator Surat Hutang online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Hutang. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Buat Surat Pengakuan Hutang Sederhana (Lunas Sekaligus) - PDF",
+    description: "Generator draf Surat Pengakuan & Perjanjian Hutang sederhana dengan skema pelunasan sekaligus dan opsi jaminan.",
+    seoGuide: "Format ringkas Surat Pengakuan / Perjanjian Hutang untuk pinjaman perorangan dengan jatuh tempo pelunasan sekaligus. Untuk pinjaman berjangka cicilan dengan klausul lebih rinci, tersedia pula format Perjanjian Hutang Piutang lengkap.",
     category: "Legal & Aset"
   },
   "imb": {
-    title: "Buat Surat Imb Otomatis (PDF)",
-    description: "Generator Surat Imb online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Imb. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Surat Permohonan PBG (Persetujuan Bangunan Gedung / eks-IMB)",
+    description: "Generator draf Surat Permohonan Persetujuan Bangunan Gedung (PBG, pengganti IMB sesuai UU Cipta Kerja) untuk diajukan ke DPMPTSP setempat.",
+    seoGuide: "Panduan penyusunan draf permohonan Persetujuan Bangunan Gedung (PBG), yang secara resmi menggantikan istilah Izin Mendirikan Bangunan (IMB) berdasarkan UU Cipta Kerja dan PP No. 16 Tahun 2021. Gunakan draf ini sebagai permohonan awal yang wajib dilengkapi dokumen teknis dan diajukan ke DPMPTSP / SIMBG.",
     category: "Administrasi Desa"
   },
   "izin-barang": {
@@ -210,16 +204,16 @@ export const TEMPLATES: Record<string, any> = {
     category: "Administrasi Desa"
   },
   "izin-pasangan": {
-    title: "Buat Surat Izin Pasangan Otomatis (PDF)",
-    description: "Generator Surat Izin Pasangan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Izin Pasangan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Akademik & Medis"
+    title: "Buat Surat Izin Pasangan (Kredit Bank / Kerja Luar Negeri) - PDF",
+    description: "Generator draf Surat Izin Suami / Istri bermeterai untuk pengajuan kredit bank, agunan aset bersama, atau bekerja ke luar negeri.",
+    seoGuide: "Panduan penyusunan Surat Izin Pasangan (Suami/Istri) sebagai syarat legalitas persetujuan keluarga dalam pengajuan kredit perbankan atau penempatan kerja di luar negeri.",
+    category: "Legal & Aset"
   },
   "izin-renovasi": {
-    title: "Buat Surat Izin Renovasi Otomatis (PDF)",
-    description: "Generator Surat Izin Renovasi online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Izin Renovasi. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Logistik & Operasional"
+    title: "Buat Surat Permohonan Izin Renovasi Unit / Properti (PDF)",
+    description: "Generator draf Surat Permohonan Izin Renovasi apartemen, ruko, atau rumah untuk diajukan ke Building Management / Pengurus Lingkungan.",
+    seoGuide: "Draf surat permohonan izin renovasi yang memuat jadwal kerja, data kontraktor/vendor, jumlah pekerja, dan komitmen menjaga ketertiban bangunan bagi pihak Building Management atau RT/RW.",
+    category: "Legal & Aset"
   },
   "izin-sekolah": {
     title: "Buat Surat Izin Sekolah Otomatis (PDF)",
@@ -260,16 +254,10 @@ export const TEMPLATES: Record<string, any> = {
     category: "Lainnya"
   },
   "kematian": {
-    title: "Buat Surat Kematian Otomatis (PDF)",
-    description: "Generator Surat Kematian online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Kematian. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Surat Keterangan Kematian (Untuk TTD Pejabat Desa/Kelurahan)",
+    description: "Contoh format dan draf permohonan Surat Keterangan Kematian warga untuk ditandatangani Kepala Desa/Lurah atau pejabat berwenang.",
+    seoGuide: "Draf bantu administrasi Surat Keterangan Kematian sebagai pengantar pengurusan akta kematian di Dukcapil dan urusan ahli waris. Wajib diperiksa dan disahkan oleh pejabat desa/kelurahan berwenang.",
     category: "Administrasi Desa"
-  },
-  "ket-dokter": {
-    title: "Buat Surat Ket Dokter Otomatis (PDF)",
-    description: "Generator Surat Ket Dokter online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Ket Dokter. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Akademik & Medis"
   },
   "keterangan-penghasilan": {
     title: "Buat Surat Keterangan Penghasilan Otomatis (PDF)",
@@ -297,9 +285,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "HRD & Karir"
   },
   "kpr": {
-    title: "Buat Surat Kpr Otomatis (PDF)",
-    description: "Generator Surat Kpr online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Kpr. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Simulasi & Draf Aplikasi Pengajuan KPR (Estimasi Awal 2026)",
+    description: "Simulasi awal angsuran dan draf formulir pengajuan KPR properti. Bersifat estimasi awal, bukan persetujuan kredit atau nasihat keuangan resmi.",
+    seoGuide: "Panduan simulasi awal pengajuan Kredit Pemilikan Rumah (KPR) tahun 2026. Suku bunga, biaya provisi, dan persetujuan kredit sepenuhnya mengikuti kebijakan masing-masing bank.",
     category: "Kalkulator & Event"
   },
   "kuasa-pajak": {
@@ -351,9 +339,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "Administrasi Desa"
   },
   "pajak-tanah": {
-    title: "Buat Surat Pajak Tanah Otomatis (PDF)",
-    description: "Generator Surat Pajak Tanah online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Pajak Tanah. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Ket. PBB & Estimasi Awal Pajak Tanah (Acuan Umum 2026)",
+    description: "Contoh format draf surat keterangan PBB desa dan estimasi awal pajak tanah. Bersifat estimasi awal, bukan penetapan resmi DJP/Bapenda atau nasihat pajak.",
+    seoGuide: "Draf bantu format surat keterangan Pajak Bumi dan Bangunan (PBB) tingkat desa/kelurahan serta estimasi awal pajak pengalihan tanah (acuan umum tahun 2026). Tarif NJOP dan NPOPTKP berbeda di tiap daerah; pengesahan surat wajib dilakukan oleh pejabat desa/Bapenda berwenang.",
     category: "Kalkulator & Event"
   },
   "paklaring": {
@@ -437,9 +425,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "Legal & Aset"
   },
   "pesangon": {
-    title: "Buat Surat Pesangon Otomatis (PDF)",
-    description: "Generator Surat Pesangon online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Pesangon. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Kesepakatan & Estimasi Pesangon PHK (Acuan PP 35/2021 - 2026)",
+    description: "Draf Perjanjian Bersama PHK (Bipartit) dan estimasi awal kompensasi pesangon mengacu PP 35/2021. Bersifat estimasi awal, bukan nasihat hukum ketenagakerjaan.",
+    seoGuide: "Draf Perjanjian Bersama Bipartit dan estimasi awal pesangon PHK berdasarkan ketentuan umum PP No. 35 Tahun 2021 (acuan 2026). Nilai akhir hak pesangon, UPMK, dan UPH dapat berbeda sesuai jenis PHK, masa kerja, dan kebijakan PKB/Disnaker.",
     category: "Kalkulator & Event"
   },
   "phk": {
@@ -455,9 +443,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "Bisnis & UMKM"
   },
   "pph": {
-    title: "Buat Surat Pph Otomatis (PDF)",
-    description: "Generator Surat Pph online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Pph. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf & Estimasi Awal PPh 21 Form 1721-A1 (Acuan UU HPP 2026)",
+    description: "Generator draf referensi Bukti Potong PPh 21 dan estimasi awal tarif progresif Pasal 17 UU HPP (acuan 2026). Bukan nasihat pajak atau dokumen resmi Coretax DJP.",
+    seoGuide: "Draf referensi penghitungan estimasi awal PPh Pasal 21 dengan tarif progresif Pasal 17 UU HPP (acuan tahun 2026). Penghitungan bulanan dengan skema TER (PP 58/2023) dan pelaporan resmi tetap wajib menggunakan aplikasi resmi Coretax DJP.",
     category: "Kalkulator & Event"
   },
   "promosi": {
@@ -467,9 +455,9 @@ export const TEMPLATES: Record<string, any> = {
     category: "HRD & Karir"
   },
   "rawat-inap": {
-    title: "Buat Surat Rawat Inap Otomatis (PDF)",
-    description: "Generator Surat Rawat Inap online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Rawat Inap. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Contoh Format Surat Keterangan Rawat Inap (Referensi Faskes)",
+    description: "Contoh format referensi administrasi rawat inap fasilitas kesehatan. Hanya sah jika diterbitkan dan ditandatangani oleh dokter dan rumah sakit berwenang.",
+    seoGuide: "Format referensi administrasi keterangan rawat inap rumah sakit untuk keperluan edukasi format dokumen. Dokumen medis resmi hanya dapat diterbitkan oleh dokter dan fasilitas kesehatan yang merawat pasien.",
     category: "Akademik & Medis"
   },
   "redelivery": {
@@ -503,12 +491,6 @@ export const TEMPLATES: Record<string, any> = {
     seoGuide: "Panduan lengkap mengenai Surat Resign Akademik. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
     category: "Akademik & Medis"
   },
-  "rujukan": {
-    title: "Buat Surat Rujukan Otomatis (PDF)",
-    description: "Generator Surat Rujukan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Rujukan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Akademik & Medis"
-  },
   "sewa-kendaraan": {
     title: "Surat Perjanjian Sewa Kendaraan / Rental Mobil Motor (PDF)",
     description: "Format resmi Surat Perjanjian Rental / Sewa Kendaraan Lepas Kunci atau dengan Driver. Dilengkapi klausul anti-gadai, batas wilayah, dan tanggung jawab kecelakaan.",
@@ -524,21 +506,15 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "sk-non-bantuan": {
-    title: "Buat Surat Sk Non Bantuan Otomatis (PDF)",
-    description: "Generator Surat Sk Non Bantuan online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sk Non Bantuan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Surat Keterangan Tidak Menerima Bantuan (Untuk TTD Desa)",
+    description: "Contoh format dan draf permohonan Surat Keterangan Tidak Menerima Bantuan Sosial untuk ditandatangani Kepala Desa/Lurah berwenang.",
+    seoGuide: "Draf bantu pengurusan surat keterangan tidak menerima bantuan sosial untuk keperluan beasiswa atau administrasi desa. Wajib diajukan dan ditandatangani pejabat kelurahan/desa.",
     category: "Administrasi Desa"
   },
-  "skl": {
-    title: "Buat Surat Skl Otomatis (PDF)",
-    description: "Generator Surat Skl online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Skl. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Akademik & Medis"
-  },
   "sktm": {
-    title: "Buat Surat Sktm Otomatis (PDF)",
-    description: "Generator Surat Sktm online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sktm. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
+    title: "Draf Surat Keterangan Tidak Mampu / SKTM (Untuk TTD Desa/Kelurahan)",
+    description: "Contoh format dan draf permohonan SKTM untuk diajukan, diverifikasi, dan ditandatangani Kepala Desa/Lurah berwenang.",
+    seoGuide: "Draf bantu permohonan Surat Keterangan Tidak Mampu (SKTM) untuk keperluan pengajuan beasiswa, KIP, atau keringanan biaya pengobatan. Surat hanya sah setelah diverifikasi RT/RW dan ditandatangani pejabat desa/kelurahan.",
     category: "Administrasi Desa"
   },
   "sku": {
@@ -584,10 +560,10 @@ export const TEMPLATES: Record<string, any> = {
     category: "Akademik & Medis"
   },
   "surat-dinas": {
-    title: "Buat Surat Surat Dinas Otomatis (PDF)",
-    description: "Generator Surat Surat Dinas online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Surat Dinas. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Logistik & Operasional"
+    title: "Buat Surat Tugas Perjalanan Dinas (SPPD / Instansi) - PDF",
+    description: "Generator draf Surat Tugas Perjalanan Dinas (SPPD) untuk karyawan perusahaan atau pegawai instansi.",
+    seoGuide: "Panduan penyusunan Surat Tugas Perjalanan Dinas (SPPD) meliputi nama pegawai, tujuan tugas, agenda, jadwal keberangkatan dan kepulangan, serta pengesahan pimpinan.",
+    category: "HRD & Karir"
   },
   "surat-jalan": {
     title: "Buat Surat Surat Jalan Otomatis (PDF)",
@@ -627,10 +603,10 @@ export const TEMPLATES: Record<string, any> = {
     price: 5000
   },
   "usia": {
-    title: "Buat Surat Usia Otomatis (PDF)",
-    description: "Generator Surat Usia online. Isi form langsung jadi, cetak tanpa watermark, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Usia. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF yang siap cetak.",
-    category: "Kalkulator & Event"
+    title: "Draf Surat Keterangan Usia Belum Cukup Umur (Untuk TTD Desa)",
+    description: "Contoh format dan draf permohonan Surat Keterangan Usia anak/belum memiliki KTP untuk ditandatangani Kepala Desa/Lurah berwenang.",
+    seoGuide: "Draf bantu Surat Keterangan Usia untuk keperluan pendaftaran sekolah atau administrasi anak di bawah 17 tahun. Wajib diverifikasi dan ditandatangani oleh pejabat desa/kelurahan setempat.",
+    category: "Administrasi Desa"
   },
   "wasiat": {
     title: "Buat Surat Wasiat Otomatis (PDF)",

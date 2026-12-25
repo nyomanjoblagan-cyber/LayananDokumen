@@ -154,7 +154,8 @@ function FakturBuilder() {
           {/* HEADER INVOICE */}
           <div className="flex justify-between items-start border-b-[3px] border-black pb-4 mb-6 break-inside-avoid">
               <div className="w-1/2 pr-4">
-                  <h1 className="font-black text-2xl uppercase tracking-wider text-black mb-1">INVOICE / FAKTUR</h1>
+                  <h1 className="font-black text-2xl uppercase tracking-wider text-black mb-1">INVOICE / NOTA PAJAK UMKM</h1>
+                  <p className="text-[7.5pt] text-slate-500 italic mb-1">(Format Bantu Internal — Bukan Faktur Pajak Resmi DJP)</p>
                   <p className="font-bold text-[12pt]">{data.vendorName}</p>
                   <p className="text-slate-700 mt-1 whitespace-pre-wrap">{data.vendorAddress}</p>
                   <p className="mt-1"><span className="font-bold">NPWP:</span> {data.vendorNpwp}</p>
@@ -295,7 +296,7 @@ function FakturBuilder() {
             </Link>
             <div className="h-6 w-px bg-slate-700 mx-1"></div>
             <div className="flex flex-col">
-              <h1 className="font-black text-sm tracking-widest uppercase text-white">Faktur Pajak/Invoice</h1>
+              <h1 className="font-black text-sm tracking-widest uppercase text-white">Format Invoice Pajak (Non-DJP)</h1>
             </div>
           </div>
           <div className="flex items-center gap-3 relative">

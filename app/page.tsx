@@ -28,7 +28,7 @@ export default function HomePage() {
         { name: "Surat Penagihan (Debt)", href: "/tools/penagihan" },
         { name: "Surat Perintah Kerja (SPK)", href: "/tools/spk" },
         { name: "Laporan Kas Harian", href: "/tools/kas" },
-        { name: "Faktur Pajak UMKM", href: "/tools/faktur-pajak" },
+        { name: "Format Invoice Pajak UMKM (Non-DJP)", href: "/tools/faktur-pajak" },
         { name: "Jaminan (Garansi) Barang", href: "/tools/garansi" },
         { name: "Surat Pengaduan Konsumen", href: "/tools/pengaduan" },
         { name: "Perjanjian Distributor/Reseller", href: "/tools/distributor" },
@@ -42,6 +42,7 @@ export default function HomePage() {
         { name: "Surat Konfirmasi Pesanan", href: "/tools/konfirmasi-order" },
         { name: "Laporan Laba Rugi Sederhana", href: "/tools/laba-rugi" },
         { name: "Katalog & Deskripsi Produk", href: "/tools/katalog-deskripsi" },
+        { name: "Template Business Plan", href: "/tools/business-plan" },
       ]
     },
     {
@@ -50,16 +51,16 @@ export default function HomePage() {
       icon: Users, color: "text-blue-700", bgHeader: "bg-blue-50", border: "border-blue-100", accent: "border-l-blue-500",
       items: [
         { name: "Surat Lamaran Kerja", href: "/tools/lamaran" },
-        { name: "Surat Izin Orang Tua / Suami", href: "/tools/izin-ortu" },
+        { name: "Surat Izin Orang Tua / Suami (Kerja)", href: "/tools/izin-ortu" },
         { name: "CV Maker (ATS)", href: "/tools/cv" },
         { name: "Surat Kontrak Kerja (PKWT)", href: "/tools/kontrak-kerja" },
         { name: "Surat Tugas Dinas", href: "/tools/surat-tugas" },
+        { name: "Surat Perjalanan Dinas (SPPD)", href: "/tools/surat-dinas" },
         { name: "Surat Peringatan (SP)", href: "/tools/sp-karyawan" },
         { name: "Surat Keterangan Kerja / Paklaring", href: "/tools/paklaring" },
         { name: "Surat Resign / Pengunduran Diri", href: "/tools/resign" },
         { name: "Pakta Integritas / NDA", href: "/tools/nda" },
         { name: "Surat Rekomendasi Kerja", href: "/tools/rekomendasi" },
-        { name: "Surat Keterangan Bebas Narkoba", href: "/tools/bebas-narkoba" },
         { name: "Surat Pernyataan Tidak Terikat Kerja", href: "/tools/pernyataan-kerja" },
         { name: "Surat Izin Cuti/Hamil/Sakit", href: "/tools/cuti-karyawan" },
         { name: "Surat Pernyataan Tidak Menikah", href: "/tools/belum-nikah-hrd" },
@@ -78,13 +79,13 @@ export default function HomePage() {
         { name: "Surat Perjanjian Sewa Rumah / Ruko", href: "/tools/sewa-rumah" },
         { name: "Perjanjian Pinjam Pakai Tanah/Rumah", href: "/tools/pinjam-pakai" },
         { name: "Perjanjian Sewa Vila (Leasehold)", href: "/tools/sewa-vila" },
-        { name: "Surat Perjanjian Hutang Piutang", href: "/tools/hutang-piutang" },
+        { name: "Perjanjian Hutang Piutang (Cicilan & Jaminan)", href: "/tools/hutang-piutang" },
+        { name: "Surat Pengakuan Hutang Sederhana", href: "/tools/hutang" },
         { name: "Surat Somasi (Teguran Hukum)", href: "/tools/somasi" },
         { name: "Surat Perjanjian Pra-Nikah", href: "/tools/pra-nikah" },
-        { name: "Surat Perjanjian Hutang", href: "/tools/hutang" },
         { name: "Surat Kuasa", href: "/tools/surat-kuasa" },
         { name: "MoU Kerjasama", href: "/tools/mou" },
-        { name: "Surat Kesepakatan Ahli Waris", href: "/tools/ahli-waris" },
+        { name: "Surat Kesepakatan Pembagian Waris", href: "/tools/ahli-waris" },
         { name: "Surat Perjanjian Damai", href: "/tools/perjanjian-damai" },
         { name: "Draft Gugatan Cerai Pengadilan", href: "/tools/gugatan-cerai" },
         { name: "Kesepakatan Harta Gono-Gini", href: "/tools/gono-gini" },
@@ -96,6 +97,8 @@ export default function HomePage() {
         { name: "Surat Perjanjian Joint Venture", href: "/tools/joint-venture" },
         { name: "Surat Kuasa Urus Pajak", href: "/tools/kuasa-pajak" },
         { name: "Surat Perjanjian Franchise", href: "/tools/franchise" },
+        { name: "Permohonan Izin Renovasi Unit/Properti", href: "/tools/izin-renovasi" },
+        { name: "Surat Izin Pasangan (Kredit / Kerja LN)", href: "/tools/izin-pasangan" },
         { name: "Pernyataan Penguasaan Tanah (Sporadik)", href: "/tools/sporadik-tanah" },
         { name: "Pencabutan Laporan Polisi (Restorative)", href: "/tools/cabut-laporan" },
         { name: "Kesepakatan Hak Asuh Anak & Nafkah", href: "/tools/hak-asuh-anak" },
@@ -103,25 +106,26 @@ export default function HomePage() {
     },
     {
       group: "Administrasi Desa",
-      desc: "Surat keterangan warga.",
+      desc: "Draf permohonan & contoh format untuk pejabat berwenang.",
       icon: Landmark, color: "text-orange-700", bgHeader: "bg-orange-50", border: "border-orange-100", accent: "border-l-orange-500",
       items: [
-        { name: "Surat Pengantar RT/RW", href: "/tools/pengantar-rt" },
-        { name: "Surat Keterangan Usaha (SKU)", href: "/tools/sku" },
-        { name: "Surat Keterangan Domisili", href: "/tools/domisili" },
-        { name: "Surat Keterangan Tidak Mampu", href: "/tools/sktm" },
-        { name: "Surat Keterangan Belum Menikah", href: "/tools/belum-menikah" },
-        { name: "Surat Izin Keramaian", href: "/tools/izin-keramaian" },
-        { name: "Surat Kehilangan", href: "/tools/pernyataan-kehilangan" },
-        { name: "Surat Pernyataan Beda Nama", href: "/tools/beda-nama" },
-        { name: "Surat Pernyataan Belum Punya Rumah", href: "/tools/belum-punya-rumah" },
-        { name: "Surat Keterangan Kematian", href: "/tools/kematian" },
-        { name: "Surat Keterangan Penghasilan Orang Tua", href: "/tools/penghasilan-ortu" },
-        { name: "Surat Pernyataan Ahli Waris", href: "/tools/ahli-waris-desa" },
-        { name: "Surat Pengantar Nikah", href: "/tools/nikah" },
-        { name: "Surat Keterangan Tidak Terima Bantuan", href: "/tools/sk-non-bantuan" },
-        { name: "Surat IMB Sederhana", href: "/tools/imb" },
-        { name: "Surat Pernyataan Tanah Aman", href: "/tools/tanah-aman" },
+        { name: "Draf Pengantar RT/RW", href: "/tools/pengantar-rt" },
+        { name: "Draf Keterangan Usaha (SKU)", href: "/tools/sku" },
+        { name: "Draf Keterangan Domisili (TTD Desa)", href: "/tools/domisili" },
+        { name: "Draf Keterangan Tidak Mampu / SKTM", href: "/tools/sktm" },
+        { name: "Draf Keterangan Belum Menikah", href: "/tools/belum-menikah" },
+        { name: "Draf Permohonan Izin Keramaian", href: "/tools/izin-keramaian" },
+        { name: "Draf Pernyataan Kehilangan (Pengantar Polsek)", href: "/tools/pernyataan-kehilangan" },
+        { name: "Draf Pernyataan Beda Nama", href: "/tools/beda-nama" },
+        { name: "Draf Pernyataan Belum Punya Rumah", href: "/tools/belum-punya-rumah" },
+        { name: "Draf Keterangan Kematian (TTD Desa)", href: "/tools/kematian" },
+        { name: "Draf Penghasilan Orang Tua", href: "/tools/penghasilan-ortu" },
+        { name: "Draf Keterangan Ahli Waris (Desa)", href: "/tools/ahli-waris-desa" },
+        { name: "Draf Pengantar Nikah", href: "/tools/nikah" },
+        { name: "Draf Ket. Tidak Terima Bantuan", href: "/tools/sk-non-bantuan" },
+        { name: "Draf Permohonan PBG (eks-IMB)", href: "/tools/imb" },
+        { name: "Draf Pernyataan Tanah Aman", href: "/tools/tanah-aman" },
+        { name: "Draf Ket. Usia Belum Cukup Umur", href: "/tools/usia" },
       ]
     },
     {
@@ -131,9 +135,7 @@ export default function HomePage() {
       items: [
         { name: "Surat Jalan", href: "/tools/surat-jalan" },
         { name: "Berita Acara (BAST)", href: "/tools/bast" },
-        { name: "Surat Dinas Resmi", href: "/tools/surat-dinas" },
         { name: "Label Pengiriman", href: "/tools/label-pengiriman" },
-        { name: "Permohonan Izin Renovasi", href: "/tools/izin-renovasi" },
         { name: "Surat Keluar Masuk Barang", href: "/tools/izin-barang" },
         { name: "Surat Tanda Terima Barang", href: "/tools/tanda-terima" },
         { name: "Surat Klaim Asuransi Pengiriman", href: "/tools/klaim-asuransi" },
@@ -151,10 +153,8 @@ export default function HomePage() {
         { name: "Surat Izin Sakit Sekolah", href: "/tools/izin-sekolah" },
         { name: "Surat Permohonan Beasiswa", href: "/tools/beasiswa" },
         { name: "Surat Permohonan Magang", href: "/tools/magang" },
-        { name: "Surat Pernyataan Ortu", href: "/tools/pernyataan-ortu" },
-        { name: "Surat Izin Pasangan", href: "/tools/izin-pasangan" },
+        { name: "Surat Pernyataan Ortu (Kegiatan Sekolah)", href: "/tools/pernyataan-ortu" },
         { name: "Surat Sponsor Visa", href: "/tools/sponsor-visa" },
-        { name: "Ijazah Sementara (Surat Keterangan Lulus)", href: "/tools/skl" },
         { name: "Surat Undur Diri Sekolah/Kuliah", href: "/tools/resign-akademik" },
         { name: "Surat Permohonan Cuti Kuliah", href: "/tools/cuti-kuliah" },
         { name: "Surat Rekomendasi Dosen/Kepsek", href: "/tools/rekomendasi-akademik" },
@@ -165,13 +165,11 @@ export default function HomePage() {
     },
     {
       group: "Kesehatan",
-      desc: "Medis & rujukan.",
+      desc: "Contoh format referensi faskes & donor.",
       icon: Stethoscope, color: "text-cyan-700", bgHeader: "bg-cyan-50", border: "border-cyan-100", accent: "border-l-cyan-500",
       items: [
-        { name: "Surat Rujukan Medis", href: "/tools/rujukan" },
-        { name: "Surat Pernyataan Rawat Inap", href: "/tools/rawat-inap" },
-        { name: "Surat Keterangan Dokter Sederhana", href: "/tools/ket-dokter" },
-        { name: "Surat Donor Darah/Organ", href: "/tools/donor" },
+        { name: "Contoh Format Ket. Rawat Inap (Referensi)", href: "/tools/rawat-inap" },
+        { name: "Contoh Format Ket. Donor Darah/Organ", href: "/tools/donor" },
       ]
     },
     {
@@ -182,21 +180,19 @@ export default function HomePage() {
         { name: "Proposal Sponsorship", href: "/tools/sponsorship" },
         { name: "Surat Permohonan Donasi", href: "/tools/donasi" },
         { name: "Surat Pernyataan Penyelenggara", href: "/tools/panitia" },
-        { name: "Template Business Plan", href: "/tools/business-plan" },
       ]
     },
     {
-      group: "Kalkulator",
-      desc: "Hitungan finansial.",
+      group: "Kalkulator & Estimasi",
+      desc: "Estimasi awal (bukan nasihat pajak/hukum).",
       icon: Calculator, color: "text-violet-700", bgHeader: "bg-violet-50", border: "border-violet-100", accent: "border-l-violet-500",
       items: [
-        { name: "Terbilang Rupiah", href: "/tools/terbilang" },
-        { name: "Kalkulator KPR", href: "/tools/kpr" },
-        { name: "Hitung Diskon", href: "/tools/diskon" },
-        { name: "Hitung Usia", href: "/tools/usia" },
-        { name: "Pajak PPh 21", href: "/tools/pph" },
-        { name: "Pajak Jual Beli Tanah", href: "/tools/pajak-tanah" },
-        { name: "Kalkulator Pesangon", href: "/tools/pesangon" },
+        { name: "Kwitansi Terbilang Rupiah", href: "/tools/terbilang" },
+        { name: "Simulasi & Draf KPR (Estimasi)", href: "/tools/kpr" },
+        { name: "Persetujuan & Hitung Diskon", href: "/tools/diskon" },
+        { name: "Draf & Estimasi PPh 21 (Acuan 2026)", href: "/tools/pph" },
+        { name: "Draf Ket. PBB & Estimasi Pajak Tanah", href: "/tools/pajak-tanah" },
+        { name: "Draf & Estimasi Pesangon (PP 35/2021)", href: "/tools/pesangon" },
       ]
     }
   ];
@@ -235,9 +231,8 @@ export default function HomePage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-none">LayananDokumen</h1>
-                <span className="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded border border-emerald-200">BETA</span>
               </div>
-              <p className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">Pusat Administrasi Instan</p>
+              <p className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">Generator Draf Surat & Administrasi</p>
             </div>
           </Link>
           
@@ -279,9 +274,9 @@ export default function HomePage() {
                    </span>
                    <span className="text-[10px] font-bold text-emerald-700 tracking-wide uppercase">100% Gratis & Tanpa Login</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Dokumen Resmi <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">Lengkap & Instan.</span></h2>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Draf Dokumen <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">& Surat Siap Pakai.</span></h2>
                 <div className="text-sm md:text-base text-slate-600 max-w-xl leading-relaxed space-y-3">
-                   <p className="font-medium text-slate-700">Generator otomatis untuk surat menyurat, kontrak bisnis, legalitas aset, hingga administrasi desa. Tinggal isi formulir, jadi PDF siap cetak dalam hitungan detik.</p>
+                   <p className="font-medium text-slate-700">Generator draf otomatis untuk surat menyurat, kontrak bisnis, perjanjian aset, hingga permohonan administrasi desa. Tinggal isi formulir, jadi PDF siap cetak dalam hitungan detik.</p>
                    <p className="hidden md:block text-slate-500 text-sm">Didesain khusus untuk UMKM, karyawan, dan seluruh masyarakat Indonesia. Privasi 100% aman karena data diproses lokal di dalam browser Anda.</p>
                 </div>
              </div>
@@ -336,7 +331,7 @@ export default function HomePage() {
                         { name: "Surat Jual Beli Tanah", tag: "Legal", href: "/tools/jual-beli-tanah" },
                         { name: "Sewa Vila/Properti (Leasehold)", tag: "Properti", href: "/tools/sewa-vila" },
                         { name: "Surat Somasi (Teguran Hukum)", tag: "Legal", href: "/tools/somasi" },
-                        { name: "Kontrak IT Freelancer", tag: "Bisnis", href: "/tools/kontrak-it" },
+                        { name: "Kontrak IT Freelance", tag: "Bisnis", href: "/tools/kontrak-it" },
                         { name: "Draft Gugatan Cerai (Pengadilan)", tag: "Legal", href: "/tools/gugatan-cerai" },
                         { name: "Perjanjian Pemborong (Kontraktor)", tag: "Bisnis", href: "/tools/spk-pemborong" },
                       ].map((item, idx) => (
@@ -373,7 +368,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="relative flex items-center gap-2 text-emerald-600">
-            <span className="text-[10px] font-black uppercase tracking-widest hidden sm:block">Scroll Kebawah</span>
+            <span className="text-[10px] font-black uppercase tracking-widest hidden sm:block">Scroll ke Bawah</span>
             <div className="animate-bounce bg-emerald-600 text-white p-1.5 rounded-full shadow-lg">
               <ChevronDown size={16} strokeWidth={3} />
             </div>
@@ -478,7 +473,8 @@ export default function HomePage() {
           <div className="md:col-span-7 grid grid-cols-2 gap-6 text-[11px]">
             <div><h6 className="text-slate-900 font-semibold mb-2">Populer</h6>
               <ul className="space-y-1">
-                <li><Link href="/tools/hutang" className="hover:text-emerald-600">Hutang Piutang</Link></li>
+                <li><Link href="/tools/hutang-piutang" className="hover:text-emerald-600">Hutang Piutang</Link></li>
+                <li><Link href="/tools/paklaring" className="hover:text-emerald-600">Paklaring Kerja</Link></li>
                 <li><Link href="/tools/surat-kuasa" className="hover:text-emerald-600">Surat Kuasa</Link></li>
                 <li><Link href="/tools/katalog-deskripsi" className="text-emerald-600 font-bold flex items-center gap-1 hover:underline"><BookOpen size={12} /> Katalog Fungsi</Link></li>
               </ul>

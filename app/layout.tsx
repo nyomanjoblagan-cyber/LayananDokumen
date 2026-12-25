@@ -4,8 +4,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css"; 
 
 export const metadata: Metadata = {
-  title: "LayananDokumen.com - Pusat Administrasi & Surat Resmi",
-  description: "Platform penyusunan dokumen administratif. Gratis & Tanpa Login.",
+  title: "LayananDokumen.com - Generator Draf Surat & Administrasi",
+  description: "Platform penyusunan draf dokumen administratif, kontrak bisnis, dan surat menyurat. Gratis & Tanpa Login.",
   verification: { google: "tayBKyloVxPMxQEdM-zAI_pIqd90go0uw3KIovuWSyM" },
   metadataBase: new URL('https://layanandokumen.com'),
   icons: { icon: '/logo.png', shortcut: '/logo.png', apple: '/logo.png' },
