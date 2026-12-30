@@ -21,6 +21,7 @@ interface InlineStyleState {
   italics?: boolean;
   underline?: boolean;
   uppercase?: boolean;
+  preserveNewlines?: boolean;
   font?: string;
   sizeHalfPt?: number;
   color?: string;
@@ -58,8 +59,11 @@ function parseStyleOverrides(el: Element, inherited: InlineStyleState): InlineSt
 
   if (/\bfont-(bold|semibold|extrabold|black)\b/.test(cls)) next.bold = true;
   if (/\bitalics?\b/.test(cls) && /\bitalic\b/.test(cls)) next.italics = true;
-  if (/\bunderline\b/.test(cls)) next.underline = true;
+  if (/\bunderline\b/.test(cls) || (/\binline-block\b/.test(cls) && /\bborder-b\b/.test(cls))) {
+    next.underline = true;
+  }
   if (/\buppercase\b/.test(cls)) next.uppercase = true;
+  if (/\bwhitespace-pre(-line|-wrap)?\b/.test(cls)) next.preserveNewlines = true;
 
   // Map common Tailwind text size hints (in half-points)
   if (/\btext-3xl\b/.test(cls)) next.sizeHalfPt = 36;
@@ -75,6 +79,38 @@ function parseStyleOverrides(el: Element, inherited: InlineStyleState): InlineSt
   }
 
   return next;
+}
+
+function extractTailwindSizeHalfPt(cls: string): number | undefined {
+  const m = cls.match(/text-\[(8|8\.5|9|9\.5|10|10\.5|11|12|14|16|18)pt\]/);
+  return m ? Math.round(parseFloat(m[1]) * 2) : undefined;
+}
+
+function extractVerticalSpacing(cls: string): { before?: number; after?: number } {
+  const mapSpacing = (val: string): number | undefined => {
+    const n = parseFloat(val);
+    if (Number.isNaN(n)) return undefined;
+    // Scale Tailwind margin units (1 unit = 4px ≈ 3pt = 60 twips) cleanly
+    return Math.min(2400, Math.round(n * 55));
+  };
+
+  let before: number | undefined;
+  let after: number | undefined;
+
+  const mtMatch = cls.match(/\bmt-(\d+(?:\.\d+)?)\b/);
+  if (mtMatch) before = mapSpacing(mtMatch[1]);
+
+  const mbMatch = cls.match(/\bmb-(\d+(?:\.\d+)?)\b/);
+  if (mbMatch) after = mapSpacing(mbMatch[1]);
+
+  const myMatch = cls.match(/\bmy-(\d+(?:\.\d+)?)\b/);
+  if (myMatch) {
+    const v = mapSpacing(myMatch[1]);
+    if (before === undefined) before = v;
+    if (after === undefined) after = v;
+  }
+
+  return { before, after };
 }
 
 function getAlignment(el: Element): (typeof AlignmentType)[keyof typeof AlignmentType] | undefined {
@@ -97,6 +133,31 @@ function collectTextRuns(
 ): void {
   if (node.nodeType === Node.TEXT_NODE) {
     const raw = node.textContent ?? '';
+    if (style.preserveNewlines) {
+      const lines = raw.split(/\r?\n/);
+      lines.forEach((lineRaw, idx) => {
+        if (idx > 0) {
+          out.push(new TextRun({ break: 1 }));
+        }
+        let line = lineRaw.replace(/[ \t]+/g, ' ');
+        if (out.length === 0 && idx === 0) line = line.replace(/^\s+/, '');
+        if (!line) return;
+        const text = style.uppercase ? line.toUpperCase() : line;
+        out.push(
+          new TextRun({
+            text,
+            bold: style.bold,
+            italics: style.italics,
+            underline: style.underline ? { type: UnderlineType.SINGLE } : undefined,
+            font: style.font,
+            size: style.sizeHalfPt,
+            color: style.color,
+          })
+        );
+      });
+      return;
+    }
+
     let collapsed = normalizeWhitespace(raw);
     if (out.length === 0) collapsed = collapsed.replace(/^\s+/, '');
     if (!collapsed) return;
@@ -177,12 +238,19 @@ function estimateRowWidths(cells: Element[]): number[] {
   if (count === 3 && (cells[1].textContent || '').trim() === ':') {
     // Clean key : value proportions in percentages (sum 100)
     const firstCls = getClassList(cells[0]);
-    if (/\bw-(16|20|24)\b/.test(firstCls)) return [22, 4, 74];
-    if (/\bw-(28|32|36)\b/.test(firstCls)) return [30, 4, 66];
+    if (/\bw-(16|20|24)\b/.test(firstCls)) return [28, 5, 67];
+    if (/\bw-(28|32|36)\b/.test(firstCls)) return [32, 4, 64];
     return [34, 4, 62];
   }
   if (count === 2 && !(cells[0].textContent || '').trim()) {
     return [52, 48];
+  }
+  if (count === 2) {
+    const firstHasTable = Boolean(cells[0].querySelector('table'));
+    const secondIsRight = /\btext-right\b/.test(getClassList(cells[1]));
+    if (firstHasTable && secondIsRight) {
+      return [65, 35];
+    }
   }
   const base = Math.floor(100 / count);
   const widths = Array(count).fill(base);
@@ -600,12 +668,20 @@ function convertElementToBlocks(
     const cleaned = trimTrailingSpaceRuns(runs);
     if (cleaned.length === 0) return [];
 
+    const margins = extractVerticalSpacing(cls);
+    const isHeading = /^H[1-6]$/.test(el.tagName);
+    const indentMatch = cls.match(/\bindent-(\d+)\b/);
+    const firstLineTwip = indentMatch
+      ? convertMillimetersToTwip(Math.min(18, parseInt(indentMatch[1], 10) * 1.25))
+      : undefined;
+
     return [
       new Paragraph({
         alignment: align,
+        indent: firstLineTwip ? { firstLine: firstLineTwip } : undefined,
         spacing: {
-          before: /^H[1-6]$/.test(el.tagName) ? 120 : 0,
-          after: /^H[1-6]$/.test(el.tagName) ? 100 : 120,
+          before: margins.before ?? (isHeading ? 120 : 0),
+          after: margins.after ?? (isHeading ? 100 : 120),
           line: 276,
         },
         children: cleaned,
@@ -675,12 +751,22 @@ function convertElementToBlocks(
     !hasBottomBorder &&
     !/\bborder-l-/.test(cls);
 
+  const margins = extractVerticalSpacing(cls);
+
+  const isCompactStampBox = isBoxed && /\bw-(14|16|20|24)\b/.test(cls);
+
   return [
     new Paragraph({
       alignment: align,
+      indent: isCompactStampBox
+        ? {
+            left: convertMillimetersToTwip(18),
+            right: convertMillimetersToTwip(18),
+          }
+        : undefined,
       spacing: {
-        before: spacerTwips > 0 ? spacerTwips : 0,
-        after: 100,
+        before: spacerTwips > 0 ? spacerTwips : (margins.before ?? 0),
+        after: margins.after ?? 100,
         line: 276,
       },
       shading: /\bbg-slate-(50|100|200)\b/.test(cls)
@@ -723,13 +809,14 @@ export async function exportPrintRootToDocx(
     contentRoot = onlyChild;
   }
 
-  // Detect default document font from outer Kertas classes
+  // Detect default document font & size from outer Kertas classes
   const usesSans = /\bfont-sans\b/.test(paperClasses) && !/\bfont-serif\b/.test(paperClasses);
   const defaultFont = usesSans ? 'Arial' : 'Times New Roman';
+  const paperHalfPt = extractTailwindSizeHalfPt(paperClasses) ?? (usesSans ? 20 : 21);
 
   const baseStyle: InlineStyleState = {
     font: defaultFont,
-    sizeHalfPt: 22, // 11pt standard Indonesian formal doc
+    sizeHalfPt: paperHalfPt,
   };
 
   const childrenBlocks = convertContainerChildren(contentRoot, baseStyle);
@@ -744,7 +831,7 @@ export async function exportPrintRootToDocx(
         document: {
           run: {
             font: defaultFont,
-            size: 22,
+            size: paperHalfPt,
           },
           paragraph: {
             spacing: { line: 276 },
