@@ -21,21 +21,23 @@ export default function ViralWatermark({ url = 'https://layanandokumen.com' }: V
   // Render via portal agar bebas dari hambatan CSS parent (misalnya .no-print)
   return createPortal(
     <div className="viral-watermark hidden print:flex flex-col items-center justify-center gap-1">
-      <div className="bg-white p-1 rounded-sm shadow-sm opacity-50">
-        <QRCode value={url} size={64} style={{ width: '25mm', height: '25mm' }} />
+      <div className="bg-white/95 border border-slate-300 px-2 py-1.5 rounded shadow-sm flex flex-col items-center gap-1">
+        <span className="text-[7px] font-black uppercase tracking-wider text-rose-700">
+          DRAF GRATIS
+        </span>
+        <QRCode value={url} size={56} style={{ width: '20mm', height: '20mm' }} />
+        <span className="text-[7px] font-bold text-slate-800">
+          layanandokumen.com
+        </span>
       </div>
-      <span className="text-[7px] font-bold text-slate-800 opacity-60">
-        layanandokumen.com
-      </span>
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
           .viral-watermark {
             position: fixed !important;
             bottom: 8mm !important;
             right: 8mm !important;
-            opacity: 0.5 !important;
-            z-index: -1 !important;
-            /* Tambahan agar tidak menabrak teks/tanda tangan jika terlalu penuh */
+            opacity: 0.88 !important;
+            z-index: 2147483646 !important;
             pointer-events: none;
             display: flex !important;
           }

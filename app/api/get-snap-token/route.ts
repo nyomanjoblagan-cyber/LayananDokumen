@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { TEMPLATES } from '@/data/templates';
 
-// Daftar dokumen kategori premium dengan harga resmi Rp 10.000 (fallback jika docKey tidak langsung cocok)
-const PREMIUM_DOCS = new Set([
+// Fallback slug kategori menengah jika docKey tidak langsung cocok di master TEMPLATES
+const PRO_DOCS = new Set([
   'wasiat', 'kontrak-kerja', 'joint-venture', 'mou', 'franchise', 
   'jual-beli-tanah', 'jual-beli-kendaraan', 'sewa-rumah', 'sewa-kendaraan', 
   'business-plan', 'perjanjian-damai', 'nda', 'hibah', 'hutang',
@@ -20,14 +20,14 @@ export async function POST(request: Request) {
     }
 
     // PENGAMANAN HARGA (Anti Price-Tampering):
-    // Tentukan harga resmi mutlak di SERVER dari master data TEMPLATES
-    let authoritativePrice = 5000;
+    // Harga mutlak diambil dari master data TEMPLATES di server (minimal Rp 10.000)
+    let authoritativePrice = 10000;
     if (docKey && TEMPLATES[docKey] && typeof TEMPLATES[docKey].price === 'number') {
-      authoritativePrice = TEMPLATES[docKey].price;
+      authoritativePrice = Math.max(10000, TEMPLATES[docKey].price);
     } else {
       const normalizedKey = (docKey || documentName || '').toLowerCase().trim();
-      const isPremiumDoc = Array.from(PREMIUM_DOCS).some(k => normalizedKey.includes(k));
-      authoritativePrice = isPremiumDoc ? 10000 : 5000;
+      const isProDoc = Array.from(PRO_DOCS).some(k => normalizedKey.includes(k));
+      authoritativePrice = isProDoc ? 15000 : 10000;
     }
 
     // Tentukan Environment secara dinamis (Sandbox vs Production)
@@ -40,11 +40,18 @@ export async function POST(request: Request) {
     const secureOrderId = `LD-${Date.now()}-${Math.floor(Math.random() * 90000) + 10000}`;
 
     // Midtrans Snap API batasan ketat: item_details[].name MAKSIMAL 50 karakter!
-    let safeItemName = 'Cetak Dokumen Bebas Watermark';
+    let safeItemName = 'Paket Dokumen PDF + Word (.docx)';
     if (documentName && typeof documentName === 'string') {
       const clean = documentName.replace(/[\r\n\t]/g, ' ').trim();
       safeItemName = clean.length > 50 ? clean.slice(0, 47) + '...' : clean;
     }
+
+    const itemTierId =
+      authoritativePrice >= 25000
+        ? 'DOC-HIGHVALUE'
+        : authoritativePrice >= 15000
+        ? 'DOC-PREMIUM'
+        : 'DOC-STANDARD';
 
     const payload = {
       transaction_details: {
@@ -53,7 +60,7 @@ export async function POST(request: Request) {
       },
       item_details: [
         {
-          id: (authoritativePrice >= 10000 ? 'DOC-PREMIUM' : 'DOC-STANDARD').slice(0, 50),
+          id: itemTierId,
           price: authoritativePrice,
           quantity: 1,
           name: safeItemName,

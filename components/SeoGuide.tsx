@@ -33,7 +33,11 @@ export default function SeoGuide({ slug, data }: SeoGuideProps) {
             <ul className="space-y-2">
               <li className="flex items-start gap-2">
                 <CheckCircle size={14} className="text-emerald-500 mt-1 shrink-0" />
-                <span><strong>Otomatis & Cepat:</strong> Tidak perlu repot mengatur spasi, margin, atau *font* di Microsoft Word. Cukup isi form, dan sistem kami meraciknya secara presisi.</span>
+                <span><strong>PDF Siap Cetak &amp; Word (.docx) Bisa Diedit:</strong> Tersedia pilihan cetak PDF instan maupun unduhan file Microsoft Word (.docx) agar mudah disunting atau ditambah kop surat perusahaan.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle size={14} className="text-emerald-500 mt-1 shrink-0" />
+                <span><strong>Otomatis &amp; Cepat:</strong> Tidak perlu repot mengatur spasi, margin, atau <em>font</em> dari nol. Cukup isi form, dan sistem kami meraciknya secara presisi.</span>
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle size={14} className="text-emerald-500 mt-1 shrink-0" />

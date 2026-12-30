@@ -272,12 +272,12 @@ export default function HomePage() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                    </span>
-                   <span className="text-[10px] font-bold text-emerald-700 tracking-wide uppercase">100% Gratis & Tanpa Login</span>
+                   <span className="text-[10px] font-bold text-emerald-700 tracking-wide uppercase">Ekspor PDF &amp; Word (.docx) • Tanpa Login</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Draf Dokumen <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">& Surat Siap Pakai.</span></h2>
+                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Draf Dokumen <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">&amp; Surat Siap Pakai.</span></h2>
                 <div className="text-sm md:text-base text-slate-600 max-w-xl leading-relaxed space-y-3">
-                   <p className="font-medium text-slate-700">Generator draf otomatis untuk surat menyurat, kontrak bisnis, perjanjian aset, hingga permohonan administrasi desa. Tinggal isi formulir, jadi PDF siap cetak dalam hitungan detik.</p>
-                   <p className="hidden md:block text-slate-500 text-sm">Didesain khusus untuk UMKM, karyawan, dan seluruh masyarakat Indonesia. Privasi 100% aman karena data diproses lokal di dalam browser Anda.</p>
+                   <p className="font-medium text-slate-700">Generator draf otomatis untuk surat menyurat, kontrak bisnis, perjanjian aset, hingga permohonan administrasi desa. Tinggal isi formulir, jadi PDF siap cetak atau file Microsoft Word (.docx) dalam hitungan detik.</p>
+                   <p className="hidden md:block text-slate-500 text-sm">Didesain khusus untuk UMKM, HRD, karyawan, dan seluruh masyarakat Indonesia. Privasi 100% aman karena data diproses lokal di dalam browser Anda.</p>
                 </div>
              </div>
              <div className="max-w-lg relative group">
@@ -468,7 +468,7 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5 space-y-2">
             <h5 className="text-slate-900 font-bold text-sm flex items-center gap-2"><ShieldCheck size={16} className="text-emerald-600" />LayananDokumen.com</h5>
-            <p className="text-[11px] leading-relaxed text-slate-500 pr-4">Platform utilitas publik gratis. Praktis, Cepat, dan Aman.</p>
+            <p className="text-[11px] leading-relaxed text-slate-500 pr-4">Platform generator draf dokumen otomatis (PDF &amp; Word .docx). Praktis, Cepat, dan Aman.</p>
           </div>
           <div className="md:col-span-7 grid grid-cols-2 gap-6 text-[11px]">
             <div><h6 className="text-slate-900 font-semibold mb-2">Populer</h6>

@@ -2,8 +2,22 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Script from 'next/script';
-import { Printer, CheckCircle, Loader2, ShieldCheck, Lightbulb, AlertTriangle, RefreshCcw, X } from 'lucide-react';
+import {
+  Printer,
+  CheckCircle,
+  Loader2,
+  ShieldCheck,
+  Lightbulb,
+  AlertTriangle,
+  RefreshCcw,
+  X,
+  FileText,
+  FileCheck2,
+  Sparkles,
+} from 'lucide-react';
 import ViralWatermark from './ViralWatermark';
+import { TEMPLATES } from '@/data/templates';
+import { exportPrintRootToDocx } from '@/lib/exportDocx';
 
 interface PrintWrapperProps {
   documentName: string;
@@ -28,12 +42,13 @@ declare global {
   }
 }
 
-export default function PrintWrapper({ 
-  documentName, 
-  price 
+export default function PrintWrapper({
+  documentName,
+  price,
 }: PrintWrapperProps) {
   const [isPremium, setIsPremium] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isExportingDocx, setIsExportingDocx] = useState(false);
   const clientKey = process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY || '';
   const [isOpen, setIsOpen] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
@@ -52,6 +67,13 @@ export default function PrintWrapper({
     return documentName.toLowerCase().replace(/[^a-zA-Z0-9_-]/g, '_');
   }, [documentName]);
 
+  // Harga resmi diambil dari Single Source of Truth (TEMPLATES) agar selalu sinkron dengan server
+  const docKey = getDocKey();
+  const effectivePrice =
+    typeof TEMPLATES[docKey]?.price === 'number'
+      ? Math.max(10000, TEMPLATES[docKey].price)
+      : Math.max(10000, price);
+
   const getViralUrl = useCallback(() => {
     if (typeof window !== 'undefined') {
       const match = window.location.pathname.match(/\/tools\/([a-zA-Z0-9_-]+)/);
@@ -62,11 +84,56 @@ export default function PrintWrapper({
     return 'https://layanandokumen.com';
   }, []);
 
+  const syncSavedSession = useCallback(() => {
+    try {
+      const key = getDocKey();
+      const primaryAuthKey = 'layanandokumen_auth_' + key;
+      const legacyKey = 'layanandokumen_paid_' + key;
+
+      const rawAuth = localStorage.getItem(primaryAuthKey);
+      if (rawAuth) {
+        const authData = JSON.parse(rawAuth);
+        if (
+          authData.expiresAt &&
+          Number(authData.expiresAt) > Date.now() &&
+          authData.token &&
+          authData.order_id
+        ) {
+          setIsPremium(true);
+        }
+      } else {
+        const legacyExpiredAt = localStorage.getItem(legacyKey);
+        if (legacyExpiredAt && parseInt(legacyExpiredAt, 10) > Date.now()) {
+          setIsPremium(true);
+        }
+      }
+
+      const primaryPendingKey = 'layanandokumen_pending_order_' + key;
+      const legacyPendingKey =
+        'layanandokumen_pending_order_' + documentName.replace(/\s+/g, '_');
+      const savedPendingId =
+        localStorage.getItem(primaryPendingKey) ||
+        localStorage.getItem(legacyPendingKey);
+      if (savedPendingId) {
+        setPendingOrderId(savedPendingId);
+      }
+    } catch {
+      // Abaikan error akses localStorage
+    }
+  }, [documentName, getDocKey]);
+
+  useEffect(() => {
+    syncSavedSession();
+  }, [syncSavedSession]);
+
   useEffect(() => {
     // 1. Keamanan Dasar: Paksa mode 'print-free' aktif jika belum premium (Cegah bypass Ctrl+P)
     if (!isPremium) {
       document.body.classList.add('print-free');
       document.body.classList.remove('print-premium');
+    } else {
+      document.body.classList.remove('print-free');
+      document.body.classList.add('print-premium');
     }
 
     // 2. Keamanan Tambahan: Blokir klik kanan
@@ -89,48 +156,19 @@ export default function PrintWrapper({
     window.addEventListener('keydown', handleKeyDown);
 
     const handleOpen = () => {
-      // Cek apakah ada sesi premium aktif untuk dokumen ini (24 jam)
-      try {
-        const docKey = getDocKey();
-        const primaryAuthKey = 'layanandokumen_auth_' + docKey;
-        const legacyKey = 'layanandokumen_paid_' + docKey;
-        
-        const rawAuth = localStorage.getItem(primaryAuthKey);
-        if (rawAuth) {
-          const authData = JSON.parse(rawAuth);
-          if (authData.expiresAt && Number(authData.expiresAt) > Date.now() && authData.token && authData.order_id) {
-            setIsPremium(true);
-          }
-        } else {
-          // Backward compatibility check
-          const legacyExpiredAt = localStorage.getItem(legacyKey);
-          if (legacyExpiredAt && parseInt(legacyExpiredAt, 10) > Date.now()) {
-            setIsPremium(true);
-          }
-        }
-        
-        const primaryPendingKey = 'layanandokumen_pending_order_' + docKey;
-        const legacyPendingKey = 'layanandokumen_pending_order_' + documentName.replace(/\s+/g, '_');
-        const savedPendingId = localStorage.getItem(primaryPendingKey) || localStorage.getItem(legacyPendingKey);
-        if (savedPendingId) {
-          setPendingOrderId(savedPendingId);
-        }
-      } catch {
-        // Abaikan parsing error
-      }
+      syncSavedSession();
       setIsOpen(true);
     };
     window.addEventListener('open-print-modal', handleOpen);
-    
+
     return () => {
       window.removeEventListener('open-print-modal', handleOpen);
       window.removeEventListener('contextmenu', handleContextMenu);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [isPremium, documentName, getDocKey]);
+  }, [isPremium, syncSavedSession]);
 
   const executePrint = (isPremiumPrint: boolean) => {
-    // 1. Set mode (Premium/Free) ke body untuk trigger CSS watermark
     if (isPremiumPrint) {
       document.body.classList.remove('print-free');
       document.body.classList.add('print-premium');
@@ -139,10 +177,7 @@ export default function PrintWrapper({
       document.body.classList.add('print-free');
     }
 
-    // 2. Eksekusi print secara sinkron (langsung)
     window.print();
-    
-    // 3. Tutup popup modal setelah print dialog muncul/ditutup
     setIsOpen(false);
   };
 
@@ -151,49 +186,96 @@ export default function PrintWrapper({
     executePrint(false);
   };
 
+  const handleDownloadDocx = async () => {
+    if (!isPremium) return;
+    setIsExportingDocx(true);
+    try {
+      await exportPrintRootToDocx(documentName || getDocKey());
+    } catch (err: any) {
+      console.error('Export DOCX error:', err);
+      setNoticeModal({
+        isOpen: true,
+        type: 'error',
+        title: 'Gagal Membuat File Word (.docx)',
+        message:
+          'Terjadi kendala teknis saat menyusun file Word. Anda tetap dapat menggunakan opsi "Cetak / Simpan PDF Bersih" tanpa watermark.',
+        actionLabel: '🖨️ Cetak / Simpan PDF Bersih',
+        onAction: () => {
+          setNoticeModal(null);
+          executePrint(true);
+        },
+        secondaryLabel: 'Tutup',
+        onSecondary: () => setNoticeModal(null),
+      });
+    } finally {
+      setIsExportingDocx(false);
+    }
+  };
+
+  const waitForSnapReady = async (): Promise<boolean> => {
+    for (let i = 0; i < 15; i++) {
+      if (typeof window !== 'undefined' && typeof window.snap?.pay === 'function') {
+        return true;
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    return false;
+  };
+
   const handleCetakBerbayar = async () => {
     if (!clientKey) {
       setNoticeModal({
         isOpen: true,
         type: 'error',
         title: 'Gerbang Pembayaran Sedang Disiapkan',
-        message: 'Sistem pembayaran otomatis sedang dalam pemeliharaan berkala. Anda tetap dapat menggunakan opsi Cetak Gratis ber-watermark sekarang juga.',
-        actionLabel: '🖨️ Cetak Gratis Ber-Watermark',
+        message:
+          'Sistem pembayaran otomatis sedang dalam pemeliharaan berkala. Anda tetap dapat menggunakan opsi Cetak Draf Gratis ber-watermark sekarang juga.',
+        actionLabel: '🖨️ Cetak Draf Gratis',
         onAction: () => {
           setNoticeModal(null);
           handleCetakGratis();
         },
         secondaryLabel: 'Tutup',
-        onSecondary: () => setNoticeModal(null)
+        onSecondary: () => setNoticeModal(null),
       });
       return;
     }
-    
-    // Jika ternyata user sudah premium, langsung cetak
+
     if (isPremium) {
-       executePrint(true);
-       return;
+      executePrint(true);
+      return;
     }
 
     setIsLoading(true);
     try {
-      const docKey = getDocKey();
+      const currentKey = getDocKey();
       const res = await fetch('/api/get-snap-token', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           documentName,
-          docKey,
-          price
-        })
+          docKey: currentKey,
+          price: effectivePrice,
+        }),
       });
-      
-      const resData = await res.json();
-      if (!res.ok) throw new Error(resData.message || resData.error || 'Gerbang pembayaran sedang sibuk.');
 
-      // Simpan pending order id sebelum popup Snap terbuka
+      const resData = await res.json();
+      if (!res.ok) {
+        throw new Error(
+          resData.message || resData.error || 'Gerbang pembayaran sedang sibuk.'
+        );
+      }
+
+      const snapReady = await waitForSnapReady();
+      if (!snapReady) {
+        throw new Error('Koneksi ke gerbang pembayaran belum siap, silakan klik sekali lagi.');
+      }
+
       try {
-        localStorage.setItem('layanandokumen_pending_order_' + docKey, resData.order_id);
+        localStorage.setItem(
+          'layanandokumen_pending_order_' + currentKey,
+          resData.order_id
+        );
         setPendingOrderId(resData.order_id);
       } catch {}
 
@@ -201,32 +283,44 @@ export default function PrintWrapper({
         onSuccess: async function (result: any) {
           console.log('Payment success:', result);
           const orderIdToVerify = result?.order_id || resData.order_id;
-          
+
           try {
-            // Verifikasi resmi status transaksi dari Midtrans API
-            const checkRes = await fetch(`/api/check-payment?order_id=${orderIdToVerify}`);
+            const checkRes = await fetch(
+              `/api/check-payment?order_id=${orderIdToVerify}`
+            );
             const checkData = await checkRes.json();
-            
+
             if (checkData.status === 'success' && checkData.token) {
               const sessionData = {
                 order_id: checkData.order_id,
                 token: checkData.token,
-                expiresAt: checkData.expiresAt
+                expiresAt: checkData.expiresAt,
               };
-              localStorage.setItem('layanandokumen_auth_' + docKey, JSON.stringify(sessionData));
-              localStorage.removeItem('layanandokumen_pending_order_' + docKey);
+              localStorage.setItem(
+                'layanandokumen_auth_' + currentKey,
+                JSON.stringify(sessionData)
+              );
+              localStorage.removeItem(
+                'layanandokumen_pending_order_' + currentKey
+              );
               setPendingOrderId(null);
               setIsPremium(true);
               setNoticeModal({
                 isOpen: true,
                 type: 'success',
                 title: 'Pembayaran Berhasil! 🎉',
-                message: 'Akses Cetak Bebas Watermark Anda telah aktif selama 24 jam ke depan. Anda dapat merevisi dan mencetak ulang dokumen ini sepuasnya secara gratis.',
-                actionLabel: '🖨️ Cetak Dokumen Sekarang',
-                onAction: () => {
+                message:
+                  'Akses Paket Lengkap Anda aktif selama 24 jam ke depan. Pilih unduh file Word (.docx) agar bebas diedit, atau langsung cetak PDF bersih tanpa watermark.',
+                actionLabel: '📝 Download File Word (.docx)',
+                onAction: async () => {
+                  setNoticeModal(null);
+                  await exportPrintRootToDocx(documentName || currentKey);
+                },
+                secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
+                onSecondary: () => {
                   setNoticeModal(null);
                   executePrint(true);
-                }
+                },
               });
               return;
             }
@@ -235,8 +329,11 @@ export default function PrintWrapper({
           }
 
           // Fallback lokal
-          const expireTime = Date.now() + (24 * 60 * 60 * 1000);
-          localStorage.setItem('layanandokumen_paid_' + docKey, expireTime.toString());
+          const expireTime = Date.now() + 24 * 60 * 60 * 1000;
+          localStorage.setItem(
+            'layanandokumen_paid_' + currentKey,
+            expireTime.toString()
+          );
           setIsPremium(true);
           executePrint(true);
         },
@@ -246,14 +343,15 @@ export default function PrintWrapper({
             isOpen: true,
             type: 'pending',
             title: 'Menunggu Penyelesaian Pembayaran',
-            message: 'Jika Anda telah menyelesaikan transfer bank atau scan QRIS, silakan tekan tombol di bawah untuk memverifikasi dan membuka cetak bebas watermark.',
+            message:
+              'Jika Anda telah menyelesaikan scan QRIS atau transfer, klik tombol di bawah untuk memverifikasi dan membuka PDF Bersih + Download Word (.docx).',
             actionLabel: '🔍 Verifikasi Status Pembayaran',
             onAction: () => {
               setNoticeModal(null);
               handleRestorePayment();
             },
             secondaryLabel: 'Tutup',
-            onSecondary: () => setNoticeModal(null)
+            onSecondary: () => setNoticeModal(null),
           });
         },
         onError: function (result: any) {
@@ -262,19 +360,20 @@ export default function PrintWrapper({
             isOpen: true,
             type: 'error',
             title: 'Pembayaran Belum Berhasil',
-            message: 'Transaksi belum terselesaikan atau dibatalkan. Anda dapat mencoba kembali dengan metode pembayaran lain seperti QRIS, GoPay, ShopeePay, atau Virtual Account.',
+            message:
+              'Transaksi belum terselesaikan atau dibatalkan. Anda dapat mencoba kembali dengan metode pembayaran instan seperti QRIS, GoPay, DANA, OVO, ShopeePay, atau Virtual Account.',
             actionLabel: '🔄 Coba Bayar Lagi',
             onAction: () => {
               setNoticeModal(null);
               handleCetakBerbayar();
             },
             secondaryLabel: 'Tutup',
-            onSecondary: () => setNoticeModal(null)
+            onSecondary: () => setNoticeModal(null),
           });
         },
         onClose: function () {
           console.log('Payment popup closed');
-        }
+        },
       });
     } catch (err: any) {
       console.error(err);
@@ -282,17 +381,18 @@ export default function PrintWrapper({
         isOpen: true,
         type: 'retry',
         title: 'Gerbang Pembayaran Sedang Antre',
-        message: 'Koneksi ke sistem transaksi sedang mengalami antrean sesaat. Anda dapat mencoba menekan tombol di bawah sekali lagi, atau mencetak versi gratis ber-watermark terlebih dahulu.',
+        message:
+          'Koneksi ke sistem transaksi sedang mengalami antrean sesaat. Silakan klik "Coba Bayar Lagi" atau gunakan opsi cetak draf gratis ber-watermark terlebih dahulu.',
         actionLabel: '🔄 Coba Bayar Lagi',
         onAction: () => {
           setNoticeModal(null);
           handleCetakBerbayar();
         },
-        secondaryLabel: '🖨️ Cetak Versi Gratis Dulu',
+        secondaryLabel: '🖨️ Cetak Draf Gratis Dulu',
         onSecondary: () => {
           setNoticeModal(null);
           handleCetakGratis();
-        }
+        },
       });
     } finally {
       setIsLoading(false);
@@ -307,53 +407,64 @@ export default function PrintWrapper({
       const data = await res.json();
 
       if (res.ok && data.status === 'success') {
-        const docKey = getDocKey();
+        const currentKey = getDocKey();
         const sessionData = {
           order_id: data.order_id,
           token: data.token,
-          expiresAt: data.expiresAt
+          expiresAt: data.expiresAt,
         };
-        localStorage.setItem('layanandokumen_auth_' + docKey, JSON.stringify(sessionData));
-        localStorage.removeItem('layanandokumen_pending_order_' + docKey);
+        localStorage.setItem(
+          'layanandokumen_auth_' + currentKey,
+          JSON.stringify(sessionData)
+        );
+        localStorage.removeItem('layanandokumen_pending_order_' + currentKey);
         setPendingOrderId(null);
         setIsPremium(true);
         setNoticeModal({
           isOpen: true,
           type: 'success',
           title: 'Pemulihan Berhasil! 🎉',
-          message: 'Akses Cetak Bebas Watermark Anda telah aktif kembali. Silakan langsung cetak dokumen Anda.',
-          actionLabel: '🖨️ Cetak Sekarang',
-          onAction: () => {
+          message:
+            'Akses Paket Lengkap (PDF Bersih + Word .docx) Anda telah aktif kembali selama 24 jam.',
+          actionLabel: '📝 Download File Word (.docx)',
+          onAction: async () => {
+            setNoticeModal(null);
+            await exportPrintRootToDocx(documentName || currentKey);
+          },
+          secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
+          onSecondary: () => {
             setNoticeModal(null);
             executePrint(true);
-          }
+          },
         });
       } else if (data.status === 'pending') {
         setNoticeModal({
           isOpen: true,
           type: 'pending',
           title: 'Pembayaran Masih Tertunda',
-          message: 'Status transaksi Anda masih berstatus pending di sistem Midtrans. Jika Anda baru saja transfer, mohon tunggu 1-2 menit lalu klik periksa kembali.',
+          message:
+            'Status transaksi Anda masih pending di Midtrans. Jika baru saja scan QRIS atau transfer, tunggu sekitar 1 menit lalu periksa ulang.',
           actionLabel: '🔍 Periksa Ulang',
           onAction: () => {
             handleRestorePayment();
           },
           secondaryLabel: 'Tutup',
-          onSecondary: () => setNoticeModal(null)
+          onSecondary: () => setNoticeModal(null),
         });
       } else {
         setNoticeModal({
           isOpen: true,
           type: 'error',
           title: 'Status Belum Terverifikasi',
-          message: 'Sistem Midtrans melaporkan transaksi belum berhasil atau kedaluwarsa. Anda dapat mencoba melakukan pembayaran baru.',
+          message:
+            'Sistem Midtrans melaporkan transaksi belum selesai atau kedaluwarsa. Anda dapat membuat transaksi pembayaran baru.',
           actionLabel: '🔄 Buat Pembayaran Baru',
           onAction: () => {
             setNoticeModal(null);
             handleCetakBerbayar();
           },
           secondaryLabel: 'Tutup',
-          onSecondary: () => setNoticeModal(null)
+          onSecondary: () => setNoticeModal(null),
         });
       }
     } catch {
@@ -361,13 +472,14 @@ export default function PrintWrapper({
         isOpen: true,
         type: 'error',
         title: 'Gangguan Pemulihan',
-        message: 'Terjadi kendala saat memeriksa status pembayaran ke server. Silakan coba kembali dalam beberapa saat.',
+        message:
+          'Terjadi kendala saat memeriksa status pembayaran ke server. Silakan coba kembali dalam beberapa saat.',
         actionLabel: 'Coba Lagi',
         onAction: () => {
           handleRestorePayment();
         },
         secondaryLabel: 'Tutup',
-        onSecondary: () => setNoticeModal(null)
+        onSecondary: () => setNoticeModal(null),
       });
     } finally {
       setIsRecovering(false);
@@ -379,96 +491,198 @@ export default function PrintWrapper({
       {!isPremium && <ViralWatermark url={getViralUrl()} />}
 
       {/* Script Snap Midtrans */}
-      <Script 
-        src={process.env.NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION === 'true' || (clientKey && !clientKey.startsWith('SB-'))
-          ? 'https://app.midtrans.com/snap/snap.js'
-          : 'https://app.sandbox.midtrans.com/snap/snap.js'}
-        data-client-key={clientKey} 
-        strategy="lazyOnload" 
+      <Script
+        src={
+          process.env.NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION === 'true' ||
+          (clientKey && !clientKey.startsWith('SB-'))
+            ? 'https://app.midtrans.com/snap/snap.js'
+            : 'https://app.sandbox.midtrans.com/snap/snap.js'
+        }
+        data-client-key={clientKey}
+        strategy="afterInteractive"
       />
 
-      {/* MODAL PILIHAN CETAK UTAMA */}
+      {/* MODAL PILIHAN CETAK & DOWNLOAD WORD */}
       {isOpen && (
-        <div id="print-modal-overlay" className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-2xl relative animate-in zoom-in-95 duration-200">
-            <button onClick={() => setIsOpen(false)} className="absolute top-4 right-4 text-slate-400 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-               ✕
+        <div
+          id="print-modal-overlay"
+          className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
+        >
+          <div className="bg-white rounded-2xl shadow-2xl p-5 sm:p-6 w-full max-w-2xl relative animate-in zoom-in-95 duration-200 my-auto">
+            <button
+              onClick={() => setIsOpen(false)}
+              aria-label="Tutup modal"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition-colors"
+            >
+              ✕
             </button>
 
-            <div className="text-center mb-6 mt-2">
-              <h3 className="font-black text-slate-800 text-lg uppercase tracking-tight mb-2">Opsi Cetak Dokumen</h3>
-              <p className="text-slate-500 text-sm">Pilih opsi cetak yang sesuai dengan kebutuhan Anda.</p>
+            <div className="text-center mb-5 mt-1">
+              <h3 className="font-black text-slate-800 text-lg uppercase tracking-tight mb-1">
+                Opsi Cetak &amp; Download Dokumen
+              </h3>
+              <p className="text-slate-500 text-xs sm:text-sm">
+                Pilih draf gratis atau paket lengkap bersih siap pakai &amp; bisa diedit di Word.
+              </p>
             </div>
 
-            <div className="mb-6 p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-left flex items-start gap-3">
+            <div className="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-xl text-left flex items-start gap-3">
               <div className="mt-0.5 text-amber-500 shrink-0">
-                <Lightbulb size={20} />
+                <Lightbulb size={18} />
               </div>
-              <div>
-                <h4 className="font-bold text-amber-900 text-xs uppercase tracking-wider mb-1">Tips Cetak Resmi</h4>
-                <p className="text-xs text-amber-800 leading-relaxed">
-                  Agar dokumen terlihat bersih dan sah, pastikan Anda <strong>menghilangkan centang (uncheck) "Headers and footers"</strong> pada pengaturan printer Anda sebelum mencetak.
-                </p>
-              </div>
+              <p className="text-xs text-amber-900 leading-relaxed">
+                <strong>Tips Cetak PDF Rapi:</strong> Hilangkan centang{' '}
+                <strong>&quot;Headers and footers&quot;</strong> di menu print browser agar tanggal/URL browser tidak tercetak di pinggir kertas.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Opsi 1: Gratis (Watermark) */}
-              <button
-                onClick={handleCetakGratis}
-                className="group relative flex flex-col items-center p-6 border-2 border-slate-200 rounded-xl hover:border-emerald-500 hover:bg-emerald-50 transition-all text-left"
-              >
-                <div className="w-12 h-12 bg-slate-100 text-slate-500 rounded-full flex items-center justify-center mb-4 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                  <Printer size={24} />
+            {isPremium ? (
+              /* MODE SUDAH BAYAR (AKTIF 24 JAM) */
+              <div className="border-2 border-emerald-500 rounded-2xl bg-emerald-50/60 p-5 sm:p-6 text-center space-y-4">
+                <div className="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-[11px] font-bold px-3 py-1 rounded-full">
+                  <CheckCircle size={14} /> PAKET LENGKAP AKTIF (GARANSI REVISI 24 JAM)
                 </div>
-                <h4 className="font-bold text-slate-800 mb-1 text-center">Cetak Gratis</h4>
-                <p className="text-xs text-slate-500 text-center mb-4">Mencetak dokumen dengan tulisan watermark layanandokumen.com</p>
-                <span className="mt-auto font-black text-slate-400">Rp 0</span>
-              </button>
-
-              {/* Opsi 2: Berbayar (Premium / Bebas Iklan & Watermark) */}
-              <button
-                onClick={handleCetakBerbayar}
-                disabled={isLoading || isPremium}
-                className="group relative flex flex-col items-center p-6 border-2 border-emerald-500 rounded-xl bg-emerald-500 hover:bg-emerald-600 transition-all text-left overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed"
-              >
-                <div className="w-12 h-12 bg-white text-emerald-600 rounded-full flex items-center justify-center mb-4 shadow-sm">
-                  {isPremium ? <CheckCircle size={24} /> : <Printer size={24} />}
+                <p className="text-xs sm:text-sm text-slate-700">
+                  Anda bebas mengedit data, mencetak PDF bersih tanpa watermark, serta mengunduh file Microsoft Word (`.docx`) dokumen ini berkali-kali.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => executePrint(true)}
+                    className="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2 transition active:scale-[0.98]"
+                  >
+                    <Printer size={18} />
+                    <span>Cetak / Simpan PDF</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDownloadDocx}
+                    disabled={isExportingDocx}
+                    className="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-lg shadow-slate-900/20 flex items-center justify-center gap-2 transition active:scale-[0.98] disabled:opacity-70"
+                  >
+                    {isExportingDocx ? (
+                      <>
+                        <Loader2 size={18} className="animate-spin" />
+                        <span>Menyiapkan Word...</span>
+                      </>
+                    ) : (
+                      <>
+                        <FileText size={18} className="text-sky-400" />
+                        <span>Download Word (.docx)</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-                <h4 className="font-bold text-white mb-1 text-center">Cetak Premium</h4>
-                <p className="text-xs text-emerald-100 text-center mb-4">
-                  Bebas watermark, hasil cetak profesional.
-                  <br/><br/>
-                  <span className="bg-emerald-700/50 px-2 py-1 rounded text-[10px] font-bold border border-emerald-400/30 inline-block">
-                    GARANSI REVISI 24 JAM
+              </div>
+            ) : (
+              /* MODE PILIHAN GRATIS VS BERBAYAR */
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+                {/* Opsi 1: Gratis (Watermark Draf) */}
+                <button
+                  type="button"
+                  onClick={handleCetakGratis}
+                  className="group relative flex flex-col items-center p-5 border-2 border-slate-200 rounded-xl hover:border-slate-400 hover:bg-slate-50 transition-all text-left"
+                >
+                  <div className="w-11 h-11 bg-slate-100 text-slate-500 rounded-full flex items-center justify-center mb-3 group-hover:bg-slate-200 transition-colors">
+                    <Printer size={22} />
+                  </div>
+                  <h4 className="font-bold text-slate-800 mb-1 text-center text-sm sm:text-base">
+                    Cetak Draf Gratis
+                  </h4>
+                  <p className="text-xs text-slate-500 text-center mb-3 leading-relaxed">
+                    Cetak PDF dengan watermark <strong>&quot;DRAF GRATIS&quot;</strong> di setiap halaman. Tidak termasuk file Word.
+                  </p>
+                  <ul className="text-[11px] text-slate-500 space-y-1 mb-4 w-full px-1">
+                    <li>• PDF ber-watermark + QR draf</li>
+                    <li className="text-slate-400 line-through">• File Microsoft Word (.docx)</li>
+                  </ul>
+                  <span className="mt-auto font-black text-slate-500 bg-slate-100 px-4 py-1.5 rounded-full text-xs">
+                    Rp 0 (Gratis)
                   </span>
-                  <br/>
-                  <span className="text-[10px] opacity-80 mt-1 inline-block">Edit dan cetak ulang dokumen ini sepuasnya tanpa bayar lagi.</span>
-                  <br/>
-                  <button 
-                    type="button" 
-                    onClick={(e) => { e.stopPropagation(); setShowTerms(!showTerms); }} 
-                    className="text-[10px] text-emerald-300 underline hover:text-white mt-1.5 inline-block opacity-90 transition-colors"
+                </button>
+
+                {/* Opsi 2: Paket Lengkap (PDF Bersih + Word .docx) */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => !isLoading && handleCetakBerbayar()}
+                  onKeyDown={(e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !isLoading) {
+                      e.preventDefault();
+                      handleCetakBerbayar();
+                    }
+                  }}
+                  className={`group relative flex flex-col items-center p-5 border-2 border-emerald-500 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-700 transition-all text-left cursor-pointer shadow-lg shadow-emerald-600/20 ${
+                    isLoading ? 'opacity-80 cursor-wait' : ''
+                  }`}
+                >
+                  <span className="absolute -top-2.5 right-3 bg-amber-400 text-slate-950 text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full shadow flex items-center gap-1">
+                    <Sparkles size={10} /> Paket Lengkap
+                  </span>
+
+                  <div className="w-11 h-11 bg-white text-emerald-600 rounded-full flex items-center justify-center mb-3 shadow-sm">
+                    <FileCheck2 size={22} />
+                  </div>
+                  <h4 className="font-bold text-white mb-1 text-center text-sm sm:text-base">
+                    PDF Bersih + Word (.docx)
+                  </h4>
+                  <ul className="text-[11px] text-emerald-50 space-y-1.5 mb-3 w-full px-1">
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle size={13} className="text-emerald-200 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>PDF Siap Pakai</strong> (Tanpa Watermark &amp; QR)
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle size={13} className="text-emerald-200 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Bonus File Word (.docx)</strong> bebas edit di MS Word
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle size={13} className="text-emerald-200 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Garansi Revisi 24 Jam</strong> cetak/unduh ulang
+                      </span>
+                    </li>
+                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setShowTerms(!showTerms);
+                    }}
+                    className="text-[10px] text-emerald-200 underline hover:text-white mb-3 transition-colors"
                   >
                     {showTerms ? 'Tutup S&K Garansi' : 'Pelajari S&K Garansi'}
                   </button>
-                </p>
-                <span className="mt-auto font-black text-white bg-emerald-600 px-4 py-1 rounded-full text-sm flex items-center gap-2">
-                   {isLoading ? <><Loader2 size={16} className="animate-spin" /> Memproses...</> : isPremium ? 'Sudah Dibayar' : `Rp ${price.toLocaleString('id-ID')}`}
-                </span>
-                
-                {isPremium && (
-                  <div className="absolute top-2 right-2 bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded-full">
-                    AKTIF
+
+                  <div className="mt-auto w-full text-center">
+                    <span className="inline-flex items-center justify-center gap-2 font-black text-emerald-950 bg-white group-hover:bg-amber-300 px-5 py-2 rounded-full text-sm shadow transition-colors">
+                      {isLoading ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin" /> Memproses...
+                        </>
+                      ) : (
+                        `Bayar Rp ${effectivePrice.toLocaleString('id-ID')}`
+                      )}
+                    </span>
+                    <p className="text-[9px] text-emerald-200 mt-1.5">
+                      QRIS • GoPay • DANA • OVO • Virtual Account
+                    </p>
                   </div>
-                )}
-              </button>
-            </div>
+                </div>
+              </div>
+            )}
 
             {pendingOrderId && !isPremium && (
               <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-xl text-center flex flex-col items-center gap-2 animate-in slide-in-from-top-2 duration-200">
-                <span className="text-xs text-blue-700">Sudah bayar tapi gagal cetak karena tab tertutup?</span>
-                <button 
+                <span className="text-xs text-blue-700">
+                  Sudah bayar tapi gagal cetak/unduh karena tab tertutup?
+                </span>
+                <button
+                  type="button"
                   onClick={handleRestorePayment}
                   disabled={isRecovering}
                   className="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded-full transition-colors flex items-center gap-2 disabled:opacity-70"
@@ -481,14 +695,19 @@ export default function PrintWrapper({
 
             {showTerms && (
               <div className="mt-4 p-4 bg-slate-50 rounded-xl border border-slate-200 text-left text-sm animate-in slide-in-from-top-2 duration-200">
-                <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
-                  <ShieldCheck size={16} className="text-emerald-500"/> Syarat & Ketentuan Bebas Revisi 24 Jam
+                <h4 className="font-bold text-slate-800 mb-2 flex items-center gap-2 text-xs sm:text-sm">
+                  <ShieldCheck size={16} className="text-emerald-500" /> Syarat &amp; Ketentuan Garansi Revisi 24 Jam
                 </h4>
                 <ul className="list-disc pl-5 space-y-1 text-slate-600 text-[11px] leading-relaxed">
-                  <li>Akses berlaku <strong>24 jam penuh</strong> terhitung sejak pembayaran sukses.</li>
-                  <li>Wajib menggunakan <strong>perangkat dan browser yang sama</strong>.</li>
-                  <li>Akses akan <strong>hangus</strong> jika Anda melakukan Clear Cache / Hapus Riwayat.</li>
-                  <li>Selama sesi aktif, Anda bebas menekan "Cetak Premium" berkali-kali secara gratis.</li>
+                  <li>
+                    Akses berlaku <strong>24 jam penuh</strong> sejak pembayaran berhasil terverifikasi.
+                  </li>
+                  <li>
+                    Wajib menggunakan <strong>perangkat dan browser yang sama</strong> (jangan menghapus riwayat/cache).
+                  </li>
+                  <li>
+                    Selama sesi aktif, Anda bebas mengedit isi formulir lalu mencetak PDF bersih maupun mengunduh ulang file Word (`.docx`) tanpa biaya tambahan.
+                  </li>
                 </ul>
               </div>
             )}
@@ -496,18 +715,21 @@ export default function PrintWrapper({
         </div>
       )}
 
-      {/* MODAL PEMBERITAHUAN MODERN (GANTIKAN ALERT JADUL) */}
+      {/* MODAL PEMBERITAHUAN MODERN */}
       {noticeModal && noticeModal.isOpen && (
-        <div id="notice-modal-overlay" className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
+        <div
+          id="notice-modal-overlay"
+          className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
+        >
           <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md relative border border-slate-100 text-center animate-in zoom-in-95 duration-200">
-            <button 
+            <button
               onClick={() => setNoticeModal(null)}
+              aria-label="Tutup pemberitahuan"
               className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-full w-8 h-8 flex items-center justify-center transition"
             >
               <X size={16} />
             </button>
 
-            {/* Icon Header */}
             <div className="mx-auto mb-4 flex items-center justify-center">
               {noticeModal.type === 'retry' && (
                 <div className="w-16 h-16 rounded-2xl bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center shadow-lg shadow-amber-500/10 relative">
@@ -542,6 +764,7 @@ export default function PrintWrapper({
             <div className="space-y-2">
               {noticeModal.actionLabel && (
                 <button
+                  type="button"
                   onClick={noticeModal.onAction}
                   className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
                 >
@@ -550,6 +773,7 @@ export default function PrintWrapper({
               )}
               {noticeModal.secondaryLabel && (
                 <button
+                  type="button"
                   onClick={noticeModal.onSecondary}
                   className="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition active:scale-[0.98]"
                 >
@@ -564,7 +788,6 @@ export default function PrintWrapper({
       {/* GLOBAL PRINT STYLES UNTUK NATIVE WINDOW PRINT */}
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          /* Override Tailwind constraints */
           html, body, main, #print-only-root {
             height: auto !important;
             min-height: 100% !important;
@@ -575,21 +798,18 @@ export default function PrintWrapper({
             display: block !important;
           }
 
-          /* Sembunyikan modal pembayaran saat dialog print muncul (jika eksekusi sinkron) */
           #print-modal-overlay, #notice-modal-overlay {
             display: none !important;
           }
           
-          /* Sembunyikan elemen UI */
           .no-print { display: none !important; }
           .page-break { page-break-after: always !important; break-after: page !important; }
           
-          /* Watermark CSS murni (Hanya untuk versi Gratis) */
           body.print-free::after {
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' width='400' height='400'%3E%3Ctext x='50%25' y='50%25' transform='rotate(-45 200 200)' fill='rgba(0,0,0,0.03)' font-family='sans-serif' font-size='24' font-weight='bold' letter-spacing='4' text-anchor='middle'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 360' width='360' height='360'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 180 180)' fill='rgba(15,23,42,0.14)' font-family='sans-serif' font-size='22' font-weight='800' letter-spacing='1.5' text-anchor='middle'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='55%25' transform='rotate(-38 180 180)' fill='rgba(15,23,42,0.13)' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='1' text-anchor='middle'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
             background-repeat: repeat;
             z-index: 2147483647;
             pointer-events: none;

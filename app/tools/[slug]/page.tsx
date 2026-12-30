@@ -60,6 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     keywords: [
       data.title,
       `${slug} pdf`,
+      `${slug} word`,
+      `download ${slug} docx`,
       `buat ${slug} online`,
       `contoh surat ${slug}`,
       `format ${slug}`,
@@ -136,7 +138,7 @@ export default async function ToolPage({ params }: Props) {
     'browserRequirements': 'Requires JavaScript. Requires HTML5.',
     'offers': {
       '@type': 'Offer',
-      'price': templateData.price ? `${templateData.price}` : '5000',
+      'price': templateData.price ? `${templateData.price}` : '10000',
       'priceCurrency': 'IDR',
       'availability': 'https://schema.org/InStock'
     },
