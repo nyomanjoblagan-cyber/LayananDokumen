@@ -5,10 +5,11 @@ import { useFormSync } from '@/lib/useFormSync';
 import React, { useState, Suspense, useEffect } from 'react';
 import { 
   Printer, ArrowLeftCircle, Edit3, RotateCcw, 
-  Eye, LayoutTemplate, AlertCircle, Scale, User, CheckCircle2, ShieldAlert
+  Eye, AlertCircle, Scale, User, CheckCircle2, ShieldAlert
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface ComplaintData {
@@ -72,8 +73,8 @@ const INITIAL_DATA: ComplaintData = {
 };
 
 // --- 3. KERTAS MUTLAK ---
-const Kertas = ({ children, className = '' }: { children: React.ReactNode, className?: string }) => (
-  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[20mm] print:p-0 text-black font-serif leading-snug text-[11pt] relative box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${className}`}>
+const Kertas = ({ children, templateId = 1, className = '' }: { children: React.ReactNode; templateId?: number; className?: string }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[20mm] print:p-0 text-black leading-snug relative box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)} ${className}`}>
     {children}
   </div>
 );
@@ -108,7 +109,7 @@ function ComplaintBuilder() {
   };
 
   const DocumentContent = () => (
-    <Kertas>
+    <Kertas templateId={templateId}>
         <style dangerouslySetInnerHTML={{__html: `
           .pengaduan-table td { padding: 4px 8px 4px 0; vertical-align: top; font-size: 11pt; }
           .pengaduan-table td:nth-child(1) { width: 30%; }
@@ -299,6 +300,7 @@ function ComplaintBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-rose-600 hover:bg-rose-500 px-5 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow-lg active:scale-95 flex items-center gap-2 transition-all">
               <Printer size={16} /> <span className="hidden md:inline">Cetak Dokumen</span>
             </button>

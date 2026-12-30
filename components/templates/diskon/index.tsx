@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface DiskonData {
@@ -65,8 +66,8 @@ const INITIAL_DATA: DiskonData = {
 };
 
 // --- 3. KOMPONEN KERTAS MUTLAK (LEGAL FORMAL) ---
-const Kertas = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black font-serif leading-relaxed text-[11pt] box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto group">
+const Kertas = ({ children, templateId = 1 }: { children: React.ReactNode; templateId?: number }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto group ${getFormatPaperClass(templateId)}`}>
     {children}
   </div>
 );
@@ -82,6 +83,7 @@ export default function DiskonTemplate() {
 
 function DiskonBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
+  const [templateId, setTemplateId] = useState<number>(1);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<DiskonData>(INITIAL_DATA);
 
@@ -110,7 +112,7 @@ function DiskonBuilder() {
   };
 
   const DocumentContent = () => (
-    <Kertas>
+    <Kertas templateId={templateId}>
       {/* KOP SURAT */}
       <div className="border-b-4 border-black pb-4 mb-8 text-center">
           <h1 className="font-black text-[18pt] uppercase tracking-wider mb-1">{data.namaPerusahaan}</h1>
@@ -243,9 +245,7 @@ function DiskonBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-300 hidden md:inline-block">
-                LEGAL FORMAL FORMAT
-            </span>
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-sky-600 hover:bg-sky-500 px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-sky-900/50 active:scale-95 flex items-center gap-2 transition-all">
               <Printer size={16} /> <span className="hidden md:inline">Cetak PDF</span>
             </button>

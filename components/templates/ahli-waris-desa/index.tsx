@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface Pewaris {
@@ -111,8 +112,8 @@ const INITIAL_DATA: DocumentState = {
 };
 
 // --- 3. KOMPONEN KERTAS MUTLAK (LEGAL FORMAL) ---
-const Kertas = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black font-serif leading-relaxed text-[11pt] box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto">
+const Kertas = ({ children, templateId = 1 }: { children: React.ReactNode; templateId?: number }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)}`}>
     {children}
   </div>
 );
@@ -161,6 +162,7 @@ export default function AhliWarisDesaPage() {
 
 function AhliWarisDesaBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
+  const [templateId, setTemplateId] = useState<number>(1);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<DocumentState>(INITIAL_DATA);
 
@@ -205,7 +207,7 @@ function AhliWarisDesaBuilder() {
     else hutangText = "menjadi tanggung jawab mutlak PARA PIHAK secara pribadi dan ditanggung secara proporsional, tanpa mengurangi nilai pokok harta peninggalan secara langsung.";
 
     return (
-      <Kertas>
+      <Kertas templateId={templateId}>
         {/* KOP SURAT */}
         <div className="flex items-center border-b-[3px] border-double border-black pb-4 mb-6 text-center relative">
            <div className="flex-grow px-12">
@@ -405,9 +407,7 @@ function AhliWarisDesaBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <span className="bg-slate-800 border border-slate-700 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-300 hidden md:inline-block">
-                LEGAL FORMAL FORMAT
-            </span>
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-purple-600 hover:bg-purple-500 px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-purple-900/50 active:scale-95 flex items-center gap-2 transition-all">
               <Printer size={16} /> <span className="hidden md:inline">Cetak PDF</span>
             </button>
