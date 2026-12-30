@@ -228,7 +228,7 @@ export default function SporadikTanahTemplate() {
               </button>
 
               <button
-                onClick={() => window.print()}
+                onClick={() => { if (typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }}
                 className="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg text-xs md:text-sm font-semibold flex items-center gap-1.5 shadow-md shadow-emerald-900/30 transition"
               >
                 <Printer className="w-4 h-4" />
@@ -265,10 +265,10 @@ export default function SporadikTanahTemplate() {
         </div>
 
         {/* MAIN SPLIT LAYOUT */}
-        <main className="flex-1 flex max-w-[1600px] w-full mx-auto overflow-hidden print:hidden">
+        <main className="flex-1 flex max-w-[1600px] w-full mx-auto overflow-hidden print:h-auto print:overflow-visible print:block">
           {/* SIDEBAR FORM */}
           <aside
-            className={`w-full lg:w-[480px] xl:w-[520px] bg-white border-r border-slate-200 flex flex-col h-[calc(100vh-53px)] overflow-y-auto p-4 md:p-6 space-y-5 ${
+            className={`no-print print:hidden w-full lg:w-[480px] xl:w-[520px] bg-white border-r border-slate-200 flex flex-col h-[calc(100vh-53px)] overflow-y-auto p-4 md:p-6 space-y-5 ${
               mobileView === 'editor' ? 'block' : 'hidden lg:block'
             }`}
           >

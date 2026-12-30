@@ -9,7 +9,6 @@ interface ViralWatermarkProps {
 }
 
 export default function ViralWatermark({ url = 'https://layanandokumen.com' }: ViralWatermarkProps) {
-  // Hanya render di client side untuk menghindari hydration mismatch dan karena kita butuh document.body
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -18,28 +17,32 @@ export default function ViralWatermark({ url = 'https://layanandokumen.com' }: V
 
   if (!mounted) return null;
 
-  // Render via portal agar bebas dari hambatan CSS parent (misalnya .no-print)
   return createPortal(
-    <div className="viral-watermark hidden print:flex flex-col items-center justify-center gap-1">
-      <div className="bg-white/95 border border-slate-300 px-2 py-1.5 rounded shadow-sm flex flex-col items-center gap-1">
-        <span className="text-[7px] font-black uppercase tracking-wider text-rose-700">
-          DRAF GRATIS
-        </span>
-        <QRCode value={url} size={56} style={{ width: '20mm', height: '20mm' }} />
-        <span className="text-[7px] font-bold text-slate-800">
-          layanandokumen.com
-        </span>
-      </div>
+    <div className="viral-watermark hidden print:flex flex-col items-center justify-center gap-0.5 mix-blend-multiply">
+      <QRCode
+        value={url}
+        size={48}
+        bgColor="transparent"
+        fgColor="#475569"
+        style={{ width: '13mm', height: '13mm' }}
+      />
+      <span className="text-[6.5px] font-bold tracking-tight text-slate-500">
+        layanandokumen.com
+      </span>
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
           .viral-watermark {
             position: fixed !important;
-            bottom: 8mm !important;
-            right: 8mm !important;
-            opacity: 0.88 !important;
-            z-index: 2147483646 !important;
+            bottom: 2mm !important;
+            right: 2mm !important;
+            opacity: 0.24 !important;
+            z-index: 2147483645 !important;
+            background: transparent !important;
             pointer-events: none;
             display: flex !important;
+          }
+          .viral-watermark span {
+            color: rgba(71, 85, 105, 0.7) !important;
           }
         }
       `}} />

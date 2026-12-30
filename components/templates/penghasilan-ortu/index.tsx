@@ -342,11 +342,11 @@ function PenghasilanOrtuBuilder() {
         }
         
         @media print {
-          @page { size: A4; margin: 0; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white; margin: 0; padding: 0; width: 100%; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 100%; z-index: 9999; background: white; }
-          .{ page-break-inside: avoid !important; break-inside: avoid !important; }
+          .break-inside-avoid { page-break-inside: avoid !important; break-inside: avoid !important; }
           * { box-sizing: border-box !important; }
         }
 

@@ -809,7 +809,7 @@ export default function PrintWrapper({
             content: '';
             position: fixed;
             top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 360' width='360' height='360'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 180 180)' fill='rgba(15,23,42,0.14)' font-family='sans-serif' font-size='22' font-weight='800' letter-spacing='1.5' text-anchor='middle'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='55%25' transform='rotate(-38 180 180)' fill='rgba(15,23,42,0.13)' font-family='sans-serif' font-size='14' font-weight='700' letter-spacing='1' text-anchor='middle'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 380' width='380' height='380'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 190 190)' fill='rgba(15,23,42,0.10)' font-family='sans-serif' font-size='20' font-weight='700' letter-spacing='1.5' text-anchor='middle'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='55%25' transform='rotate(-38 190 190)' fill='rgba(15,23,42,0.09)' font-family='sans-serif' font-size='12' font-weight='600' letter-spacing='1' text-anchor='middle'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
             background-repeat: repeat;
             z-index: 2147483647;
             pointer-events: none;

@@ -9,17 +9,17 @@
    ========================================= */
 
 @media print {
-  /* 1. HAPUS SEMUA BAYANGAN & BORDER KOTOR */
+  /* 1. HAPUS SEMUA BAYANGAN & TEKS BAYANGAN */
   *, *::before, *::after {
     box-shadow: none !important;
     text-shadow: none !important;
     filter: none !important;
   }
 
-  /* 2. PAKSA BACKGROUND JADI PUTIH BERSIH */
-  body, div, section, article, main, header, footer, table, tr, td {
-    background-color: transparent !important;
-    background: white !important; /* Fallback */
+  /* 2. PAKSA LATAR BELAKANG HALAMAN PUTIH BERSIH TANPA MENUTUPI OVERLAY */
+  html, body {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
   }
 
   /* 3. KHUSUS TEXT UTAMA JADI HITAM PEKAT (Biar jelas di kertas) */
@@ -40,10 +40,10 @@
     display: none !important;
   }
 
-  /* 5. ATUR HALAMAN KERTAS */
+  /* 5. ATUR MARGIN HALAMAN KERTAS DEFAULT (A4 RAPI) */
   @page {
-    margin: 0;
-    size: auto;
+    size: A4 portrait;
+    margin: 15mm;
   }
 
   body {
@@ -51,7 +51,7 @@
     padding: 0;
   }
 
-  /* 6. WATERMARK UNTUK VERSI GRATIS (DRAF GRATIS TERLIHAT JELAS) */
+  /* 6. WATERMARK UNTUK VERSI GRATIS (DRAF GRATIS HALUS & TIDAK MENUTUPI TEKS) */
   body.print-free::after {
     content: "";
     position: fixed;
@@ -61,10 +61,17 @@
     height: 100vh;
     z-index: 2147483647;
     pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 180 180)' font-family='system-ui, -apple-system, sans-serif' font-size='22' font-weight='800' fill='rgba(15,23,42,0.14)' text-anchor='middle' dominant-baseline='middle' letter-spacing='1'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='56%25' transform='rotate(-38 180 180)' font-family='system-ui, -apple-system, sans-serif' font-size='14' font-weight='700' fill='rgba(15,23,42,0.13)' text-anchor='middle' dominant-baseline='middle' letter-spacing='1'%3ELayanandokumen.com%3C/text%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 190 190)' font-family='system-ui, -apple-system, sans-serif' font-size='20' font-weight='700' fill='rgba(15,23,42,0.10)' text-anchor='middle' dominant-baseline='middle' letter-spacing='1.5'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='55%25' transform='rotate(-38 190 190)' font-family='system-ui, -apple-system, sans-serif' font-size='12' font-weight='600' fill='rgba(15,23,42,0.09)' text-anchor='middle' dominant-baseline='middle' letter-spacing='1'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
     background-repeat: repeat;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  .viral-watermark,
+  .viral-watermark div {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
   }
 }
 
@@ -73,7 +80,7 @@
    Memaksa ukuran kertas A4 (210mm) mengecil 
    agar muat di layar HP tanpa scroll horizontal.
    ========================================= */
-@media (max-width: 639px) {
+@media screen and (max-width: 639px) {
   #print-only-root {
     transform: scale(0.46) !important;
     margin-bottom: -160mm !important; 
