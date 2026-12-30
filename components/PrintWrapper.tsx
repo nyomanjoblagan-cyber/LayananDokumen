@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import Script from 'next/script';
 import {
   Printer,
@@ -55,6 +56,11 @@ export default function PrintWrapper({
   const [pendingOrderId, setPendingOrderId] = useState<string | null>(null);
   const [isRecovering, setIsRecovering] = useState(false);
   const [noticeModal, setNoticeModal] = useState<NoticeModalState | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Dapatkan identifier dokumen yang stabil (berbasis slug URL jika ada, fallback ke documentName)
   const getDocKey = useCallback(() => {
@@ -502,12 +508,14 @@ export default function PrintWrapper({
         strategy="afterInteractive"
       />
 
-      {/* MODAL PILIHAN CETAK & DOWNLOAD WORD */}
-      {isOpen && (
-        <div
-          id="print-modal-overlay"
-          className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
-        >
+      {/* MODAL PILIHAN CETAK & DOWNLOAD WORD (Portal agar selalu tampil di mobile & desktop) */}
+      {mounted &&
+        isOpen &&
+        createPortal(
+          <div
+            id="print-modal-overlay"
+            className="no-print print:hidden fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm animate-in fade-in duration-200 overflow-y-auto"
+          >
           <div className="bg-white rounded-2xl shadow-2xl p-5 sm:p-6 w-full max-w-2xl relative animate-in zoom-in-95 duration-200 my-auto">
             <button
               onClick={() => setIsOpen(false)}
@@ -712,15 +720,19 @@ export default function PrintWrapper({
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
-      {/* MODAL PEMBERITAHUAN MODERN */}
-      {noticeModal && noticeModal.isOpen && (
-        <div
-          id="notice-modal-overlay"
-          className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
-        >
+      {/* MODAL PEMBERITAHUAN MODERN (Portal) */}
+      {mounted &&
+        noticeModal &&
+        noticeModal.isOpen &&
+        createPortal(
+          <div
+            id="notice-modal-overlay"
+            className="no-print print:hidden fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200"
+          >
           <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 w-full max-w-md relative border border-slate-100 text-center animate-in zoom-in-95 duration-200">
             <button
               onClick={() => setNoticeModal(null)}
@@ -782,8 +794,9 @@ export default function PrintWrapper({
               )}
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
       {/* GLOBAL PRINT STYLES UNTUK NATIVE WINDOW PRINT */}
       <style dangerouslySetInnerHTML={{ __html: `

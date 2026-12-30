@@ -380,7 +380,7 @@ function ResearchBuilder() {
          <PrintWrapper documentName="Rekomendasi_Penelitian" price={5000} />
       </div>
 
-      <div id="print-only-root" className="hidden print:h-auto print:static"><div className="bg-white"><ResearchContent /></div></div>
+      <div id="print-only-root" className="hidden print:block print:h-auto print:static"><div className="bg-white"><ResearchContent /></div></div>
     </div>
   );
 }

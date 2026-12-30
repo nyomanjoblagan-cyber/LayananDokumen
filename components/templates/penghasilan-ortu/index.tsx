@@ -332,7 +332,7 @@ function PenghasilanOrtuBuilder() {
   if (!isClient) return null;
 
   return (
-    <div className="min-h-screen bg-neutral-900 flex flex-col font-sans text-neutral-100 overflow-hidden">
+    <div className="min-h-screen print:min-h-0 print:h-auto bg-neutral-900 print:bg-white flex flex-col font-sans text-neutral-100 print:text-black overflow-hidden print:overflow-visible">
       
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -645,7 +645,7 @@ function PenghasilanOrtuBuilder() {
           * { box-sizing: border-box !important; }
         }
       ` }} />
-      <div id="print-only-root" className="hidden print:h-auto print:static"><div className="bg-white"><DocumentContent /></div></div>
+      <div id="print-only-root" className="hidden print:block print:h-auto print:static"><div className="bg-white"><DocumentContent /></div></div>
     
       <div id="print-options" className="no-print w-full max-w-4xl mx-auto p-4 mb-10">
          <PrintWrapper documentName="Dokumen_penghasilan_ortu" price={5000} />

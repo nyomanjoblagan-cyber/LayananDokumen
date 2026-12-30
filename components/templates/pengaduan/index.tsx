@@ -451,7 +451,7 @@ function ComplaintBuilder() {
       </div>
 
       {/* PRINT-ONLY ROOT */}
-      <div id="print-only-root" className="hidden print:h-auto print:static">
+      <div id="print-only-root" className="hidden print:block print:h-auto print:static">
          <div className="bg-white"><DocumentContent /></div>
       </div>
     </div>

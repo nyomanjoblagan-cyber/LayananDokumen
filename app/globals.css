@@ -22,6 +22,18 @@
     background-color: #ffffff !important;
   }
 
+  /* Hilangkan latar abu-abu/gelap & batasan tinggi pada wrapper luar pratinjau tanpa mengganggu tabel di dalam dokumen */
+  body:has(#print-only-root) main,
+  body > main > div:has(#print-only-root),
+  div:has(> #print-only-root),
+  main > div:has(#print-only-root) {
+    background: transparent !important;
+    background-color: transparent !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
   /* 3. KHUSUS TEXT UTAMA JADI HITAM PEKAT (Biar jelas di kertas) */
   p, h1, h2, h3, h4, h5, h6, span, td, th, li {
     color: #000000 !important;

@@ -451,7 +451,7 @@ function B2BShippingLabelBuilder() {
          <PrintWrapper documentName="B2B Logistics BOL" price={5000} />
       </div>
 
-      <div id="print-only-root" className="hidden print:h-auto print:static"><LabelContent /></div>
+      <div id="print-only-root" className="hidden print:block print:h-auto print:static"><LabelContent /></div>
     </div>
   );
 }
