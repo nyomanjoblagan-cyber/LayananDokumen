@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 
 // @ts-ignore: Bypass error TS2882 dari VS Code karena Next.js memproses CSS secara internal
 import "./globals.css"; 
@@ -46,8 +47,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         {/* FOOTER BERSIH */}
         <div className="w-full bg-white border-t border-slate-200 py-6 mt-10 no-print">
-          <div className="max-w-4xl mx-auto px-4 flex flex-col items-center text-center">
-            <p className="text-[10px] text-slate-300 font-medium mt-4">
+          <div className="max-w-4xl mx-auto px-4 flex flex-col items-center text-center gap-2">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+              <span>Menemukan surat rusak atau kendala?</span>
+              <Link href="/legalitas?tab=bantuan" className="text-emerald-600 font-semibold hover:underline">
+                Lapor Bug &amp; Bantuan
+              </Link>
+              <span className="text-slate-300">•</span>
+              <a href="mailto:support@personahub.net" className="text-slate-600 hover:text-emerald-600 hover:underline">
+                support@personahub.net
+              </a>
+            </div>
+            <p className="text-[10px] text-slate-300 font-medium">
               &copy; 2026 LayananDokumen.com
             </p>
           </div>

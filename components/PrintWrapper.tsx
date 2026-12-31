@@ -492,6 +492,13 @@ export default function PrintWrapper({
     }
   };
 
+  const getSupportUrl = (issue?: string) => {
+    const params = new URLSearchParams({ tab: 'bantuan', doc: getDocKey() });
+    if (pendingOrderId) params.set('order_id', pendingOrderId);
+    if (issue) params.set('issue', issue);
+    return `/legalitas?${params.toString()}`;
+  };
+
   return (
     <>
       {!isPremium && <ViralWatermark url={getViralUrl()} />}
@@ -719,6 +726,18 @@ export default function PrintWrapper({
                 </ul>
               </div>
             )}
+
+            <div className="mt-4 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-500">
+              Format surat bermasalah atau kendala pembayaran?{' '}
+              <a
+                href={getSupportUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-600 font-semibold hover:underline"
+              >
+                Lapor ke support@personahub.net
+              </a>
+            </div>
           </div>
         </div>,
           document.body
@@ -791,6 +810,19 @@ export default function PrintWrapper({
                 >
                   {noticeModal.secondaryLabel}
                 </button>
+              )}
+              {noticeModal.type !== 'success' && (
+                <div className="pt-2 text-[11px] text-slate-500">
+                  Butuh bantuan?{' '}
+                  <a
+                    href={getSupportUrl('payment')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-emerald-600 font-semibold hover:underline"
+                  >
+                    Hubungi support@personahub.net
+                  </a>
+                </div>
               )}
             </div>
           </div>

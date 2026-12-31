@@ -469,6 +469,9 @@ export default function HomePage() {
           <div className="md:col-span-5 space-y-2">
             <h5 className="text-slate-900 font-bold text-sm flex items-center gap-2"><ShieldCheck size={16} className="text-emerald-600" />LayananDokumen.com</h5>
             <p className="text-[11px] leading-relaxed text-slate-500 pr-4">Platform generator draf dokumen otomatis (PDF &amp; Word .docx). Praktis, Cepat, dan Aman.</p>
+            <p className="text-[11px] text-slate-500 pt-1">
+              Support: <a href="mailto:support@personahub.net" className="text-emerald-600 font-semibold hover:underline">support@personahub.net</a>
+            </p>
           </div>
           <div className="md:col-span-7 grid grid-cols-2 gap-6 text-[11px]">
             <div><h6 className="text-slate-900 font-semibold mb-2">Populer</h6>
@@ -479,8 +482,9 @@ export default function HomePage() {
                 <li><Link href="/tools/katalog-deskripsi" className="text-emerald-600 font-bold flex items-center gap-1 hover:underline"><BookOpen size={12} /> Katalog Fungsi</Link></li>
               </ul>
             </div>
-            <div><h6 className="text-slate-900 font-semibold mb-2">Legalitas</h6>
+            <div><h6 className="text-slate-900 font-semibold mb-2">Legalitas &amp; Bantuan</h6>
               <ul className="space-y-1">
+                <li><Link href="/legalitas?tab=bantuan" className="hover:text-emerald-600 font-semibold text-emerald-700">Lapor Bug &amp; Bantuan</Link></li>
                 <li><Link href="/legalitas?tab=privasi" className="hover:text-emerald-600">Kebijakan Privasi</Link></li>
                 <li><Link href="/legalitas?tab=disclaimer" className="hover:text-emerald-600">Disclaimer</Link></li>
                 <li><Link href="/legalitas?tab=syarat" className="hover:text-emerald-600">Syarat Ketentuan</Link></li>

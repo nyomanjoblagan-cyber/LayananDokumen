@@ -2,11 +2,14 @@
 
 import { 
   ArrowLeft, ShieldCheck, HelpCircle, FileWarning, 
-  Lock, BookOpen, ChevronRight, AlertTriangle, ScrollText 
+  Lock, BookOpen, ChevronRight, AlertTriangle, ScrollText,
+  LifeBuoy, Mail, Copy, Check, ExternalLink
 } from 'lucide-react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState, Suspense } from 'react';
+
+const SUPPORT_EMAIL = 'support@personahub.net';
 
 // Wrapper Suspense
 export default function LegalitasPage() {
@@ -20,21 +23,82 @@ export default function LegalitasPage() {
 function LegalitasContent() {
   const searchParams = useSearchParams();
   const tabParam = searchParams.get('tab');
+  const docParam = searchParams.get('doc') || '';
+  const orderIdParam = searchParams.get('order_id') || '';
+  const issueParam = searchParams.get('issue') || '';
   
   const [activeTab, setActiveTab] = useState('panduan');
+  const [issueType, setIssueType] = useState('Format / Tampilan Surat Rusak');
+  const [docName, setDocName] = useState('');
+  const [orderId, setOrderId] = useState('');
+  const [message, setMessage] = useState('');
+  const [copiedReport, setCopiedReport] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     if (tabParam) {
-      setActiveTab(tabParam);
+      setActiveTab(tabParam === 'kontak' ? 'bantuan' : tabParam);
     }
-  }, [tabParam]);
+    if (docParam) setDocName(docParam);
+    if (orderIdParam) setOrderId(orderIdParam);
+    if (issueParam === 'payment') setIssueType('Kendala Pembayaran / Order ID');
+  }, [tabParam, docParam, orderIdParam, issueParam]);
 
   const MENU = [
     { id: 'panduan', label: 'Panduan Penggunaan', icon: HelpCircle },
+    { id: 'bantuan', label: 'Lapor Bug & Bantuan', icon: LifeBuoy },
     { id: 'disclaimer', label: 'Disclaimer', icon: FileWarning },
     { id: 'privasi', label: 'Kebijakan Privasi', icon: Lock },
     { id: 'syarat', label: 'Syarat & Ketentuan', icon: BookOpen },
   ];
+
+  const buildSupportDetails = () => {
+    const cleanDoc = docName.trim() || '-';
+    const cleanOrder = orderId.trim() || '-';
+    const cleanMsg = message.trim() || '(Jelaskan kendala atau bagian surat yang perlu diperbaiki di sini)';
+    const deviceInfo =
+      typeof window !== 'undefined'
+        ? `${window.innerWidth < 768 ? 'Mobile' : 'Desktop'} (${window.innerWidth}px)`
+        : '-';
+    const subject = `[LayananDokumen] ${issueType}${docName.trim() ? ` - ${docName.trim()}` : ''}`;
+    const body = [
+      'Halo Tim Support LayananDokumen / PersonaHub,',
+      '',
+      'Saya ingin melaporkan kendala / masukan terkait layanan:',
+      `- Kategori : ${issueType}`,
+      `- Dokumen  : ${cleanDoc}`,
+      `- Order ID : ${cleanOrder}`,
+      `- Perangkat: ${deviceInfo}`,
+      '',
+      'Detail Keluhan / Perbaikan:',
+      cleanMsg,
+    ].join('\n');
+
+    return {
+      subject,
+      body,
+      mailtoHref: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SUPPORT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
+  };
+
+  const support = buildSupportDetails();
+
+  const handleCopyReport = async () => {
+    try {
+      await navigator.clipboard.writeText(`Kepada: ${SUPPORT_EMAIL}\nSubjek: ${support.subject}\n\n${support.body}`);
+      setCopiedReport(true);
+      setTimeout(() => setCopiedReport(false), 2500);
+    } catch {}
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT_EMAIL);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2500);
+    } catch {}
+  };
 
   return (
     <div className="min-h-screen bg-[#f8fafc] font-sans text-slate-800 flex flex-col">
@@ -115,6 +179,120 @@ function LegalitasContent() {
                           <p>Jika data sudah benar, klik tombol <strong>"Cetak PDF"</strong> atau ikon Printer. Gunakan opsi <em>"Save as PDF"</em> pada pengaturan print browser Anda untuk menyimpan file digitalnya.</p>
                        </div>
                     </div>
+                 </div>
+              </div>
+           )}
+
+           {/* 2. BANTUAN & LAPOR BUG */}
+           {activeTab === 'bantuan' && (
+              <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                 <div className="flex items-center gap-3 mb-6 pb-6 border-b border-slate-100">
+                    <div className="bg-emerald-100 p-3 rounded-xl text-emerald-600"><LifeBuoy size={28}/></div>
+                    <div>
+                       <h2 className="text-2xl font-bold text-slate-800">Lapor Bug &amp; Bantuan</h2>
+                       <p className="text-slate-500 text-sm">Temukan surat rusak, typo pasal, atau kendala transaksi? Laporkan ke tim support kami.</p>
+                    </div>
+                 </div>
+
+                 <div className="mb-6 p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                       <div className="bg-white p-2.5 rounded-lg border border-slate-200 text-emerald-600 shrink-0">
+                          <Mail size={18} />
+                       </div>
+                       <div>
+                          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Email Support Resmi (Persona EduTech)</div>
+                          <div className="text-sm font-bold text-slate-900 select-all">{SUPPORT_EMAIL}</div>
+                       </div>
+                    </div>
+                    <button
+                       type="button"
+                       onClick={handleCopyEmail}
+                       className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors shrink-0"
+                    >
+                       {copiedEmail ? <><Check size={14} className="text-emerald-600" /> Tersalin</> : <><Copy size={14} /> Salin Email</>}
+                    </button>
+                 </div>
+
+                 <div className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                       <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Kategori Laporan</label>
+                          <select
+                             value={issueType}
+                             onChange={(e) => setIssueType(e.target.value)}
+                             className="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none"
+                          >
+                             <option value="Format / Tampilan Surat Rusak">Format / Tampilan Surat Rusak</option>
+                             <option value="Salah Ketik / Revisi Isi Pasal">Salah Ketik / Revisi Isi Pasal</option>
+                             <option value="Kendala Pembayaran / Order ID">Kendala Pembayaran / Order ID</option>
+                             <option value="Kendala Download PDF / Word (.docx)">Kendala Download PDF / Word (.docx)</option>
+                             <option value="Usul Template Surat Baru">Usul Template Surat Baru</option>
+                          </select>
+                       </div>
+                       <div className="space-y-1">
+                          <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Nama / Jenis Surat (Opsional)</label>
+                          <input
+                             type="text"
+                             value={docName}
+                             onChange={(e) => setDocName(e.target.value)}
+                             placeholder="Contoh: hutang-piutang / sewa-vila"
+                             className="w-full p-2.5 text-sm bg-white border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none"
+                          />
+                       </div>
+                    </div>
+
+                    <div className="space-y-1">
+                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Order ID Transaksi (Jika Terkait Pembayaran)</label>
+                       <input
+                          type="text"
+                          value={orderId}
+                          onChange={(e) => setOrderId(e.target.value)}
+                          placeholder="Contoh: LD-1798432015914-xxxx (opsional)"
+                          className="w-full p-2.5 text-sm font-mono bg-white border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none"
+                       />
+                    </div>
+
+                    <div className="space-y-1">
+                       <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Uraian Kendala / Bagian yang Salah</label>
+                       <textarea
+                          rows={4}
+                          value={message}
+                          onChange={(e) => setMessage(e.target.value)}
+                          placeholder="Ceritakan kendala yang dialami (misalnya bagian surat yang terpotong, salah ketik pasal, atau status pembayaran tertunda)..."
+                          className="w-full p-3 text-sm bg-white border border-slate-300 rounded-xl text-slate-800 focus:ring-2 focus:ring-emerald-500 outline-none"
+                       />
+                    </div>
+
+                    <div className="pt-2 flex flex-col sm:flex-row gap-3">
+                       <a
+                          href={support.gmailHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                       >
+                          <Mail size={16} />
+                          <span>Kirim via Gmail Web</span>
+                          <ExternalLink size={14} className="opacity-80" />
+                       </a>
+                       <a
+                          href={support.mailtoHref}
+                          className="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                       >
+                          <Mail size={16} />
+                          <span>Buka Aplikasi Email</span>
+                       </a>
+                       <button
+                          type="button"
+                          onClick={handleCopyReport}
+                          className="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
+                       >
+                          {copiedReport ? <><Check size={16} className="text-emerald-600" /> Disalin</> : <><Copy size={16} /> Salin Teks</>}
+                       </button>
+                    </div>
+                 </div>
+
+                 <div className="mt-6 p-4 bg-amber-50 border border-amber-100 rounded-xl text-xs text-amber-900 leading-relaxed">
+                    <strong>Tips Kendala Pembayaran:</strong> Jika sudah membayar namun tab sempat tertutup, buka kembali halaman surat yang sama di browser yang sama lalu klik tombol <strong>&quot;Pulihkan Pembayaran&quot;</strong> pada jendela cetak, atau sertakan <strong>Order ID</strong> Anda saat menghubungi {SUPPORT_EMAIL}.
                  </div>
               </div>
            )}
