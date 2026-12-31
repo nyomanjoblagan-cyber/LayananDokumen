@@ -4,7 +4,7 @@ import {
   Search, ChevronRight, Store, ShieldCheck,
   FileText, Landmark, Gavel, Truck, GraduationCap, Calculator,
   ArrowUpRight, Users, X, Menu, AlertCircle, LayoutGrid, HelpCircle,
-  Stethoscope, PartyPopper, BookOpen, ChevronDown, ExternalLink, FileStack
+  Stethoscope, PartyPopper, BookOpen, ChevronDown, ExternalLink, FileStack, Mail
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useMemo, Fragment } from 'react';
@@ -469,8 +469,10 @@ export default function HomePage() {
           <div className="md:col-span-5 space-y-2">
             <h5 className="text-slate-900 font-bold text-sm flex items-center gap-2"><ShieldCheck size={16} className="text-emerald-600" />LayananDokumen.com</h5>
             <p className="text-[11px] leading-relaxed text-slate-500 pr-4">Platform generator draf dokumen otomatis (PDF &amp; Word .docx). Praktis, Cepat, dan Aman.</p>
-            <p className="text-[11px] text-slate-500 pt-1">
-              Support: <a href="mailto:support@personahub.net" className="text-emerald-600 font-semibold hover:underline">support@personahub.net</a>
+            <p className="text-[11px] text-slate-500 pt-1 flex items-center gap-1.5">
+              <Mail size={12} className="text-slate-400 shrink-0" />
+              <span>Mail:</span>
+              <a href="mailto:support@personahub.net" className="text-emerald-600 font-semibold hover:underline">support@personahub.net</a>
             </p>
           </div>
           <div className="md:col-span-7 grid grid-cols-2 gap-6 text-[11px]">

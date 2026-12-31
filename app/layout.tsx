@@ -54,9 +54,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 Lapor Bug &amp; Bantuan
               </Link>
               <span className="text-slate-300">•</span>
-              <a href="mailto:support@personahub.net" className="text-slate-600 hover:text-emerald-600 hover:underline">
-                support@personahub.net
-              </a>
+              <span>
+                Mail:{' '}
+                <a href="mailto:support@personahub.net" className="text-slate-600 hover:text-emerald-600 hover:underline font-medium">
+                  support@personahub.net
+                </a>
+              </span>
             </div>
             <p className="text-[10px] text-slate-300 font-medium">
               &copy; 2026 LayananDokumen.com
