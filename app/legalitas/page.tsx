@@ -44,7 +44,7 @@ function LegalitasContent() {
       
       {/* HEADER */}
       <div className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-5xl mx-auto px-4 md:px-6 h-16 flex items-center gap-4">
+        <div className="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center gap-4">
           <Link href="/" className="p-2 -ml-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
             <ArrowLeft size={20} />
           </Link>
@@ -53,7 +53,7 @@ function LegalitasContent() {
         </div>
       </div>
 
-      <div className="max-w-5xl mx-auto w-full px-4 md:px-6 py-8 flex flex-col md:flex-row gap-8 flex-1">
+      <div className="max-w-6xl mx-auto w-full px-4 md:px-6 py-8 flex flex-col md:flex-row gap-8 flex-1">
         
         {/* SIDEBAR (KIRI) */}
         <aside className="w-full md:w-64 shrink-0 space-y-2">
