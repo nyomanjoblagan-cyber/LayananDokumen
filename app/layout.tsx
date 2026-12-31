@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
               <span className="text-slate-300">•</span>
               <span>
-                Mail:{' '}
+                Mail :{' '}
                 <a href="mailto:support@personahub.net" className="text-slate-600 hover:text-emerald-600 hover:underline font-medium">
                   support@personahub.net
                 </a>

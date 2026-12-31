@@ -471,7 +471,7 @@ export default function HomePage() {
             <p className="text-[11px] leading-relaxed text-slate-500 pr-4">Platform generator draf dokumen otomatis (PDF &amp; Word .docx). Praktis, Cepat, dan Aman.</p>
             <p className="text-[11px] text-slate-500 pt-1 flex items-center gap-1.5">
               <Mail size={12} className="text-slate-400 shrink-0" />
-              <span>Mail:</span>
+              <span>Mail :</span>
               <a href="mailto:support@personahub.net" className="text-emerald-600 font-semibold hover:underline">support@personahub.net</a>
             </p>
           </div>
