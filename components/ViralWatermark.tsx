@@ -8,7 +8,7 @@ interface ViralWatermarkProps {
   url?: string;
 }
 
-export default function ViralWatermark({ url = 'https://layanandokumen.com' }: ViralWatermarkProps) {
+export default function ViralWatermark({ url = 'https://www.layanandokumen.com' }: ViralWatermarkProps) {
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {

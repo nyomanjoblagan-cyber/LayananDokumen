@@ -84,10 +84,10 @@ export default function PrintWrapper({
     if (typeof window !== 'undefined') {
       const match = window.location.pathname.match(/\/tools\/([a-zA-Z0-9_-]+)/);
       if (match && match[1]) {
-        return `https://layanandokumen.com/tools/${match[1]}`;
+        return `https://www.layanandokumen.com/tools/${match[1]}`;
       }
     }
-    return 'https://layanandokumen.com';
+    return 'https://www.layanandokumen.com';
   }, []);
 
   const syncSavedSession = useCallback(() => {

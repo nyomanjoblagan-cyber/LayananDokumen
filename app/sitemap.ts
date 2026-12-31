@@ -3,7 +3,7 @@ import { getAllArticles } from '@/lib/blogData'
 import { TEMPLATES } from '@/data/templates'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://layanandokumen.com'
+  const baseUrl = 'https://www.layanandokumen.com'
 
   // 1. Ambil semua artikel dari blogData
   const articles = getAllArticles()
@@ -98,15 +98,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 
-  // 5. Routes untuk kategori artikel
-  const categories = Array.from(new Set(articles.map(article => article.category)))
-  const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
-    url: `${baseUrl}/panduan/kategori/${encodeURIComponent(category.toLowerCase())}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.5,
-  }))
-
-  // Gabungkan semua routes menjadi satu array sitemap
-  return [...baseRoutes, ...toolRoutes, ...articleRoutes, ...categoryRoutes]
+  // Gabungkan semua routes aktif (hindari rute kategori yang belum tersedia agar bebas 404 di Search Console)
+  return [...baseRoutes, ...toolRoutes, ...articleRoutes]
 }

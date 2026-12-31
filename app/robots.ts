@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://layanandokumen.com/sitemap.xml', // Ganti domain Mas
+    sitemap: 'https://www.layanandokumen.com/sitemap.xml',
   }
 }

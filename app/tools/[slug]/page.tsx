@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import SeoGuide from '@/components/SeoGuide';
 import ComplianceNotice from '@/components/ComplianceNotice';
+import { buildToolFaqItems } from '@/lib/seoFaq';
 import { Metadata } from 'next';
 
 const DISABLED_AUTHORITY_TEMPLATES: Record<string, { title: string; authority: string }> = {
@@ -53,6 +54,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: 'Template dokumen yang Anda cari tidak tersedia.'
     };
   }
+
+  const canonicalUrl = `https://www.layanandokumen.com/tools/${slug}`;
   
   return { 
     title: `${data.title} | LayananDokumen`, 
@@ -72,10 +75,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${data.title} | LayananDokumen`,
       description: data.description,
       type: 'website',
-      url: `https://layanandokumen.com/tools/${slug}`,
+      locale: 'id_ID',
+      siteName: 'LayananDokumen.com',
+      url: canonicalUrl,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${data.title} | LayananDokumen`,
+      description: data.description,
     },
     alternates: {
-      canonical: `https://layanandokumen.com/tools/${slug}`,
+      canonical: canonicalUrl,
     }
   };
 }
@@ -126,29 +136,70 @@ export default async function ToolPage({ params }: Props) {
   if (!TemplateClient || !templateData) {
     notFound(); 
   }
-  
-  // Skema JSON-LD untuk memenangkan cuplikan kaya Google (Rich Snippet Stars & Application)
+
+  const canonicalUrl = `https://www.layanandokumen.com/tools/${slug}`;
+  const effectivePrice = templateData.price ? Math.max(10000, templateData.price) : 10000;
+  const faqItems = buildToolFaqItems({
+    title: templateData.title,
+    category: templateData.category,
+    price: effectivePrice,
+  });
+
+  // Skema JSON-LD resmi: WebApplication + BreadcrumbList + FAQPage (tanpa rating fiktif)
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    'name': templateData.title,
-    'operatingSystem': 'All (Web Browser, Android, iOS, Windows, Mac)',
-    'applicationCategory': 'BusinessApplication',
-    'description': templateData.description,
-    'browserRequirements': 'Requires JavaScript. Requires HTML5.',
-    'offers': {
-      '@type': 'Offer',
-      'price': templateData.price ? `${templateData.price}` : '10000',
-      'priceCurrency': 'IDR',
-      'availability': 'https://schema.org/InStock'
-    },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.9',
-      'ratingCount': '148',
-      'bestRating': '5',
-      'worstRating': '1'
-    }
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: templateData.title,
+        url: canonicalUrl,
+        inLanguage: 'id-ID',
+        operatingSystem: 'All (Web Browser, Android, iOS, Windows, Mac)',
+        applicationCategory: 'BusinessApplication',
+        description: templateData.description,
+        browserRequirements: 'Requires JavaScript. Requires HTML5.',
+        offers: {
+          '@type': 'Offer',
+          price: `${effectivePrice}`,
+          priceCurrency: 'IDR',
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Beranda',
+            item: 'https://www.layanandokumen.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: templateData.category || 'Katalog Dokumen',
+            item: 'https://www.layanandokumen.com/#directory',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: templateData.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -164,7 +215,7 @@ export default async function ToolPage({ params }: Props) {
       {/* Render Form Klien (Unik per template) */}
       <TemplateClient />
       
-      {/* Render Artikel SEO Terbuka (Disembunyikan saat di-print via class 'no-print' di dalam komponen) */}
+      {/* Render Artikel SEO Terbuka & FAQ (Disembunyikan saat di-print via class 'no-print' di dalam komponen) */}
       <SeoGuide slug={slug} data={templateData} />
     </>
   );

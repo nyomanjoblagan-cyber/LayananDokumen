@@ -13,15 +13,19 @@ export default function RelatedTemplates({ currentSlug }: RelatedTemplatesProps)
 
   const currentCategory = currentTemplate.category;
 
-  // Cari template lain dengan kategori yang sama, kecualikan yang sedang dibuka
-  const relatedSlugs = Object.keys(TEMPLATES)
-    .filter((slug) => slug !== currentSlug && TEMPLATES[slug].category === currentCategory)
-    // Acak urutannya sedikit
-    .sort(() => 0.5 - Math.random())
-    // Ambil maksimal 4
-    .slice(0, 4);
+  // Ambil template se-kategori secara deterministik agar konsisten di tiap crawl Googlebot
+  const candidates = Object.keys(TEMPLATES).filter(
+    (slug) => slug !== currentSlug && TEMPLATES[slug].category === currentCategory
+  );
 
-  if (relatedSlugs.length === 0) return null;
+  if (candidates.length === 0) return null;
+
+  const seed = currentSlug.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const start = seed % candidates.length;
+  const relatedSlugs: string[] = [];
+  for (let i = 0; i < Math.min(4, candidates.length); i++) {
+    relatedSlugs.push(candidates[(start + i) % candidates.length]);
+  }
 
   return (
     <div className="mt-8 border-t border-slate-200 pt-8">
@@ -43,7 +47,7 @@ export default function RelatedTemplates({ currentSlug }: RelatedTemplatesProps)
                   {t.title}
                 </span>
                 <span className="text-xs text-slate-500 truncate mt-0.5">
-                  Generator otomatis
+                  PDF &amp; Word (.docx) otomatis
                 </span>
               </div>
               <ArrowRight size={16} className="text-slate-400 group-hover:text-emerald-600 shrink-0 ml-3 transition-transform group-hover:translate-x-1" />

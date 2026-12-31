@@ -4,13 +4,14 @@ import {
   Search, ChevronRight, Store, ShieldCheck,
   FileText, Landmark, Gavel, Truck, GraduationCap, Calculator,
   ArrowUpRight, Users, X, Menu, AlertCircle, LayoutGrid, HelpCircle,
-  Stethoscope, PartyPopper, BookOpen, ChevronDown, ExternalLink, FileStack, Mail
+  Stethoscope, PartyPopper, BookOpen, ChevronDown, ExternalLink, FileStack, Mail, LifeBuoy
 } from 'lucide-react';
 import Link from 'next/link';
 import { useState, useMemo, Fragment } from 'react';
 
 export default function HomePage() {
   const [search, setSearch] = useState('');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
   // --- DATABASE DOKUMEN LENGKAP ---
   const DIRECTORY = [
@@ -230,7 +231,7 @@ export default function HomePage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-sm font-bold tracking-tight text-slate-900 leading-none">LayananDokumen</h1>
+                <span className="text-sm font-bold tracking-tight text-slate-900 leading-none">LayananDokumen</span>
               </div>
               <p className="text-[10px] text-slate-500 font-medium leading-none mt-0.5">Generator Draf Surat & Administrasi</p>
             </div>
@@ -256,11 +257,58 @@ export default function HomePage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                 <span>{DIRECTORY.reduce((a,c)=>a+c.items.length,0)} Alat Ready</span>
              </div>
-             <button className="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
-                <Menu size={20} />
+             <button
+               type="button"
+               onClick={() => setMobileMenuOpen((prev) => !prev)}
+               aria-label={mobileMenuOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
+               aria-expanded={mobileMenuOpen}
+               className="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+             >
+                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
              </button>
           </div>
         </div>
+
+        {/* DRAWER MENU MOBILE */}
+        {mobileMenuOpen && (
+          <nav className="md:hidden bg-white border-t border-slate-200 px-6 py-4 space-y-2 shadow-lg">
+            <a
+              href="#directory"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600"
+            >
+              <LayoutGrid size={16} className="text-emerald-600" /> Kategori Dokumen ({DIRECTORY.reduce((a, c) => a + c.items.length, 0)} Alat)
+            </a>
+            <Link
+              href="/panduan"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600"
+            >
+              <BookOpen size={16} className="text-emerald-600" /> Pusat Panduan
+            </Link>
+            <Link
+              href="/legalitas?tab=panduan"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600"
+            >
+              <HelpCircle size={16} className="text-emerald-600" /> Cara Pakai
+            </Link>
+            <Link
+              href="/legalitas?tab=disclaimer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 text-sm font-semibold text-slate-700 hover:text-emerald-600"
+            >
+              <AlertCircle size={16} className="text-emerald-600" /> Disclaimer
+            </Link>
+            <Link
+              href="/bantuan"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 py-2 text-sm font-semibold text-emerald-700 hover:text-emerald-600 border-t border-slate-100 pt-3 mt-1"
+            >
+              <LifeBuoy size={16} className="text-emerald-600" /> Lapor Bug &amp; Bantuan
+            </Link>
+          </nav>
+        )}
       </header>
 
       <section className="relative z-10 pt-10 pb-6 md:pt-16 md:pb-10 px-6">
@@ -274,7 +322,7 @@ export default function HomePage() {
                    </span>
                    <span className="text-[10px] font-bold text-emerald-700 tracking-wide uppercase">Ekspor PDF &amp; Word (.docx) • Tanpa Login</span>
                 </div>
-                <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Draf Dokumen <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">&amp; Surat Siap Pakai.</span></h2>
+                <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black tracking-tight text-slate-900 leading-[1.15]">Buat Draf Dokumen <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-700 drop-shadow-sm">&amp; Surat Siap Pakai.</span></h1>
                 <div className="text-sm md:text-base text-slate-600 max-w-xl leading-relaxed space-y-3">
                    <p className="font-medium text-slate-700">Generator draf otomatis untuk surat menyurat, kontrak bisnis, perjanjian aset, hingga permohonan administrasi desa. Tinggal isi formulir, jadi PDF siap cetak atau file Microsoft Word (.docx) dalam hitungan detik.</p>
                    <p className="hidden md:block text-slate-500 text-sm">Didesain khusus untuk UMKM, HRD, karyawan, dan seluruh masyarakat Indonesia. Privasi 100% aman karena data diproses lokal di dalam browser Anda.</p>

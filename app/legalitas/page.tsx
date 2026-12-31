@@ -258,11 +258,6 @@ function LegalitasContent() {
         </main>
 
       </div>
-
-      <footer className="py-6 text-center text-[10px] text-slate-400 border-t border-slate-200">
-         &copy; {new Date().getFullYear()} LayananDokumen.com
-      </footer>
-
     </div>
   );
 }
