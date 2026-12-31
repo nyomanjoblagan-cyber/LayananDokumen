@@ -484,7 +484,7 @@ export default function HomePage() {
             </div>
             <div><h6 className="text-slate-900 font-semibold mb-2">Legalitas &amp; Bantuan</h6>
               <ul className="space-y-1">
-                <li><Link href="/legalitas?tab=bantuan" className="hover:text-emerald-600 font-semibold text-emerald-700">Lapor Bug &amp; Bantuan</Link></li>
+                <li><Link href="/bantuan" className="hover:text-emerald-600 font-semibold text-emerald-700">Lapor Bug &amp; Bantuan</Link></li>
                 <li><Link href="/legalitas?tab=privasi" className="hover:text-emerald-600">Kebijakan Privasi</Link></li>
                 <li><Link href="/legalitas?tab=disclaimer" className="hover:text-emerald-600">Disclaimer</Link></li>
                 <li><Link href="/legalitas?tab=syarat" className="hover:text-emerald-600">Syarat Ketentuan</Link></li>

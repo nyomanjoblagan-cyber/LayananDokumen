@@ -493,10 +493,10 @@ export default function PrintWrapper({
   };
 
   const getSupportUrl = (issue?: string) => {
-    const params = new URLSearchParams({ tab: 'bantuan', doc: getDocKey() });
+    const params = new URLSearchParams({ doc: getDocKey() });
     if (pendingOrderId) params.set('order_id', pendingOrderId);
     if (issue) params.set('issue', issue);
-    return `/legalitas?${params.toString()}`;
+    return `/bantuan?${params.toString()}`;
   };
 
   return (

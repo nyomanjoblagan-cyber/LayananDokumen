@@ -16,7 +16,8 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-qr-code": "^2.2.0",
-    "react-to-print": "^3.3.0"
+    "react-to-print": "^3.3.0",
+    "resend": "^6.51.3"
   },
   "devDependencies": {
     "@types/node": "^20",
