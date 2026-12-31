@@ -1,13 +1,13 @@
 'use client';
 import { useFormSync } from '@/lib/useFormSync';
-import React, { useState, Suspense } from 'react';
+import React, { useState, Suspense, useEffect } from 'react';
 import { Printer, ArrowLeftCircle, Edit3, Eye, RotateCcw, UserCircle2, Briefcase, Gem, Users, UserPlus } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
 
 const INITIAL_DATA = {
   city: 'Jakarta',
-  date: new Date().toISOString().split('T')[0],
+  date: '2026-08-01',
   day: 'Sabtu',
   
   // PIHAK PERTAMA (Calon Suami)
@@ -51,6 +51,9 @@ function PraNikahBuilder() {
   const [activeTab, setActiveTab] = useState('pihak');
   
   const [data, setData] = useFormSync(INITIAL_DATA);
+  useEffect(() => {
+    setData((prev: any) => (prev.date === '2026-08-01' ? { ...prev, date: new Date().toISOString().split('T')[0] } : prev));
+  }, []);
   const handleDataChange = (field: string, val: any) => setData((prev: any) => ({ ...prev, [field]: val }));
   const handleReset = () => {
     if(typeof window !== 'undefined' && window.confirm('Reset formulir ke awal?')) {
@@ -243,7 +246,7 @@ function PraNikahBuilder() {
               <DocumentContent />
            </div>
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName="Surat Perjanjian Pra-Nikah" price={10000} />
+              <PrintWrapper documentName="Surat Perjanjian Pra-Nikah" price={20000} />
            </div>
         </div>
       </main>

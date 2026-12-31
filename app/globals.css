@@ -89,13 +89,16 @@
 
 /* =========================================
    FIX MOBILE PREVIEW SCROLLING
-   Memaksa ukuran kertas A4 (210mm) mengecil 
+   Memaksa ukuran kertas A4 (210mm) mengecil terpusat
    agar muat di layar HP tanpa scroll horizontal.
    ========================================= */
 @media screen and (max-width: 639px) {
-  #print-only-root {
-    transform: scale(0.46) !important;
-    margin-bottom: -160mm !important; 
-    transform-origin: top left !important;
+  div:has(> #print-only-root) {
+    overflow-x: hidden;
+  }
+  #print-only-root:not(.hidden) {
+    transform: scale(0.44) !important;
+    margin-bottom: -155mm !important;
+    transform-origin: top center !important;
   }
 }

@@ -1,13 +1,13 @@
 'use client';
 import { useFormSync } from '@/lib/useFormSync';
-import React, { useState, Suspense } from 'react';
+import React, { useState, Suspense, useEffect } from 'react';
 import { Printer, ArrowLeftCircle, Edit3, Eye, RotateCcw, UserCircle2, Banknote, ShieldCheck, Users } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
 
 const INITIAL_DATA = {
   city: 'Jakarta',
-  date: new Date().toISOString().split('T')[0],
+  date: '2026-08-01',
   day: 'Senin',
   
   // PIHAK PERTAMA (Kreditur)
@@ -26,7 +26,7 @@ const INITIAL_DATA = {
   amount: 50000000,
   amountText: 'Lima Puluh Juta Rupiah',
   purpose: 'Tambahan modal usaha',
-  transferDate: new Date().toISOString().split('T')[0],
+  transferDate: '2026-08-01',
   dueDate: '2026-12-31',
   interestRate: 0, // 0 if none
   latePenalty: 100000,
@@ -61,6 +61,14 @@ function HutangPiutangBuilder() {
   const [activeTab, setActiveTab] = useState('pihak');
   
   const [data, setData] = useFormSync(INITIAL_DATA);
+  useEffect(() => {
+    const today = new Date().toISOString().split('T')[0];
+    setData((prev: any) => ({
+      ...prev,
+      date: prev.date === '2026-08-01' ? today : prev.date,
+      transferDate: prev.transferDate === '2026-08-01' ? today : prev.transferDate,
+    }));
+  }, []);
   const handleDataChange = (field: string, val: any) => setData((prev: any) => ({ ...prev, [field]: val }));
   const handleReset = () => {
     if(typeof window !== 'undefined' && window.confirm('Reset formulir ke awal?')) {
@@ -285,7 +293,7 @@ function HutangPiutangBuilder() {
               <DocumentContent />
            </div>
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName="Surat Hutang Piutang" price={10000} />
+              <PrintWrapper documentName="Surat Hutang Piutang" price={15000} />
            </div>
         </div>
       </main>

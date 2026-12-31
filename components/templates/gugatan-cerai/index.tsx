@@ -313,7 +313,7 @@ export default function GugatanCeraiTemplate() {
            </div>
 
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`Gugatan_Cerai_${data.penggugatNama.replace(/\s+/g, '_')}`} price={25000} />
+              <PrintWrapper documentName={`Gugatan_Cerai_${data.penggugatNama.replace(/\s+/g, '_')}`} price={20000} />
            </div>
         </div>
       </main>

@@ -3380,8 +3380,8 @@ export const BLOG_DATA: Record<string, BlogPost> = {
     date: '29 Januari 2026',
     imageUrl: 'https://images.unsplash.com/photo-1516549655669-df6654e435de?q=80&w=2070&auto=format&fit=crop',
     excerpt: 'Analisis komprehensif mengenai sistem rujukan berjenjang dalam JKN, persyaratan administratif BPJS, dan strategi mempercepat proses rujukan antar faskes.',
-    toolLink: '/tools/rujukan',
-    toolText: 'Buat Surat Rujukan',
+    toolLink: '/tools/rawat-inap',
+    toolText: 'Lihat Format Administrasi Faskes',
     readingTime: '9 menit baca',
     tags: ['Healthcare', 'BPJS', 'Medical Referral', 'Hospital Management'],
     content: (
@@ -12567,8 +12567,8 @@ export const BLOG_DATA: Record<string, BlogPost> = {
   date: '1 Maret 2026',
   imageUrl: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=2067&auto=format&fit=crop',
   excerpt: 'Panduan lengkap pengurusan surat keterangan dokter untuk keperluan izin kerja, sekolah, olahraga, dan administrasi umum dengan prosedur medis yang tepat dan validitas hukum yang kuat.',
-  toolLink: '/tools/ket-dokter',
-  toolText: 'Buat Ket. Dokter',
+  toolLink: '/tools/cuti-karyawan',
+  toolText: 'Buat Surat Izin Sakit / Cuti Kerja',
   readingTime: '7 menit baca',
   tags: ['Medical Certificate', 'Doctor Note', 'Health Verification', 'Medical Documentation'],
   content: (
@@ -18535,11 +18535,12 @@ export const BLOG_DATA: Record<string, BlogPost> = {
 
 export function getAllArticles() {
   return Object.entries(BLOG_DATA).map(([slug, post]) => ({
-    slug,
     ...post,
+    slug,
   }));
 }
 
 export function getArticleBySlug(slug: string) {
-  return BLOG_DATA[slug];
+  const post = BLOG_DATA[slug];
+  return post ? { ...post, slug } : null;
 }

@@ -11,12 +11,13 @@ import { useFormSync } from '@/lib/useFormSync';
 import { useState, Suspense, useEffect } from 'react';
 import { 
   Printer, ArrowLeft, Search, Building2, UserCircle2, 
-  MapPin, LayoutTemplate, X, PenTool, ShieldCheck, FileSearch, Edit3, Eye, Check, ChevronDown, RotateCcw, ArrowLeftCircle, FileText
+  MapPin, X, PenTool, ShieldCheck, FileSearch, Edit3, Eye, RotateCcw, ArrowLeftCircle, FileText
 } from 'lucide-react';
 import Link from 'next/link';
 
 // IMPORT KOMPONEN SAKTI
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface ResearchData {
@@ -106,7 +107,6 @@ function ResearchBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [isClient, setIsClient] = useState(false);
   const [templateId, setTemplateId] = useState<number>(1);
-  const [showTemplateMenu, setShowTemplateMenu] = useState(false);
   const [data, setData] = useFormSync<ResearchData>(INITIAL_DATA);
   
   useEffect(() => {
@@ -126,8 +126,6 @@ function ResearchBuilder() {
     }
   };
 
-  const activeTemplateName = templateId === 1 ? 'Standar Kesbangpol' : 'Dinas PMTSP';
-
   const ResearchContent = () => {
     const formatDateSafe = (dateString: string) => {
         if(!dateString) return '...';
@@ -137,7 +135,7 @@ function ResearchBuilder() {
     };
 
     return (
-      <div className="bg-white flex flex-col box-border font-serif text-slate-900 leading-normal text-[11pt] p-[20mm] print:p-0 w-[210mm] print:w-full print:min-w-0 min-h-[296mm] print:min-h-0 shadow-2xl print:shadow-none print:m-0 mx-auto">
+      <div className={`bg-white flex flex-col box-border text-slate-900 leading-normal p-[20mm] print:p-0 w-[210mm] print:w-full print:min-w-0 min-h-[296mm] print:min-h-0 shadow-2xl print:shadow-none print:m-0 mx-auto ${getFormatPaperClass(templateId)}`}>
         
         {/* TEMPLATE KESBANGPOL STANDAR */}
         <div className="flex flex-col h-full">
@@ -169,7 +167,7 @@ function ResearchBuilder() {
                 <p className="indent-4">{data.targetAddress}</p>
             </div>
 
-            <div className="flex-grow text-[11pt] leading-relaxed text-justify overflow-hidden">
+            <div className="flex-grow text-[11pt] leading-relaxed text-justify">
                 <p className="mb-3 indent-8">
                   Berdasarkan Surat dari {data.originUniversity} Nomor: {data.originLetterNo} tanggal {data.originLetterDate} perihal Permohonan Izin Penelitian, dengan ini kami memberikan rekomendasi kepada:
                 </p>
@@ -241,11 +239,11 @@ function ResearchBuilder() {
       
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          @page { size: A4; margin: 15mm; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white; margin: 0; padding: 0; width: 100%; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 100%; z-index: 9999; background: white; }
-          .{ page-break-inside: avoid !important; break-inside: avoid !important; }
+          .break-inside-avoid { page-break-inside: avoid !important; break-inside: avoid !important; }
           .break-before-auto { break-before: auto !important; page-break-before: auto !important; }
           * { box-sizing: border-box !important; }
         }
@@ -264,17 +262,7 @@ function ResearchBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <div className="relative">
-              <button onClick={() => setShowTemplateMenu(!showTemplateMenu)} className="bg-slate-800 border border-slate-700 px-4 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition-all">
-                <LayoutTemplate size={14} className="text-blue-400" /> {activeTemplateName} <ChevronDown size={12} />
-              </button>
-              {showTemplateMenu && (
-                <div className="absolute top-full right-0 mt-2 w-56 bg-white text-slate-800 border rounded-xl shadow-xl p-2 z-[60]">
-                    <button onClick={() => {setTemplateId(1); setShowTemplateMenu(false)}} className={`w-full text-left p-3 hover:bg-emerald-50 rounded-lg text-xs font-bold flex items-center justify-between ${templateId === 1 ? 'text-emerald-700 bg-emerald-50' : ''}`}>Standar Kesbangpol {templateId === 1 && <Check size={14}/>}</button>
-                    <button onClick={() => {setTemplateId(2); setShowTemplateMenu(false)}} className={`w-full text-left p-3 hover:bg-emerald-50 rounded-lg text-xs font-bold flex items-center justify-between ${templateId === 2 ? 'text-emerald-700 bg-emerald-50' : ''}`}>Dinas PMTSP {templateId === 2 && <Check size={14}/>}</button>
-                </div>
-              )}
-            </div>
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-emerald-600 hover:bg-emerald-500 px-5 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wider shadow-lg active:scale-95 flex items-center gap-2 transition-all">
               <Printer size={16} /> <span className="hidden md:inline">Cetak</span>
             </button>
@@ -377,7 +365,7 @@ function ResearchBuilder() {
       
       {/* AREA TOMBOL MONETISASI */}
       <div id="print-options" className="no-print w-full max-w-4xl mx-auto p-4 mb-10">
-         <PrintWrapper documentName="Rekomendasi_Penelitian" price={5000} />
+         <PrintWrapper documentName="Rekomendasi_Penelitian" price={10000} />
       </div>
 
       <div id="print-only-root" className="hidden print:block print:h-auto print:static"><div className="bg-white"><ResearchContent /></div></div>

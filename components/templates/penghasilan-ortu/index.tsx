@@ -63,7 +63,7 @@ const INITIAL_DATA: PenghasilanData = {
   alamatDesa: 'Jl. Kaliurang Km. 10, Sardonoharjo, Ngaglik, Sleman, DI Yogyakarta 55581',
   kadesName: 'H. Sudirman, S.E.',
   nomorSurat: '400 / 015 / SKP / 2026',
-  tanggalSurat: new Date().toISOString().split('T')[0]
+  tanggalSurat: '2026-08-01'
 };
 
 // --- HELPER FUNCTION UNTUK TERBILANG ---
@@ -111,6 +111,7 @@ function PenghasilanOrtuBuilder() {
 
   useEffect(() => {
     setIsClient(true);
+    setData(prev => (prev.tanggalSurat === '2026-08-01' ? { ...prev, tanggalSurat: new Date().toISOString().split('T')[0] } : prev));
   }, []);
 
   const formatRupiah = (num: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
@@ -648,7 +649,7 @@ function PenghasilanOrtuBuilder() {
       <div id="print-only-root" className="hidden print:block print:h-auto print:static"><div className="bg-white"><DocumentContent /></div></div>
     
       <div id="print-options" className="no-print w-full max-w-4xl mx-auto p-4 mb-10">
-         <PrintWrapper documentName="Dokumen_penghasilan_ortu" price={5000} />
+         <PrintWrapper documentName="Dokumen_penghasilan_ortu" price={10000} />
       </div>
     </div>
   );

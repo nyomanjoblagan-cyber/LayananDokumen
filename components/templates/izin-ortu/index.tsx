@@ -1,13 +1,13 @@
 'use client';
 import { useFormSync } from '@/lib/useFormSync';
-import React, { useState, Suspense } from 'react';
+import React, { useState, Suspense, useEffect } from 'react';
 import { Printer, ArrowLeftCircle, Edit3, Eye, RotateCcw, UserCircle2, Briefcase, Users } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
 
 const INITIAL_DATA = {
   city: 'Bandung',
-  date: new Date().toISOString().split('T')[0],
+  date: '2026-08-01',
   
   // PEMBERI IZIN
   p1Name: 'Agus Setiawan',
@@ -47,6 +47,9 @@ function IzinOrtuBuilder() {
   const [activeTab, setActiveTab] = useState('pemberi');
   
   const [data, setData] = useFormSync(INITIAL_DATA);
+  useEffect(() => {
+    setData((prev: any) => (prev.date === '2026-08-01' ? { ...prev, date: new Date().toISOString().split('T')[0] } : prev));
+  }, []);
   const handleDataChange = (field: string, val: any) => setData((prev: any) => ({ ...prev, [field]: val }));
   const handleReset = () => {
     if(typeof window !== 'undefined' && window.confirm('Reset formulir ke awal?')) {

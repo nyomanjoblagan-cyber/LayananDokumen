@@ -85,9 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="font-sans bg-slate-50 text-slate-900 antialiased flex flex-col min-h-screen">
         
         {/* KONTEN UTAMA */}
-        <main className="flex-grow relative mt-4 print:mt-0">
+        <div className="flex-grow relative print:mt-0">
           {children}
-        </main>
+        </div>
 
         <GlobalFooter />
       </body>

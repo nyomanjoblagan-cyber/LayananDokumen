@@ -473,7 +473,7 @@ function SPKBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`SPK_${data.docNo.split('/').join('_')}`} price={5000} />
+              <PrintWrapper documentName={`SPK_${data.docNo.split('/').join('_')}`} price={10000} />
            </div>
 
         </div>

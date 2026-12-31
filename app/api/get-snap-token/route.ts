@@ -92,8 +92,7 @@ export async function POST(request: Request) {
     if (!response.ok) {
       console.error('Midtrans API Error:', data);
       return NextResponse.json({ 
-        error: 'Gerbang pembayaran sedang sibuk atau mengalami antrean. Silakan coba klik tombol bayar sekali lagi.', 
-        details: data 
+        error: 'Gerbang pembayaran sedang sibuk atau mengalami antrean. Silakan coba klik tombol bayar sekali lagi.'
       }, { status: response.status });
     }
 

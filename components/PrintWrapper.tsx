@@ -90,11 +90,15 @@ export default function PrintWrapper({
     return 'https://www.layanandokumen.com';
   }, []);
 
-  const syncSavedSession = useCallback(() => {
+  const syncSavedSession = useCallback(async () => {
     try {
       const key = getDocKey();
       const primaryAuthKey = 'layanandokumen_auth_' + key;
       const legacyKey = 'layanandokumen_paid_' + key;
+
+      try {
+        localStorage.removeItem(legacyKey);
+      } catch {}
 
       const rawAuth = localStorage.getItem(primaryAuthKey);
       if (rawAuth) {
@@ -102,15 +106,24 @@ export default function PrintWrapper({
         if (
           authData.expiresAt &&
           Number(authData.expiresAt) > Date.now() &&
-          authData.token &&
-          authData.order_id
+          typeof authData.token === 'string' &&
+          typeof authData.order_id === 'string'
         ) {
-          setIsPremium(true);
-        }
-      } else {
-        const legacyExpiredAt = localStorage.getItem(legacyKey);
-        if (legacyExpiredAt && parseInt(legacyExpiredAt, 10) > Date.now()) {
-          setIsPremium(true);
+          const verifyRes = await fetch(
+            `/api/check-payment?order_id=${encodeURIComponent(authData.order_id)}&verify_token=${encodeURIComponent(authData.token)}`,
+            { cache: 'no-store' }
+          );
+          if (verifyRes.ok) {
+            const verifyJson = await verifyRes.json();
+            if (verifyJson.verified === true) {
+              setIsPremium(true);
+            }
+          } else if (verifyRes.status === 401) {
+            localStorage.removeItem(primaryAuthKey);
+            setIsPremium(false);
+          }
+        } else {
+          localStorage.removeItem(primaryAuthKey);
         }
       }
 
@@ -124,7 +137,7 @@ export default function PrintWrapper({
         setPendingOrderId(savedPendingId);
       }
     } catch {
-      // Abaikan error akses localStorage
+      // Abaikan error akses localStorage / jaringan
     }
   }, [documentName, getDocKey]);
 
@@ -290,58 +303,72 @@ export default function PrintWrapper({
           console.log('Payment success:', result);
           const orderIdToVerify = result?.order_id || resData.order_id;
 
-          try {
-            const checkRes = await fetch(
-              `/api/check-payment?order_id=${orderIdToVerify}`
-            );
-            const checkData = await checkRes.json();
+          for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+              if (attempt > 0) {
+                await new Promise((r) => setTimeout(r, 900));
+              }
+              const checkRes = await fetch(
+                `/api/check-payment?order_id=${encodeURIComponent(orderIdToVerify)}`,
+                { cache: 'no-store' }
+              );
+              const checkData = await checkRes.json();
 
-            if (checkData.status === 'success' && checkData.token) {
-              const sessionData = {
-                order_id: checkData.order_id,
-                token: checkData.token,
-                expiresAt: checkData.expiresAt,
-              };
-              localStorage.setItem(
-                'layanandokumen_auth_' + currentKey,
-                JSON.stringify(sessionData)
-              );
-              localStorage.removeItem(
-                'layanandokumen_pending_order_' + currentKey
-              );
-              setPendingOrderId(null);
-              setIsPremium(true);
-              setNoticeModal({
-                isOpen: true,
-                type: 'success',
-                title: 'Pembayaran Berhasil! 🎉',
-                message:
-                  'Akses Paket Lengkap Anda aktif selama 24 jam ke depan. Pilih unduh file Word (.docx) agar bebas diedit, atau langsung cetak PDF bersih tanpa watermark.',
-                actionLabel: '📝 Download File Word (.docx)',
-                onAction: async () => {
-                  setNoticeModal(null);
-                  await exportPrintRootToDocx(documentName || currentKey);
-                },
-                secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
-                onSecondary: () => {
-                  setNoticeModal(null);
-                  executePrint(true);
-                },
-              });
-              return;
+              if (checkData.status === 'success' && checkData.token) {
+                const sessionData = {
+                  order_id: checkData.order_id,
+                  token: checkData.token,
+                  expiresAt: checkData.expiresAt,
+                };
+                localStorage.setItem(
+                  'layanandokumen_auth_' + currentKey,
+                  JSON.stringify(sessionData)
+                );
+                localStorage.removeItem(
+                  'layanandokumen_pending_order_' + currentKey
+                );
+                setPendingOrderId(null);
+                setIsPremium(true);
+                setNoticeModal({
+                  isOpen: true,
+                  type: 'success',
+                  title: 'Pembayaran Berhasil! 🎉',
+                  message:
+                    'Akses Paket Lengkap Anda aktif selama 24 jam ke depan. Pilih unduh file Word (.docx) agar bebas diedit, atau langsung cetak PDF bersih tanpa watermark.',
+                  actionLabel: '📝 Download File Word (.docx)',
+                  onAction: async () => {
+                    setNoticeModal(null);
+                    await exportPrintRootToDocx(documentName || currentKey);
+                  },
+                  secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
+                  onSecondary: () => {
+                    setNoticeModal(null);
+                    executePrint(true);
+                  },
+                });
+                return;
+              }
+            } catch (e) {
+              console.error('Verify token failed:', e);
             }
-          } catch (e) {
-            console.error('Verify token failed:', e);
           }
 
-          // Fallback lokal
-          const expireTime = Date.now() + 24 * 60 * 60 * 1000;
-          localStorage.setItem(
-            'layanandokumen_paid_' + currentKey,
-            expireTime.toString()
-          );
-          setIsPremium(true);
-          executePrint(true);
+          // Jika Midtrans belum selesai sinkronisasi saat callback, arahkan ke pemulihan terverifikasi server
+          setPendingOrderId(orderIdToVerify);
+          setNoticeModal({
+            isOpen: true,
+            type: 'pending',
+            title: 'Memverifikasi Pembayaran Anda...',
+            message:
+              'Pembayaran diterima dan sedang disinkronkan dengan Midtrans. Klik tombol di bawah untuk mengaktifkan PDF Bersih & Download Word (.docx).',
+            actionLabel: '🔍 Aktifkan Akses Paket Lengkap',
+            onAction: () => {
+              setNoticeModal(null);
+              handleRestorePayment(orderIdToVerify);
+            },
+            secondaryLabel: 'Tutup',
+            onSecondary: () => setNoticeModal(null),
+          });
         },
         onPending: function (result: any) {
           console.log('Payment pending:', result);
@@ -405,11 +432,12 @@ export default function PrintWrapper({
     }
   };
 
-  const handleRestorePayment = async () => {
-    if (!pendingOrderId) return;
+  const handleRestorePayment = async (explicitOrderId?: string) => {
+    const targetOrderId = explicitOrderId || pendingOrderId;
+    if (!targetOrderId) return;
     setIsRecovering(true);
     try {
-      const res = await fetch(`/api/check-payment?order_id=${pendingOrderId}`);
+      const res = await fetch(`/api/check-payment?order_id=${encodeURIComponent(targetOrderId)}`);
       const data = await res.json();
 
       if (res.ok && data.status === 'success') {
@@ -698,7 +726,7 @@ export default function PrintWrapper({
                 </span>
                 <button
                   type="button"
-                  onClick={handleRestorePayment}
+                  onClick={() => handleRestorePayment()}
                   disabled={isRecovering}
                   className="text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded-full transition-colors flex items-center gap-2 disabled:opacity-70"
                 >
@@ -849,18 +877,6 @@ export default function PrintWrapper({
           
           .no-print { display: none !important; }
           .page-break { page-break-after: always !important; break-after: page !important; }
-          
-          body.print-free::after {
-            content: '';
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 380' width='380' height='380'%3E%3Ctext x='50%25' y='46%25' transform='rotate(-38 190 190)' fill='rgba(15,23,42,0.10)' font-family='sans-serif' font-size='20' font-weight='700' letter-spacing='1.5' text-anchor='middle'%3EDRAF GRATIS%3C/text%3E%3Ctext x='50%25' y='55%25' transform='rotate(-38 190 190)' fill='rgba(15,23,42,0.09)' font-family='sans-serif' font-size='12' font-weight='600' letter-spacing='1' text-anchor='middle'%3ELAYANANDOKUMEN.COM%3C/text%3E%3C/svg%3E");
-            background-repeat: repeat;
-            z-index: 2147483647;
-            pointer-events: none;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
         }
       ` }} />
     </>

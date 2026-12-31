@@ -89,8 +89,6 @@ export default function B2BLabelPage() {
 
 function B2BShippingLabelBuilder() {
   // --- STATE SYSTEM ---
-  const [templateId, setTemplateId] = useState<number>(1);
-  const [showTemplateMenu, setShowTemplateMenu] = useState(false);
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<B2BLabelData>(INITIAL_DATA);
@@ -141,9 +139,7 @@ function B2BShippingLabelBuilder() {
 
   // --- KOMPONEN ISI LABEL ---
   const LabelContent = () => (
-    <div className={`bg-white text-black w-[105mm] min-h-[148mm] flex flex-col box-border relative transition-all border border-black shadow-[0_0_40px_rgba(0,0,0,0.5)] print:absolute print:top-0 print:left-0 print:w-[105mm] print:h-[148mm] print:overflow-hidden print:shadow-none print:border-none print:m-0 mx-auto`}>
-      
-      {templateId === 1 && (
+    <div className="bg-white text-black w-[105mm] min-h-[148mm] flex flex-col box-border relative transition-all border border-black shadow-[0_0_40px_rgba(0,0,0,0.5)] print:w-[105mm] print:min-h-[148mm] print:shadow-none print:m-0 mx-auto">
         <div className="font-sans text-[10px] leading-tight h-full flex flex-col">
             {/* HEADER LOGISTICS */}
             <div className="flex border-b-[3px] border-black shrink-0 items-stretch">
@@ -241,7 +237,6 @@ function B2BShippingLabelBuilder() {
                )}
             </div>
         </div>
-      )}
     </div>
   );
 
@@ -256,11 +251,11 @@ function B2BShippingLabelBuilder() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          @page { size: A4; margin: 15mm; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white !important; margin: 0; padding: 0; width: 100%; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 100%; z-index: 9999; background: white; }
-          .{ page-break-inside: avoid !important; break-inside: avoid !important; }
+          .break-inside-avoid { page-break-inside: avoid !important; break-inside: avoid !important; }
           .break-before-auto { break-before: auto !important; page-break-before: auto !important; }
           * { box-sizing: border-box !important; color: black !important; }
         }
@@ -448,7 +443,7 @@ function B2BShippingLabelBuilder() {
       {/* AREA TOMBOL MONETISASI */}
       <div id="print-options" className="no-print">
          {/* Hidden in UI but present for logic if needed */}
-         <PrintWrapper documentName="B2B Logistics BOL" price={5000} />
+         <PrintWrapper documentName="B2B Logistics BOL" price={10000} />
       </div>
 
       <div id="print-only-root" className="hidden print:block print:h-auto print:static"><LabelContent /></div>

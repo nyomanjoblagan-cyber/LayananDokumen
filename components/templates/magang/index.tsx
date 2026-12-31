@@ -122,7 +122,7 @@ function MagangBuilder() {
       
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          @page { size: A4; margin: 20mm; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white; margin: 0; padding: 0; width: 100%; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 100%; z-index: 9999; background: white; }
@@ -305,7 +305,7 @@ function MagangBuilder() {
         </div>
 
         {/* PANEL KANAN: PREVIEW DOKUMEN */}
-        <div className="flex-1 overflow-y-auto bg-slate-300 p-4 md:p-8 flex justify-center pb-32 print:block print:overflow-visible print:bg-white print:p-0">
+        <div className={`${mobileView === 'preview' ? 'flex' : 'hidden'} md:flex flex-1 overflow-y-auto bg-slate-300 p-4 md:p-8 justify-center pb-32 print:block print:overflow-visible print:bg-white print:p-0`}>
           <Kertas className="print:w-full print:min-w-0">
             
             {/* KOP DOKUMEN */}
@@ -605,7 +605,7 @@ function MagangBuilder() {
       </main>
     
       <div id="print-options" className="no-print w-full max-w-4xl mx-auto p-4 mb-10">
-         <PrintWrapper documentName="Dokumen_magang" price={5000} />
+         <PrintWrapper documentName="Dokumen_magang" price={10000} />
       </div>
     </div>
   );

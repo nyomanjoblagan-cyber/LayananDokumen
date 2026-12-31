@@ -1,4 +1,5 @@
 'use client';
+import { useFormSync } from '@/lib/useFormSync';
 
 /**
  * FILE: CVPage.tsx
@@ -72,32 +73,50 @@ function CVBuilder() {
   const [showTemplateMenu, setShowTemplateMenu] = useState(false);
   const activeTemplateName = templateId === 1 ? 'Classic ATS (Harvard)' : 'Modern Premium';
 
-  const [personalInfo, setPersonalInfo] = useState<PersonalInfo>(INITIAL_PERSONAL_INFO);
-  const [experiences, setExperiences] = useState<Experience[]>(INITIAL_EXPERIENCES);
-  const [educations, setEducations] = useState<Education[]>(INITIAL_EDUCATIONS);
-  const [skills, setSkills] = useState<Skill[]>(INITIAL_SKILLS);
+  const [cvData, setCvData] = useFormSync({
+    personalInfo: INITIAL_PERSONAL_INFO,
+    experiences: INITIAL_EXPERIENCES,
+    educations: INITIAL_EDUCATIONS,
+    skills: INITIAL_SKILLS,
+  });
+  const { personalInfo, experiences, educations, skills } = cvData;
 
   useEffect(() => setIsClient(true), []);
 
   const handleReset = () => {
     if(typeof window !== 'undefined' && window.confirm('Reset formulir CV ke setelan awal?')) {
-        setPersonalInfo(INITIAL_PERSONAL_INFO); setExperiences(INITIAL_EXPERIENCES); setEducations(INITIAL_EDUCATIONS); setSkills(INITIAL_SKILLS);
+        setCvData({
+          personalInfo: INITIAL_PERSONAL_INFO,
+          experiences: INITIAL_EXPERIENCES,
+          educations: INITIAL_EDUCATIONS,
+          skills: INITIAL_SKILLS,
+        });
     }
   };
 
-  const handlePersonalInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setPersonalInfo({ ...personalInfo, [e.target.name]: e.target.value });
+  const handlePersonalInfoChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setCvData(prev => ({ ...prev, personalInfo: { ...prev.personalInfo, [e.target.name]: e.target.value } }));
   
-  const handleExperienceChange = (id: string, field: keyof Experience, value: string) => setExperiences(experiences.map(exp => exp.id === id ? { ...exp, [field]: value } : exp));
-  const addExperience = () => setExperiences([...experiences, { id: Date.now().toString(), company: '', position: '', startDate: '', endDate: '', description: '' }]);
-  const removeExperience = (id: string) => setExperiences(experiences.filter(exp => exp.id !== id));
+  const handleExperienceChange = (id: string, field: keyof Experience, value: string) =>
+    setCvData(prev => ({ ...prev, experiences: prev.experiences.map(exp => exp.id === id ? { ...exp, [field]: value } : exp) }));
+  const addExperience = () =>
+    setCvData(prev => ({ ...prev, experiences: [...prev.experiences, { id: Date.now().toString(), company: '', position: '', startDate: '', endDate: '', description: '' }] }));
+  const removeExperience = (id: string) =>
+    setCvData(prev => ({ ...prev, experiences: prev.experiences.filter(exp => exp.id !== id) }));
 
-  const handleEducationChange = (id: string, field: keyof Education, value: string) => setEducations(educations.map(edu => edu.id === id ? { ...edu, [field]: value } : edu));
-  const addEducation = () => setEducations([...educations, { id: Date.now().toString(), school: '', degree: '', startDate: '', endDate: '' }]);
-  const removeEducation = (id: string) => setEducations(educations.filter(edu => edu.id !== id));
+  const handleEducationChange = (id: string, field: keyof Education, value: string) =>
+    setCvData(prev => ({ ...prev, educations: prev.educations.map(edu => edu.id === id ? { ...edu, [field]: value } : edu) }));
+  const addEducation = () =>
+    setCvData(prev => ({ ...prev, educations: [...prev.educations, { id: Date.now().toString(), school: '', degree: '', startDate: '', endDate: '' }] }));
+  const removeEducation = (id: string) =>
+    setCvData(prev => ({ ...prev, educations: prev.educations.filter(edu => edu.id !== id) }));
 
-  const handleSkillChange = (id: string, value: string) => setSkills(skills.map(skill => skill.id === id ? { ...skill, name: value } : skill));
-  const addSkill = () => setSkills([...skills, { id: Date.now().toString(), name: '' }]);
-  const removeSkill = (id: string) => setSkills(skills.filter(skill => skill.id !== id));
+  const handleSkillChange = (id: string, value: string) =>
+    setCvData(prev => ({ ...prev, skills: prev.skills.map(skill => skill.id === id ? { ...skill, name: value } : skill) }));
+  const addSkill = () =>
+    setCvData(prev => ({ ...prev, skills: [...prev.skills, { id: Date.now().toString(), name: '' }] }));
+  const removeSkill = (id: string) =>
+    setCvData(prev => ({ ...prev, skills: prev.skills.filter(skill => skill.id !== id) }));
 
   const TemplateMenu = () => (
     <div className="absolute top-full right-0 mt-2 w-64 bg-white text-slate-800 border border-slate-100 rounded-2xl shadow-xl p-2 z-[9999]">
@@ -502,7 +521,7 @@ function CVBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName="Curriculum Vitae" price={5000} />
+              <PrintWrapper documentName="Curriculum Vitae" price={10000} />
            </div>
 
         </div>

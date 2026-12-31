@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface BebanBiaya {
@@ -44,6 +45,7 @@ interface SuratTugasData {
   lokasi: string;
   waktuMulai: string;
   waktuSelesai: string;
+  batasLaporanHari: string;
   bebanBiaya: BebanBiaya[];
 }
 
@@ -67,6 +69,7 @@ const INITIAL_DATA: SuratTugasData = {
   lokasi: 'Kantor Cabang Regional Jawa Barat (Gedung Sate Lt. 3, Bandung)',
   waktuMulai: '2026-07-20',
   waktuSelesai: '2026-07-23',
+  batasLaporanHari: '3 (tiga) hari kerja',
   bebanBiaya: [
     { id: '1', jenis: 'Akomodasi & Penginapan', ditanggungOleh: 'Perusahaan', keterangan: 'Maks. Rp750.000/malam' },
     { id: '2', jenis: 'Transportasi', ditanggungOleh: 'Perusahaan', keterangan: 'Pesawat / Kereta Eksekutif' },
@@ -87,8 +90,8 @@ function formatDateDisplay(dateStr: string) {
 }
 
 // --- 3. KERTAS MUTLAK ---
-const Kertas = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-slate-900 leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto font-sans text-[11pt]">
+const Kertas = ({ children, templateId = 2 }: { children: React.ReactNode; templateId?: number }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-slate-900 leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)}`}>
     {children}
   </div>
 );
@@ -105,6 +108,7 @@ export default function SuratTugasPage() {
 function SuratTugasBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [activeTab, setActiveTab] = useState<'pemberi' | 'penerima' | 'tugas' | 'biaya'>('pemberi');
+  const [templateId, setTemplateId] = useState<number>(2);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<SuratTugasData>(INITIAL_DATA);
 
@@ -154,7 +158,7 @@ function SuratTugasBuilder() {
   };
 
   const DocumentContent = () => (
-    <Kertas>
+    <Kertas templateId={templateId}>
       {/* KOP SURAT */}
       <div className="flex flex-col items-center border-b-[3px] border-black pb-4 mb-6">
         <h1 className="text-2xl font-black uppercase tracking-widest">{data.pemberiTugas.instansi}</h1>
@@ -230,7 +234,7 @@ function SuratTugasBuilder() {
       </div>
 
       <div className="text-justify mb-8">
-        <p>Demikian Surat Tugas ini dibuat untuk dapat dilaksanakan dengan penuh tanggung jawab. Kepada instansi atau pihak terkait, dimohon bantuan dan kerjasamanya agar tugas ini dapat berjalan dengan lancar. Setelah selesai melaksanakan tugas, yang bersangkutan wajib memberikan laporan kepada Pemberi Tugas.</p>
+        <p>Demikian Surat Tugas ini dibuat untuk dapat dilaksanakan dengan penuh tanggung jawab. Kepada instansi atau pihak terkait, dimohon bantuan dan kerjasamanya agar tugas ini dapat berjalan dengan lancar. Setelah selesai melaksanakan tugas, yang bersangkutan <strong>wajib menyusun dan menyerahkan laporan hasil pelaksanaan tugas secara tertulis</strong> kepada Pemberi Tugas selambat-lambatnya <strong>{data.batasLaporanHari || '3 (tiga) hari'} setelah tugas selesai</strong>.</p>
       </div>
 
       {/* TANDA TANGAN */}
@@ -284,9 +288,12 @@ function SuratTugasBuilder() {
               <h1 className="font-black text-sm tracking-widest uppercase text-white">Surat Tugas Dinas</h1>
             </div>
           </div>
-          <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-900/50 active:scale-95 flex items-center gap-2 transition-all">
-            <Printer size={16} /> <span className="hidden md:inline">Cetak Surat Tugas</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
+            <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-900/50 active:scale-95 flex items-center gap-2 transition-all">
+              <Printer size={16} /> <span className="hidden md:inline">Cetak Surat Tugas</span>
+            </button>
+          </div>
       </div>
 
       <main className="flex-grow flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden print:h-auto print:overflow-visible print:block relative">
@@ -399,6 +406,10 @@ function SuratTugasBuilder() {
                                 <input type="date" className="w-full bg-slate-50 p-2.5 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 outline-none" value={data.waktuSelesai} onChange={e => handleChange('waktuSelesai', e.target.value)} />
                             </div>
                         </div>
+                        <div>
+                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Batas Waktu Setor Laporan Tertulis</label>
+                            <input className="w-full bg-slate-50 p-2.5 border border-slate-200 rounded-xl text-sm focus:bg-white focus:ring-2 focus:ring-amber-500 outline-none" value={data.batasLaporanHari || '3 (tiga) hari kerja'} onChange={e => handleChange('batasLaporanHari', e.target.value)} placeholder="Contoh: 3 (tiga) hari kerja" />
+                        </div>
                     </div>
                   </div>
               )}
@@ -449,7 +460,7 @@ function SuratTugasBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`SuratTugas_${data.penerimaTugas.nama.replace(/\s+/g, '_')}`} price={5000} />
+              <PrintWrapper documentName={`SuratTugas_${data.penerimaTugas.nama.replace(/\s+/g, '_')}`} price={10000} />
            </div>
 
         </div>

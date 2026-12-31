@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface CorporateIdentity {
@@ -87,8 +88,8 @@ function formatDateDisplay(dateStr: string) {
 }
 
 // --- 3. KERTAS MUTLAK ---
-const Kertas = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-slate-900 leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto font-serif text-[11pt]">
+const Kertas = ({ children, templateId = 1 }: { children: React.ReactNode; templateId?: number }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-slate-900 leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)}`}>
     {children}
   </div>
 );
@@ -105,6 +106,7 @@ export default function SPKaryawanPage() {
 function SPKaryawanBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [activeTab, setActiveTab] = useState<'perusahaan' | 'karyawan' | 'klausul'>('perusahaan');
+  const [templateId, setTemplateId] = useState<number>(1);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<SanctionData>(INITIAL_DATA);
 
@@ -144,7 +146,7 @@ function SPKaryawanBuilder() {
   }
 
   const DocumentContent = () => (
-    <Kertas>
+    <Kertas templateId={templateId}>
       {/* KOP SURAT */}
       <div className="flex flex-col items-center border-b-[3px] border-black pb-4 mb-8">
         <h1 className="text-2xl font-black uppercase tracking-widest">{data.corporate.companyName}</h1>
@@ -240,9 +242,12 @@ function SPKaryawanBuilder() {
               <h1 className="font-black text-sm tracking-widest uppercase text-white">SP Karyawan</h1>
             </div>
           </div>
-          <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-rose-600 hover:bg-rose-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-rose-900/50 active:scale-95 flex items-center gap-2 transition-all">
-            <Printer size={16} /> <span className="hidden md:inline">Cetak SP</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
+            <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-rose-600 hover:bg-rose-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-rose-900/50 active:scale-95 flex items-center gap-2 transition-all">
+              <Printer size={16} /> <span className="hidden md:inline">Cetak SP</span>
+            </button>
+          </div>
       </div>
 
       <main className="flex-grow flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden print:h-auto print:overflow-visible print:block relative">
@@ -389,7 +394,7 @@ function SPKaryawanBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`SP_Karyawan_${data.sanctionType}_${data.employee.fullName.replace(/\s+/g, '_')}`} price={5000} />
+              <PrintWrapper documentName={`SP_Karyawan_${data.sanctionType}_${data.employee.fullName.replace(/\s+/g, '_')}`} price={10000} />
            </div>
 
         </div>

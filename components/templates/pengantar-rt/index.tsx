@@ -4,6 +4,7 @@ import { useFormSync } from '@/lib/useFormSync';
 
 import React, { useState, Suspense, useEffect } from 'react';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 import { 
   Printer, RotateCcw, ArrowLeftCircle, BookOpen, Edit3, FileText, User, Building, Settings
 } from 'lucide-react';
@@ -99,6 +100,7 @@ export default function PengantarRtPage() {
 function PengantarRtBuilder() {
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<PengantarRtData>(INITIAL_DATA);
+  const [templateId, setTemplateId] = useState<number>(1);
   const [activeTab, setActiveTab] = useState<'info' | 'pihak1' | 'pihak2' | 'klausul'>('info');
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
 
@@ -117,7 +119,7 @@ function PengantarRtBuilder() {
   };
 
   const Kertas = ({ children, className = '' }: { children: React.ReactNode, className?: string }) => (
-    <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[20mm] print:p-0 text-slate-900 font-serif leading-relaxed text-[11pt] relative box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${className}`}>
+    <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[20mm] print:p-0 text-slate-900 leading-relaxed relative box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)} ${className}`}>
       {children}
     </div>
   );
@@ -402,11 +404,11 @@ function PengantarRtBuilder() {
       
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          @page { size: A4; margin: 15mm; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white; margin: 0; padding: 0; width: 100%; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 210mm; min-height: 297mm; z-index: 9999; background: white; font-size: 11pt; }
-          .{ page-break-inside: avoid !important; break-inside: avoid !important; }
+          .break-inside-avoid { page-break-inside: avoid !important; break-inside: avoid !important; }
           * { box-sizing: border-box !important; }
         }
       ` }} />
@@ -424,6 +426,7 @@ function PengantarRtBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3">
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => setMobileView(mobileView === 'editor' ? 'preview' : 'editor')} className="md:hidden bg-slate-800 px-3 py-2 rounded text-xs font-bold uppercase">
               {mobileView === 'editor' ? 'Lihat Dokumen' : 'Edit Dokumen'}
             </button>
@@ -679,9 +682,11 @@ function PengantarRtBuilder() {
         </div>
 
         {/* PANEL KANAN: PREVIEW SURAT */}
- <div className={`flex-1 bg-slate-400/20 overflow-y-auto w-full absolute md:relative inset-0 transition-transform duration-300 md:translate-x-0 ${mobileView === 'preview' ? 'translate-x-0 z-20' : 'translate-x-full print:translate-x-0 z-0'} print:flex print:overflow-visible print:bg-white print:static`}>
+ <div className={`flex-1 bg-slate-400/20 overflow-y-auto overflow-x-hidden w-full absolute md:relative inset-0 transition-transform duration-300 md:translate-x-0 ${mobileView === 'preview' ? 'translate-x-0 z-20' : 'translate-x-full print:translate-x-0 z-0'} print:flex print:overflow-visible print:bg-white print:static`}>
            <div className="min-h-full p-4 md:p-8 flex items-start justify-center">
-               <DocumentContent />
+               <div className="origin-top transition-transform duration-300 scale-[0.44] sm:scale-[0.7] md:scale-[0.85] lg:scale-100 mb-[-155mm] md:mb-0">
+                 <DocumentContent />
+               </div>
            </div>
         </div>
 
@@ -704,7 +709,7 @@ function PengantarRtBuilder() {
       </div>
     
       <div id="print-options" className="no-print w-full max-w-4xl mx-auto p-4 mb-10">
-         <PrintWrapper documentName="Dokumen_pengantar_rt" price={5000} />
+         <PrintWrapper documentName="Dokumen_pengantar_rt" price={10000} />
       </div>
     </div>
   );

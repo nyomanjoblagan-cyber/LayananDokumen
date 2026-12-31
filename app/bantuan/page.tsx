@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function BantuanPage() {
   return (
-    <div className="-mt-4 min-h-screen font-sans text-slate-900 relative overflow-hidden bg-gradient-to-br from-purple-100/80 via-slate-50 to-emerald-50/70">
+    <div className="min-h-screen font-sans text-slate-900 relative overflow-hidden bg-gradient-to-br from-purple-100/80 via-slate-50 to-emerald-50/70">
       {/* Glow dekoratif lembut ala PersonaHub */}
       <div className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-purple-300/25 blur-3xl" />
       <div className="pointer-events-none absolute top-20 -right-24 w-96 h-96 rounded-full bg-teal-200/30 blur-3xl" />
@@ -33,15 +33,17 @@ export default function BantuanPage() {
         </div>
       </header>
 
-      <Suspense
-        fallback={
-          <div className="max-w-5xl mx-auto px-4 py-20 text-center text-sm text-slate-500">
-            Memuat formulir bantuan...
-          </div>
-        }
-      >
-        <ContactSupportSection />
-      </Suspense>
+      <main>
+        <Suspense
+          fallback={
+            <div className="max-w-5xl mx-auto px-4 py-20 text-center text-sm text-slate-500">
+              Memuat formulir bantuan...
+            </div>
+          }
+        >
+          <ContactSupportSection />
+        </Suspense>
+      </main>
     </div>
   );
 }

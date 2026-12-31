@@ -281,7 +281,7 @@ export default function SewaVilaTemplate() {
            </div>
 
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`Leasehold_${data.namaProperti.replace(/\s+/g, '_')}`} price={35000} />
+              <PrintWrapper documentName={`Leasehold_${data.namaProperti.replace(/\s+/g, '_')}`} price={50000} />
            </div>
         </div>
       </main>

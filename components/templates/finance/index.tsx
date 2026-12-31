@@ -5,10 +5,12 @@ import { useFormSync } from '@/lib/useFormSync';
 import React, { useState, Suspense, useEffect } from 'react';
 import { 
     Printer, ArrowLeftCircle, Edit3, RotateCcw, 
-    Plus, Trash2, LayoutTemplate, Building2, ReceiptText, UserCircle2, Coins, Landmark
+    Plus, Trash2, Building2, ReceiptText, UserCircle2, Coins, Landmark
 } from 'lucide-react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface Item {
@@ -92,12 +94,27 @@ export default function FinancePage() {
 }
 
 function FinanceBuilder() {
+  const searchParams = useSearchParams();
+  const modeParam = searchParams.get('mode');
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<FinanceData>(INITIAL_DATA);
   const [templateId, setTemplateId] = useState<number>(1);
-  const [docType, setDocType] = useState<'invoice' | 'kuitansi' | 'nota'>('invoice');
-  const [showTemplateMenu, setShowTemplateMenu] = useState(false);
+  const [docType, setDocType] = useState<'invoice' | 'kuitansi' | 'nota'>(() => {
+    if (modeParam === 'kwitansi' || modeParam === 'kuitansi') return 'kuitansi';
+    if (modeParam === 'nota') return 'nota';
+    return 'invoice';
+  });
+
+  useEffect(() => {
+    if (modeParam === 'kwitansi' || modeParam === 'kuitansi') {
+      setDocType('kuitansi');
+    } else if (modeParam === 'nota') {
+      setDocType('nota');
+    } else if (modeParam === 'invoice') {
+      setDocType('invoice');
+    }
+  }, [modeParam]);
 
   useEffect(() => {
     setIsClient(true);
@@ -142,19 +159,6 @@ function FinanceBuilder() {
       if(!dateStr) return '';
       return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
   };
-
-  const activeTemplateName = templateId === 1 ? 'Legal Formal (Serif)' : 'Modern Premium (Sans)';
-
-  const TemplateMenu = () => (
-      <div className="absolute top-full right-0 mt-2 w-64 bg-white text-slate-800 border border-slate-100 rounded-xl shadow-xl p-2 z-[9999]">
-          <button onClick={() => {setTemplateId(1); setShowTemplateMenu(false)}} className={`w-full text-left p-3 hover:bg-sky-50 rounded-lg text-sm font-bold flex items-center gap-3 transition-colors ${templateId === 1 ? 'bg-sky-50 text-sky-700' : 'text-slate-600'}`}>
-              <div className={`w-2 h-2 rounded-full ${templateId === 1 ? 'bg-sky-500' : 'bg-slate-300'}`}></div> Legal Formal (Serif)
-          </button>
-          <button onClick={() => {setTemplateId(2); setShowTemplateMenu(false)}} className={`w-full text-left p-3 hover:bg-sky-50 rounded-lg text-sm font-bold flex items-center gap-3 transition-colors ${templateId === 2 ? 'bg-sky-50 text-sky-700' : 'text-slate-600'}`}>
-              <div className={`w-2 h-2 rounded-full ${templateId === 2 ? 'bg-sky-500' : 'bg-slate-300'}`}></div> Modern Premium (Sans)
-          </button>
-      </div>
-  );
 
   const DocumentContent = () => {
       const subtotal = data.items.reduce((sum, item) => sum + (item.qty * item.price), 0);
@@ -236,7 +240,7 @@ function FinanceBuilder() {
                           {data.terms}
                       </div>
                   </div>
-                  <div className="w-1/2 w-max-[300px]">
+                  <div className="w-1/2 max-w-[300px]">
                       <table className="w-full text-right mb-8">
                           <tbody>
                               <tr>
@@ -416,18 +420,12 @@ function FinanceBuilder() {
             </div>
           </div>
           <div className="flex items-center gap-3 relative">
-            <select value={docType} onChange={(e) => setDocType(e.target.value as any)} className="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider text-white outline-none cursor-pointer">
+            <select value={docType} onChange={(e) => setDocType(e.target.value as any)} className="bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 px-3 sm:px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider text-white outline-none cursor-pointer">
                 <option value="invoice">Invoice</option>
                 <option value="kuitansi">Kuitansi</option>
                 <option value="nota">Nota</option>
             </select>
-            <div className="relative hidden md:block">
-                <button onClick={() => setShowTemplateMenu(!showTemplateMenu)} className="bg-slate-800 hover:bg-slate-700 border border-slate-600 px-4 py-2 rounded-xl font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all text-white">
-                    <LayoutTemplate size={14} className="text-sky-400" /> 
-                    <span className="hidden md:inline">{activeTemplateName}</span>
-                </button>
-                {showTemplateMenu && <TemplateMenu />}
-            </div>
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
             <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-sky-600 hover:bg-sky-500 px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-sky-900/50 active:scale-95 flex items-center gap-2 transition-all">
               <Printer size={16} /> <span className="hidden md:inline">Cetak</span>
             </button>
@@ -609,7 +607,7 @@ function FinanceBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName="Finance Suite" price={5000} />
+              <PrintWrapper documentName="Finance Suite" price={10000} />
            </div>
 
         </div>

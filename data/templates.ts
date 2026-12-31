@@ -49,9 +49,9 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "bast": {
-    title: "Buat Surat Bast Otomatis (PDF)",
-    description: "Generator Surat Bast online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Bast. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Berita Acara Serah Terima (BAST) Barang/Pekerjaan (PDF & Word)",
+    description: "Generator Berita Acara Serah Terima (BAST) online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
+    seoGuide: "Panduan lengkap mengenai Berita Acara Serah Terima (BAST) barang maupun hasil pekerjaan proyek. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Logistik & Operasional",
     price: 10000
   },
@@ -112,23 +112,23 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "cv": {
-    title: "Buat Surat Cv Otomatis (PDF)",
-    description: "Generator Surat Cv online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Cv. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Curriculum Vitae (CV ATS & Modern) Otomatis (PDF & Word)",
+    description: "Generator Curriculum Vitae (CV ATS & Modern) online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
+    seoGuide: "Panduan lengkap mengenai Curriculum Vitae (CV) format ATS dan Modern. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "HRD & Karir",
     price: 10000
   },
   "diskon": {
-    title: "Buat Surat Diskon Otomatis (PDF)",
-    description: "Generator Surat Diskon online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Diskon. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Persetujuan & Hitung Diskon B2B Otomatis (PDF & Word)",
+    description: "Generator Surat Persetujuan & Perhitungan Diskon B2B online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Persetujuan Diskon Penjualan B2B. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Kalkulator & Event",
     price: 10000
   },
   "distributor": {
-    title: "Buat Surat Distributor Otomatis (PDF)",
-    description: "Generator Surat Distributor online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Distributor. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Perjanjian Keagenan & Distributor Otomatis (PDF & Word)",
+    description: "Generator Surat Perjanjian Distributor & Keagenan online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Perjanjian Keagenan dan Distributor Resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 20000
   },
@@ -140,9 +140,9 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "donasi": {
-    title: "Buat Surat Donasi Otomatis (PDF)",
-    description: "Generator Surat Donasi online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Donasi. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Permohonan Donasi / Sumbangan Otomatis (PDF & Word)",
+    description: "Generator Surat Permohonan Donasi & Bantuan Dana online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Permohonan Donasi dan Sumbangan resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Kalkulator & Event",
     price: 10000
   },
@@ -161,37 +161,37 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "finance": {
-    title: "Buat Surat Finance Otomatis (PDF)",
-    description: "Generator Surat Finance online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Finance. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Invoice, Kuitansi & Nota Penjualan Otomatis (PDF & Word)",
+    description: "Generator Invoice tagihan, Kuitansi pembayaran, dan Nota penjualan UMKM/B2B. Isi form langsung jadi PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap penyusunan Invoice, Kuitansi Pembayaran, dan Nota Penjualan bisnis. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
   "franchise": {
-    title: "Buat Surat Franchise Otomatis (PDF)",
-    description: "Generator Surat Franchise online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Franchise. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Perjanjian Franchise / Waralaba Otomatis (PDF & Word)",
+    description: "Generator Surat Perjanjian Franchise (Waralaba) online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Perjanjian Franchise / Waralaba bisnis. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Legal & Aset",
     price: 25000
   },
   "gadai": {
-    title: "Buat Surat Gadai Otomatis (PDF)",
-    description: "Generator Surat Gadai online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Gadai. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Perjanjian Gadai Aset Otomatis (PDF & Word)",
+    description: "Generator Surat Perjanjian Gadai Aset online bermeterai. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Perjanjian Gadai barang atau aset berharga. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Legal & Aset",
     price: 15000
   },
   "garansi": {
-    title: "Buat Surat Garansi Otomatis (PDF)",
-    description: "Generator Surat Garansi online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Garansi. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Sertifikat Jaminan / Kartu Garansi Resmi (PDF & Word)",
+    description: "Generator Sertifikat Jaminan & Kartu Garansi Barang/Jasa online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Sertifikat Jaminan / Garansi Produk resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
   "hibah": {
-    title: "Buat Surat Hibah Otomatis (PDF)",
-    description: "Generator Surat Hibah online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Hibah. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Pernyataan / Akta Hibah Harta Otomatis (PDF & Word)",
+    description: "Generator Surat Hibah Tanah, Bangunan, atau Aset Keluarga online. Unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Pernyataan Hibah aset kepada keluarga atau penerima hibah. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Legal & Aset",
     price: 15000
   },
@@ -273,16 +273,16 @@ export const TEMPLATES: Record<string, any> = {
     price: 20000
   },
   "kas": {
-    title: "Buat Surat Kas Otomatis (PDF)",
-    description: "Generator Surat Kas online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Kas. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Laporan Buku Kas Harian Usaha Otomatis (PDF & Word)",
+    description: "Generator Laporan Buku Kas Harian UMKM & Perusahaan. Hitung debit/kredit otomatis, unduh PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap penyusunan Laporan Buku Kas Harian keuangan usaha. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
   "katalog-deskripsi": {
-    title: "Buat Surat Katalog Deskripsi Otomatis (PDF)",
-    description: "Generator Surat Katalog Deskripsi online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Katalog Deskripsi. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Katalog & Deskripsi Produk Bisnis Otomatis (PDF & Word)",
+    description: "Generator Katalog & Daftar Produk Usaha online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap penyusunan Katalog dan Deskripsi Produk untuk penawaran bisnis & UMKM. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Lainnya",
     price: 10000
   },
@@ -336,16 +336,16 @@ export const TEMPLATES: Record<string, any> = {
     price: 15000
   },
   "laba-rugi": {
-    title: "Buat Surat Laba Rugi Otomatis (PDF)",
-    description: "Generator Surat Laba Rugi online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Laba Rugi. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Laporan Laba Rugi Sederhana Otomatis (PDF & Word)",
+    description: "Generator Laporan Laba Rugi (Income Statement) usaha online. Hitung pendapatan & beban otomatis ke PDF bersih atau Word (.docx).",
+    seoGuide: "Panduan lengkap penyusunan Laporan Laba Rugi sederhana untuk UMKM & laporan keuangan bulanan. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
   "label-pengiriman": {
-    title: "Buat Surat Label Pengiriman Otomatis (PDF)",
-    description: "Generator Surat Label Pengiriman online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Label Pengiriman. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Label Pengiriman & Resi B2B Otomatis (PDF & Word)",
+    description: "Generator Label Pengiriman Kargo & Logistik (A6) online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap penyusunan Label Pengiriman dan Resi Kargo B2B. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Logistik & Operasional",
     price: 10000
   },
@@ -364,16 +364,16 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "mou": {
-    title: "Buat Surat Mou Otomatis (PDF)",
-    description: "Generator Surat Mou online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Mou. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Memorandum of Understanding (MoU) Kerjasama (PDF & Word)",
+    description: "Generator Nota Kesepahaman / MoU Kerjasama Bisnis B2B resmi. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Memorandum of Understanding (MoU) kerjasama bisnis. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Legal & Aset",
     price: 20000
   },
   "nda": {
-    title: "Buat Surat Nda Otomatis (PDF)",
-    description: "Generator Surat Nda online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Nda. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Pakta Integritas & Surat Perjanjian Kerahasiaan (NDA) (PDF & Word)",
+    description: "Generator NDA / Perjanjian Kerahasiaan & Pakta Integritas Karyawan/Mitra online. Unduh PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Non-Disclosure Agreement (NDA) & Pakta Integritas perusahaan. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "HRD & Karir",
     price: 15000
   },
@@ -490,16 +490,16 @@ export const TEMPLATES: Record<string, any> = {
     price: 15000
   },
   "phk": {
-    title: "Buat Surat Phk Otomatis (PDF)",
-    description: "Generator Surat Phk online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Phk. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Pemberitahuan PHK Karyawan Resmi (PDF & Word)",
+    description: "Generator Surat Pemutusan Hubungan Kerja (PHK) resmi sesuai UU Cipta Kerja. Unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Pemberitahuan Pemutusan Hubungan Kerja (PHK) perusahaan. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "HRD & Karir",
     price: 15000
   },
   "po": {
-    title: "Buat Surat Po Otomatis (PDF)",
-    description: "Generator Surat Po online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Po. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Purchase Order (PO) Pembelian Barang Otomatis (PDF & Word)",
+    description: "Generator Purchase Order (PO) resmi B2B & pengadaan barang online. Hitung subtotal/PPN otomatis ke PDF bersih atau Word (.docx).",
+    seoGuide: "Panduan lengkap penyusunan Purchase Order (PO) resmi untuk pemesanan barang ke vendor/supplier. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
@@ -588,30 +588,30 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "sku": {
-    title: "Buat Surat Sku Otomatis (PDF)",
-    description: "Generator Surat Sku online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sku. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Draf Surat Keterangan Usaha (SKU) Tingkat Desa (PDF & Word)",
+    description: "Generator draf Surat Keterangan Usaha (SKU) untuk pengajuan KUR Bank & verifikasi Desa/Kelurahan. Unduh PDF atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai draf Surat Keterangan Usaha (SKU) untuk UMKM. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Administrasi Desa",
     price: 10000
   },
   "sp-karyawan": {
-    title: "Buat Surat Sp Karyawan Otomatis (PDF)",
-    description: "Generator Surat Sp Karyawan online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Sp Karyawan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Peringatan Karyawan (SP 1, 2, 3) Otomatis (PDF & Word)",
+    description: "Generator Surat Peringatan Karyawan (SP 1, SP 2, SP 3, Skorsing) resmi HRD. Unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Peringatan Karyawan (SP 1, 2, 3) resmi HRD sesuai Peraturan Perusahaan dan regulasi ketenagakerjaan. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "HRD & Karir",
     price: 10000
   },
   "spb": {
-    title: "Buat Surat Spb Otomatis (PDF)",
-    description: "Generator Surat Spb online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Spb. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Perintah Bayar (SPB) Perusahaan Otomatis (PDF & Word)",
+    description: "Generator Surat Perintah Bayar (SPB) keuangan internal & vendor. Isi form langsung jadi PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Surat Perintah Bayar (SPB) administrasi keuangan perusahaan. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
   "spk": {
-    title: "Buat Surat Spk Otomatis (PDF)",
-    description: "Generator Surat Spk online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Spk. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Perintah Kerja (SPK) Vendor/Proyek Otomatis (PDF & Word)",
+    description: "Generator Surat Perintah Kerja (SPK) resmi B2B & pengadaan jasa. Unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Perintah Kerja (SPK) resmi untuk proyek maupun vendor jasa. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Bisnis & UMKM",
     price: 10000
   },
@@ -644,23 +644,23 @@ export const TEMPLATES: Record<string, any> = {
     price: 10000
   },
   "surat-jalan": {
-    title: "Buat Surat Surat Jalan Otomatis (PDF)",
-    description: "Generator Surat Surat Jalan online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Surat Jalan. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Jalan Pengiriman Barang Otomatis (PDF & Word)",
+    description: "Generator Surat Jalan & Delivery Order (DO) gudang/ekspedisi online. Unduh PDF bersih atau file Word (.docx) siap edit.",
+    seoGuide: "Panduan lengkap mengenai Surat Jalan pengiriman barang ekspedisi dan logistik gudang. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Logistik & Operasional",
     price: 10000
   },
   "surat-kuasa": {
-    title: "Buat Surat Surat Kuasa Otomatis (PDF)",
-    description: "Generator Surat Surat Kuasa online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Surat Kuasa. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Kuasa Resmi Bermeterai Otomatis (PDF & Word)",
+    description: "Generator Surat Kuasa Umum, Perbankan, & Administrasi online. Isi form langsung jadi PDF bersih atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Surat Kuasa pelimpahan wewenang resmi bermeterai Rp 10.000. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "Legal & Aset",
     price: 10000
   },
   "surat-tugas": {
-    title: "Buat Surat Surat Tugas Otomatis (PDF)",
-    description: "Generator Surat Surat Tugas online. Isi form langsung jadi, unduh PDF bersih atau file Word (.docx) siap edit, cepat dan praktis.",
-    seoGuide: "Panduan lengkap mengenai Surat Surat Tugas. Dokumen ini sangat penting untuk keperluan administrasi resmi. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
+    title: "Buat Surat Tugas Dinas & Karyawan Otomatis (PDF & Word)",
+    description: "Generator Surat Perintah Tugas Resmi perusahaan & instansi lengkap dengan rincian beban biaya. Unduh PDF atau file Word (.docx).",
+    seoGuide: "Panduan lengkap mengenai Surat Tugas dinas dan penugasan karyawan lengkap dengan rincian beban biaya serta kewajiban laporan tertulis. Melalui generator ini, Anda dapat menyusunnya secara instan tanpa perlu repot mengatur format di Microsoft Word. Cukup lengkapi data yang diperlukan pada formulir, dan sistem akan meracik teks beserta tata letaknya secara otomatis menjadi file PDF maupun Microsoft Word (.docx) yang siap edit dan cetak.",
     category: "HRD & Karir",
     price: 10000
   },
@@ -780,7 +780,7 @@ export const TEMPLATES: Record<string, any> = {
     title: "Surat Kuasa Pengambilan Ijazah & Transkrip Akademik Otomatis",
     description: "Surat kuasa resmi pelimpahan wewenang pengambilan ijazah kelulusan, sertifikat kompetensi, dan transkrip nilai perguruan tinggi/sekolah.",
     seoGuide: "Format surat kuasa resmi bermeterai untuk perwakilan pengambilan ijazah asli dan transkrip akademik saat pemilik berhalangan karena pekerjaan atau berada di luar kota.",
-    category: "Akademik & Izin",
+    category: "Akademik & Medis",
     price: 10000
   },
   "kuasa-samsat": {

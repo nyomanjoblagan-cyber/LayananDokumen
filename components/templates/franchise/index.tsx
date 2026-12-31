@@ -541,7 +541,7 @@ function FranchiseBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName="Kontrak Franchise B2B" price={10000} />
+              <PrintWrapper documentName="Kontrak Franchise B2B" price={25000} />
            </div>
 
         </div>

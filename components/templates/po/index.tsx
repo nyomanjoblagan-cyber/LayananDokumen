@@ -57,7 +57,7 @@ interface POData {
 
 // --- 2. DATA DEFAULT ---
 const INITIAL_DATA: POData = {
-  no: `PO/${new Date().getFullYear()}/001`,
+  no: 'PO/2026/001',
   date: '2026-08-01', 
   deliveryDate: '2026-08-10', 
   city: 'JAKARTA',
@@ -559,7 +559,7 @@ function POToolBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`Purchase_Order_${data.no.replace(/\//g, '_')}`} price={5000} />
+              <PrintWrapper documentName={`Purchase_Order_${data.no.replace(/\//g, '_')}`} price={10000} />
            </div>
 
         </div>

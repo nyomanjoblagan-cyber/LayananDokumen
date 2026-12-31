@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import PrintWrapper from '@/components/PrintWrapper';
+import FormatSelector, { getFormatPaperClass } from '@/components/FormatSelector';
 
 // --- 1. TYPE DEFINITIONS ---
 interface PaklaringData {
@@ -30,10 +31,21 @@ interface PaklaringData {
   masaKerjaMulai: string;
   masaKerjaAkhir: string;
   alasanBerhenti: string;
+  evaluasiKinerja: 'Sangat Baik' | 'Baik' | 'Cukup';
   penilaian: string;
+  klausulClearance: string;
   tempatTerbit: string;
   tanggalTerbit: string;
 }
+
+const KINERJA_PRESET_TEXT: Record<'Sangat Baik' | 'Baik' | 'Cukup', string> = {
+  'Sangat Baik':
+    'telah menunjukkan dedikasi, loyalitas, dan kinerja yang sangat baik serta tidak pernah terlibat dalam tindakan yang merugikan perusahaan maupun melanggar hukum',
+  Baik:
+    'telah menunjukkan kinerja yang baik, disiplin dalam menjalankan tugas, serta menjaga etika kerja dan nama baik perusahaan',
+  Cukup:
+    'telah melaksanakan tugas dan tanggung jawab pekerjaannya sesuai ketentuan perusahaan hingga berakhirnya masa kerja',
+};
 
 // --- 2. DATA DEFAULT ---
 const INITIAL_DATA: PaklaringData = {
@@ -53,15 +65,18 @@ const INITIAL_DATA: PaklaringData = {
   masaKerjaAkhir: '2026-06-30',
   
   alasanBerhenti: 'mengundurkan diri atas kemauan sendiri dengan cara yang baik',
-  penilaian: 'telah menunjukkan dedikasi, loyalitas, dan kinerja yang sangat baik serta tidak pernah terlibat dalam tindakan yang merugikan perusahaan maupun melanggar hukum',
+  evaluasiKinerja: 'Sangat Baik',
+  penilaian: KINERJA_PRESET_TEXT['Sangat Baik'],
+  klausulClearance:
+    'Yang bersangkutan juga telah menyelesaikan seluruh kewajiban administrasi dan finansial kepada perusahaan serta mengembalikan seluruh aset dan inventaris milik perusahaan secara lengkap (clearance).',
   
   tempatTerbit: 'Jakarta',
   tanggalTerbit: '2026-08-01',
 };
 
 // --- 3. KERTAS MUTLAK ---
-const Kertas = ({ children }: { children: React.ReactNode }) => (
-  <div className="bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto font-serif text-[11pt]">
+const Kertas = ({ children, templateId = 1 }: { children: React.ReactNode; templateId?: number }) => (
+  <div className={`bg-white shadow-2xl print:shadow-none mx-auto p-[15mm] md:p-[20mm] print:p-0 text-black leading-relaxed box-border mb-8 print:mb-0 print:m-0 w-[210mm] print:w-full print:min-w-0 min-h-[297mm] print:min-h-0 h-auto ${getFormatPaperClass(templateId)}`}>
     {children}
   </div>
 );
@@ -78,6 +93,7 @@ export default function PaklaringPage() {
 function PaklaringBuilder() {
   const [mobileView, setMobileView] = useState<'editor' | 'preview'>('editor');
   const [activeTab, setActiveTab] = useState<'perusahaan' | 'karyawan' | 'keterangan'>('perusahaan');
+  const [templateId, setTemplateId] = useState<number>(1);
   const [isClient, setIsClient] = useState(false);
   const [data, setData] = useFormSync<PaklaringData>(INITIAL_DATA);
 
@@ -105,7 +121,7 @@ function PaklaringBuilder() {
     };
 
     return (
-      <Kertas>
+      <Kertas templateId={templateId}>
         {/* KOP SURAT (CORPORATE) */}
         <div className="text-center border-b-[3px] border-black pb-4 mb-8 relative">
             <h1 className="font-black uppercase text-2xl tracking-widest text-blue-900 print:text-black">{data.namaPerusahaan}</h1>
@@ -154,8 +170,13 @@ function PaklaringBuilder() {
             </p>
             <p className="mt-3">
                 Yang bersangkutan telah berhenti bekerja di perusahaan kami karena <strong>{data.alasanBerhenti}</strong>. 
-                Selama masa kerjanya, yang bersangkutan {data.penilaian}.
+                Selama masa kerjanya, yang bersangkutan {data.penilaian || KINERJA_PRESET_TEXT[data.evaluasiKinerja || 'Sangat Baik']}.
             </p>
+            {data.klausulClearance && (
+              <p className="mt-3">
+                {data.klausulClearance}
+              </p>
+            )}
             <p className="mt-3">
                 Kami mewakili manajemen perusahaan mengucapkan terima kasih atas segala bentuk kontribusi dan dedikasi yang telah diberikan selama masa baktinya, serta mendoakan keberhasilan yang bersangkutan di masa mendatang.
             </p>
@@ -217,9 +238,12 @@ function PaklaringBuilder() {
               <h1 className="font-black text-sm tracking-widest uppercase text-white">Paklaring / Ket. Kerja</h1>
             </div>
           </div>
-          <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-900/50 active:scale-95 flex items-center gap-2 transition-all">
-            <Printer size={16} /> <span className="hidden md:inline">Cetak Dokumen</span>
-          </button>
+          <div className="flex items-center gap-3">
+            <FormatSelector templateId={templateId} onChange={setTemplateId} />
+            <button onClick={() => { if(typeof window !== 'undefined') window.dispatchEvent(new Event('open-print-modal')); }} className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-900/50 active:scale-95 flex items-center gap-2 transition-all">
+              <Printer size={16} /> <span className="hidden md:inline">Cetak Dokumen</span>
+            </button>
+          </div>
       </div>
 
       <main className="flex-grow flex flex-col md:flex-row h-[calc(100vh-64px)] overflow-hidden print:h-auto print:overflow-visible print:block relative">
@@ -340,8 +364,31 @@ function PaklaringBuilder() {
                             </select>
                         </div>
                         <div>
+                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Evaluasi Kinerja</label>
+                            <select
+                              className="w-full bg-slate-50 p-2.5 border border-slate-200 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
+                              value={data.evaluasiKinerja || 'Sangat Baik'}
+                              onChange={e => {
+                                const level = e.target.value as 'Sangat Baik' | 'Baik' | 'Cukup';
+                                setData(prev => ({
+                                  ...prev,
+                                  evaluasiKinerja: level,
+                                  penilaian: KINERJA_PRESET_TEXT[level],
+                                }));
+                              }}
+                            >
+                                <option value="Sangat Baik">Sangat Baik</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Cukup">Cukup</option>
+                            </select>
+                        </div>
+                        <div>
                             <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Penilaian Kinerja Terakhir</label>
                             <textarea className="w-full bg-slate-50 p-3 border border-slate-200 rounded-xl text-sm h-24 resize-none focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" value={data.penilaian} onChange={e => handleChange('penilaian', e.target.value)} />
+                        </div>
+                        <div>
+                            <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Klausul Penyelesaian Kewajiban &amp; Aset (Clearance)</label>
+                            <textarea className="w-full bg-slate-50 p-3 border border-slate-200 rounded-xl text-sm h-24 resize-none focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none" value={data.klausulClearance} onChange={e => handleChange('klausulClearance', e.target.value)} />
                         </div>
                     </div>
                   </div>
@@ -359,7 +406,7 @@ function PaklaringBuilder() {
 
            {/* Paywall Monetisasi - Diletakkan di luar print flow */}
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`Paklaring_${data.namaKaryawan.replace(/\s+/g, '_')}`} price={5000} />
+              <PrintWrapper documentName={`Paklaring_${data.namaKaryawan.replace(/\s+/g, '_')}`} price={10000} />
            </div>
 
         </div>

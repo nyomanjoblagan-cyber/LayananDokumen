@@ -262,7 +262,7 @@ export default function TakeoverUsahaTemplate() {
            </div>
 
            <div className="no-print mt-12 w-full max-w-[210mm] mx-auto pb-20">
-              <PrintWrapper documentName={`Takeover_Usaha_${data.namaUsaha.replace(/\s+/g, '_')}`} price={15000} />
+              <PrintWrapper documentName={`Takeover_Usaha_${data.namaUsaha.replace(/\s+/g, '_')}`} price={25000} />
            </div>
         </div>
       </main>

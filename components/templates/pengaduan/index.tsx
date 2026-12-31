@@ -261,7 +261,7 @@ function ComplaintBuilder() {
             <p className="mb-2">Hormat saya,</p>
             <p className="mb-24">Pelapor,</p>
             <div className="relative inline-block text-center w-full">
-              <div className="absolute left-1/2 -top-12 -translate-x-1/2 w-16 h-20 border border-slate-400 flex flex-col items-center justify-center bg-slate-50 opacity-60 print:opacity-100 -z-10">
+              <div className="absolute left-1/2 -top-12 -translate-x-1/2 w-16 h-20 border border-slate-400 flex flex-col items-center justify-center bg-slate-50 opacity-60 print:opacity-100 z-0">
                 <span className="text-[7px] text-slate-400 text-center uppercase leading-none">Meterai<br/>10.000</span>
               </div>
               <p className="font-bold underline uppercase relative z-10 bg-white/50 print:bg-transparent">{data.namaPelapor}</p>
@@ -277,11 +277,11 @@ function ComplaintBuilder() {
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans text-slate-900">
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
-          @page { size: A4 portrait; margin: 20mm; } 
+          @page { size: A4 portrait; margin: 15mm; } 
           body { background: white; margin: 0; padding: 0; width: 100%; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .no-print { display: none !important; }
           #print-only-root { display: block !important; position: relative; width: 100%; z-index: 9999; background: white; }
-          .{ page-break-inside: avoid !important; break-inside: avoid !important; }
+          .break-inside-avoid { page-break-inside: avoid !important; break-inside: avoid !important; }
           * { box-sizing: border-box !important; }
         }
       ` }} />
@@ -448,8 +448,8 @@ function ComplaintBuilder() {
         </main>
       </div>
 
-      <div className="no-print hidden md:block">
-         <PrintWrapper documentName="Surat Pengaduan" price={5000} />
+      <div className="no-print">
+         <PrintWrapper documentName="Surat Pengaduan" price={10000} />
       </div>
 
       {/* PRINT-ONLY ROOT */}
