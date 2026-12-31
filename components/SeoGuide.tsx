@@ -68,7 +68,7 @@ export default function SeoGuide({ slug, data }: SeoGuideProps) {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle size={14} className="text-emerald-500 mt-1 shrink-0" />
-                <span><strong>Privasi Aman:</strong> Seluruh data yang Anda ketik diproses langsung di perangkat Anda (*browser*), tidak disimpan di *database* kami.</span>
+                <span><strong>Privasi Aman:</strong> Seluruh data yang Anda ketik diproses langsung di perangkat Anda (<em>browser</em>), tidak disimpan di <em>database</em> kami.</span>
               </li>
             </ul>
           </div>
