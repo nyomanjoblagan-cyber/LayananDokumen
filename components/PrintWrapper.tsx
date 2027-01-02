@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import Script from 'next/script';
 import {
@@ -57,6 +57,7 @@ export default function PrintWrapper({
   const [isRecovering, setIsRecovering] = useState(false);
   const [noticeModal, setNoticeModal] = useState<NoticeModalState | null>(null);
   const [mounted, setMounted] = useState(false);
+  const autoCheckLockRef = useRef(false);
 
   useEffect(() => {
     setMounted(true);
@@ -187,7 +188,7 @@ export default function PrintWrapper({
     };
   }, [isPremium, syncSavedSession]);
 
-  const executePrint = (isPremiumPrint: boolean) => {
+  const executePrint = useCallback((isPremiumPrint: boolean) => {
     if (isPremiumPrint) {
       document.body.classList.remove('print-free');
       document.body.classList.add('print-premium');
@@ -198,7 +199,160 @@ export default function PrintWrapper({
 
     window.print();
     setIsOpen(false);
-  };
+  }, []);
+
+  const activatePremiumSession = useCallback(
+    (
+      currentKey: string,
+      checkData: { order_id: string; token: string; expiresAt: number },
+      isRestore = false
+    ) => {
+      try {
+        const sessionData = {
+          order_id: checkData.order_id,
+          token: checkData.token,
+          expiresAt: checkData.expiresAt,
+        };
+        localStorage.setItem(
+          'layanandokumen_auth_' + currentKey,
+          JSON.stringify(sessionData)
+        );
+        localStorage.removeItem('layanandokumen_pending_order_' + currentKey);
+        localStorage.removeItem(
+          'layanandokumen_pending_order_' + documentName.replace(/\s+/g, '_')
+        );
+      } catch {}
+
+      setPendingOrderId(null);
+      setIsPremium(true);
+      setNoticeModal({
+        isOpen: true,
+        type: 'success',
+        title: isRestore ? 'Pemulihan Berhasil! 🎉' : 'Pembayaran Berhasil! 🎉',
+        message:
+          'Akses Paket Lengkap Anda aktif selama 24 jam ke depan. Pilih unduh file Word (.docx) agar bebas diedit, atau langsung cetak PDF bersih tanpa watermark.',
+        actionLabel: '📝 Download File Word (.docx)',
+        onAction: async () => {
+          setNoticeModal(null);
+          await exportPrintRootToDocx(documentName || currentKey);
+        },
+        secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
+        onSecondary: () => {
+          setNoticeModal(null);
+          executePrint(true);
+        },
+      });
+    },
+    [documentName, executePrint]
+  );
+
+  const openPendingAutoCheckModal = useCallback(
+    (title = 'Menunggu Penyelesaian Pembayaran', explicitOrderId?: string) => {
+      setNoticeModal({
+        isOpen: true,
+        type: 'pending',
+        title,
+        message:
+          'Jika Anda baru saja scan QRIS atau berpindah ke aplikasi e-wallet/bank, sistem sedang mengecek status secara otomatis tiap beberapa detik dan akan langsung membuka akses begitu lunas.',
+        actionLabel: '🔍 Periksa Sekarang',
+        onAction: () => {
+          handleRestorePayment(explicitOrderId);
+        },
+        secondaryLabel: 'Tutup',
+        onSecondary: () => setNoticeModal(null),
+      });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pendingOrderId]
+  );
+
+  // Auto-cek diam-diam saat modal cetak dibuka jika ada Order ID tertunda (langsung terbuka kalau ternyata sudah lunas)
+  useEffect(() => {
+    if (!isOpen || isPremium || !pendingOrderId) return;
+    let cancelled = false;
+
+    const silentCheckOnOpen = async () => {
+      try {
+        const res = await fetch(
+          `/api/check-payment?order_id=${encodeURIComponent(pendingOrderId)}`,
+          { cache: 'no-store' }
+        );
+        const data = await res.json();
+        if (!cancelled && res.ok && data.status === 'success' && data.token) {
+          activatePremiumSession(getDocKey(), data, true);
+        }
+      } catch {}
+    };
+
+    silentCheckOnOpen();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, isPremium, pendingOrderId, getDocKey, activatePremiumSession]);
+
+  // Auto-polling tiap 4 detik + saat tab kembali aktif ketika modal Pending QRIS sedang tampil
+  useEffect(() => {
+    if (!noticeModal?.isOpen || noticeModal.type !== 'pending' || !pendingOrderId) {
+      return;
+    }
+
+    let cancelled = false;
+    let attempts = 0;
+    const maxAttempts = 30; // ~2 menit pemantauan otomatis
+
+    const pollStatus = async () => {
+      if (cancelled || autoCheckLockRef.current || attempts >= maxAttempts) return;
+      autoCheckLockRef.current = true;
+      attempts += 1;
+
+      try {
+        const res = await fetch(
+          `/api/check-payment?order_id=${encodeURIComponent(pendingOrderId)}`,
+          { cache: 'no-store' }
+        );
+        const data = await res.json();
+        if (cancelled) return;
+
+        if (res.ok && data.status === 'success' && data.token) {
+          activatePremiumSession(getDocKey(), data, false);
+        } else if (res.ok && data.status === 'failed') {
+          setNoticeModal({
+            isOpen: true,
+            type: 'error',
+            title: 'Transaksi Belum Terselesaikan',
+            message:
+              'Sistem Midtrans melaporkan pembayaran kedaluwarsa atau dibatalkan. Anda dapat mencoba membuat pembayaran baru.',
+            actionLabel: '🔄 Coba Bayar Lagi',
+            onAction: () => {
+              setNoticeModal(null);
+              handleCetakBerbayar();
+            },
+            secondaryLabel: 'Tutup',
+            onSecondary: () => setNoticeModal(null),
+          });
+        }
+      } catch {
+        // Biarkan interval berikutnya mencoba lagi dengan tenang
+      } finally {
+        autoCheckLockRef.current = false;
+      }
+    };
+
+    const intervalId = setInterval(pollStatus, 4000);
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        pollStatus();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      cancelled = true;
+      clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [noticeModal?.isOpen, noticeModal?.type, pendingOrderId, getDocKey, activatePremiumSession]);
 
   const handleCetakGratis = () => {
     setIsPremium(false);
@@ -315,37 +469,7 @@ export default function PrintWrapper({
               const checkData = await checkRes.json();
 
               if (checkData.status === 'success' && checkData.token) {
-                const sessionData = {
-                  order_id: checkData.order_id,
-                  token: checkData.token,
-                  expiresAt: checkData.expiresAt,
-                };
-                localStorage.setItem(
-                  'layanandokumen_auth_' + currentKey,
-                  JSON.stringify(sessionData)
-                );
-                localStorage.removeItem(
-                  'layanandokumen_pending_order_' + currentKey
-                );
-                setPendingOrderId(null);
-                setIsPremium(true);
-                setNoticeModal({
-                  isOpen: true,
-                  type: 'success',
-                  title: 'Pembayaran Berhasil! 🎉',
-                  message:
-                    'Akses Paket Lengkap Anda aktif selama 24 jam ke depan. Pilih unduh file Word (.docx) agar bebas diedit, atau langsung cetak PDF bersih tanpa watermark.',
-                  actionLabel: '📝 Download File Word (.docx)',
-                  onAction: async () => {
-                    setNoticeModal(null);
-                    await exportPrintRootToDocx(documentName || currentKey);
-                  },
-                  secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
-                  onSecondary: () => {
-                    setNoticeModal(null);
-                    executePrint(true);
-                  },
-                });
+                activatePremiumSession(currentKey, checkData, false);
                 return;
               }
             } catch (e) {
@@ -353,39 +477,15 @@ export default function PrintWrapper({
             }
           }
 
-          // Jika Midtrans belum selesai sinkronisasi saat callback, arahkan ke pemulihan terverifikasi server
+          // Jika Midtrans belum selesai sinkronisasi saat callback, arahkan ke pemulihan terverifikasi server (dengan auto-polling)
           setPendingOrderId(orderIdToVerify);
-          setNoticeModal({
-            isOpen: true,
-            type: 'pending',
-            title: 'Memverifikasi Pembayaran Anda...',
-            message:
-              'Pembayaran diterima dan sedang disinkronkan dengan Midtrans. Klik tombol di bawah untuk mengaktifkan PDF Bersih & Download Word (.docx).',
-            actionLabel: '🔍 Aktifkan Akses Paket Lengkap',
-            onAction: () => {
-              setNoticeModal(null);
-              handleRestorePayment(orderIdToVerify);
-            },
-            secondaryLabel: 'Tutup',
-            onSecondary: () => setNoticeModal(null),
-          });
+          openPendingAutoCheckModal('Memverifikasi Pembayaran Anda...', orderIdToVerify);
         },
         onPending: function (result: any) {
           console.log('Payment pending:', result);
-          setNoticeModal({
-            isOpen: true,
-            type: 'pending',
-            title: 'Menunggu Penyelesaian Pembayaran',
-            message:
-              'Jika Anda telah menyelesaikan scan QRIS atau transfer, klik tombol di bawah untuk memverifikasi dan membuka PDF Bersih + Download Word (.docx).',
-            actionLabel: '🔍 Verifikasi Status Pembayaran',
-            onAction: () => {
-              setNoticeModal(null);
-              handleRestorePayment();
-            },
-            secondaryLabel: 'Tutup',
-            onSecondary: () => setNoticeModal(null),
-          });
+          const orderIdToCheck = result?.order_id || resData.order_id;
+          setPendingOrderId(orderIdToCheck);
+          openPendingAutoCheckModal('Menunggu Penyelesaian Pembayaran', orderIdToCheck);
         },
         onError: function (result: any) {
           console.log('Payment error:', result);
@@ -404,8 +504,21 @@ export default function PrintWrapper({
             onSecondary: () => setNoticeModal(null),
           });
         },
-        onClose: function () {
+        onClose: async function () {
           console.log('Payment popup closed');
+          try {
+            const checkRes = await fetch(
+              `/api/check-payment?order_id=${encodeURIComponent(resData.order_id)}`,
+              { cache: 'no-store' }
+            );
+            const checkData = await checkRes.json();
+            if (checkRes.ok && checkData.status === 'success' && checkData.token) {
+              activatePremiumSession(currentKey, checkData, false);
+            } else if (checkRes.ok && checkData.status === 'pending') {
+              setPendingOrderId(resData.order_id);
+              openPendingAutoCheckModal('Memeriksa Pembayaran Anda...', resData.order_id);
+            }
+          } catch {}
         },
       });
     } catch (err: any) {
@@ -437,54 +550,16 @@ export default function PrintWrapper({
     if (!targetOrderId) return;
     setIsRecovering(true);
     try {
-      const res = await fetch(`/api/check-payment?order_id=${encodeURIComponent(targetOrderId)}`);
+      const res = await fetch(
+        `/api/check-payment?order_id=${encodeURIComponent(targetOrderId)}`,
+        { cache: 'no-store' }
+      );
       const data = await res.json();
 
-      if (res.ok && data.status === 'success') {
-        const currentKey = getDocKey();
-        const sessionData = {
-          order_id: data.order_id,
-          token: data.token,
-          expiresAt: data.expiresAt,
-        };
-        localStorage.setItem(
-          'layanandokumen_auth_' + currentKey,
-          JSON.stringify(sessionData)
-        );
-        localStorage.removeItem('layanandokumen_pending_order_' + currentKey);
-        setPendingOrderId(null);
-        setIsPremium(true);
-        setNoticeModal({
-          isOpen: true,
-          type: 'success',
-          title: 'Pemulihan Berhasil! 🎉',
-          message:
-            'Akses Paket Lengkap (PDF Bersih + Word .docx) Anda telah aktif kembali selama 24 jam.',
-          actionLabel: '📝 Download File Word (.docx)',
-          onAction: async () => {
-            setNoticeModal(null);
-            await exportPrintRootToDocx(documentName || currentKey);
-          },
-          secondaryLabel: '🖨️ Cetak / Simpan PDF Bersih',
-          onSecondary: () => {
-            setNoticeModal(null);
-            executePrint(true);
-          },
-        });
+      if (res.ok && data.status === 'success' && data.token) {
+        activatePremiumSession(getDocKey(), data, true);
       } else if (data.status === 'pending') {
-        setNoticeModal({
-          isOpen: true,
-          type: 'pending',
-          title: 'Pembayaran Masih Tertunda',
-          message:
-            'Status transaksi Anda masih pending di Midtrans. Jika baru saja scan QRIS atau transfer, tunggu sekitar 1 menit lalu periksa ulang.',
-          actionLabel: '🔍 Periksa Ulang',
-          onAction: () => {
-            handleRestorePayment();
-          },
-          secondaryLabel: 'Tutup',
-          onSecondary: () => setNoticeModal(null),
-        });
+        openPendingAutoCheckModal('Pembayaran Masih Tertunda');
       } else {
         setNoticeModal({
           isOpen: true,
